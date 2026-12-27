@@ -13,7 +13,7 @@ export default async function HomePage() {
 
   return (<>
     <HeroAcasa admitere={admitere} elevi={settings.eleviCount} ani={settings.aniExcelenta} profileCount={settings.profileCount} />
-    <Liceul elevi={settings.eleviCount} cadre={settings.cadreCount} profileCount={settings.profileCount} anScolar={settings.anScolar} />
+    <Liceul elevi={settings.eleviCount} cadre={settings.cadreCount} profileCount={settings.profileCount} />
     <Drumul />
     <Profiluri />
     <Noutati noutati={noutati} />

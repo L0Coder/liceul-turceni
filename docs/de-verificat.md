@@ -1,9 +1,11 @@
 # De verificat pe site
 
-Afirmații publicate pe site care nu au putut fi verificate pe sursa oficială când au fost scrise
-(octombrie 2026: edu.ro, Monitorul Oficial, eur-lex, isjgorj.ro și site-urile furnizorilor nu erau
-accesibile din mediul de lucru). Fiecare rând spune **unde se verifică** și **unde se modifică**.
-După verificare se bifează și se trec data și persoana; dacă ceva e greșit, se corectează în fișierul indicat.
+Afirmații publicate pe site care așteaptă confirmarea și cele confirmate la ultima verificare.
+Fiecare rând spune **unde se verifică** și **unde se modifică**. După verificare se bifează și se trec data și sursa;
+dacă ceva e greșit, se corectează în fișierul indicat.
+
+Ultima verificare: **27 decembrie 2026** (edu.ro, isjgorj.ro, dataprotection.ro și adr.gov.ro deschise direct;
+legislatie.just.ro nu a răspuns; ordinele marcate „skill” au fost citite pe textul oficial în skillul scoala-ro).
 
 ## 1. Politica de confidențialitate (`app/gdpr/page.tsx`) — pentru responsabilul cu protecția datelor (DPO)
 
@@ -25,7 +27,7 @@ Textul Regulamentului se citește pe eur-lex.europa.eu, forma consolidată a Reg
 - [ ] **Formspree e folosit efectiv?** Doar dacă pe Vercel e setată variabila `NEXT_PUBLIC_FORMSPREE_ID`.
       Dacă nu, formularul deschide aplicația de email, iar Formspree se poate scoate din pagină.
 - [ ] **Sanity:** unde stochează datele (sanity.io/legal).
-- [ ] **Datele de contact ANSPDCP** (adresă, telefon, fax, email), pe dataprotection.ro.
+- [x] **Datele de contact ANSPDCP** (adresă, telefon, fax, email): confirmate pe dataprotection.ro, 27.12.2026.
 - [ ] **DPO:** decizia de desemnare există? Dacă liceul are o adresă de email dedicată DPO, se trece în `lib/constants.ts` (`DPO`).
 - [ ] **Practica fotografiilor:** formularul de acord e distribuit anual? Eliminarea în 5 zile lucrătoare e respectată?
 
@@ -34,38 +36,50 @@ Textul Regulamentului se citește pe eur-lex.europa.eu, forma consolidată a Reg
 - [ ] **„Strict necesare, nu necesită consimțământ”** pentru cele două preferințe din browser: de confirmat pe
       Legea nr. 506/2004 (legislatie.just.ro), prevederea despre stocarea informațiilor în echipamentul utilizatorului.
 
-## 3. Calendare și examene (`lib/data.ts`)
+## 3. Calendare, examene și admitere (`lib/data.ts`)
 
-- [ ] **Evaluarea Națională 2027:** date (simulare 16–18.03; probe 22, 24, 25.06; rezultate inițiale 30.06)
-      și ordinul de aprobare, pe edu.ro și în Monitorul Oficial. Pe site nu e trecut numărul ordinului.
-- [ ] **Admiterea 2027** (`CALENDAR_ADMITERE`): proba de limba engleză pentru clasa bilingvă 24–28.05 (înscriere
-      19–21.05), opțiuni 12–16 și 19.07, repartizare 22.07, etapa a II-a 9–12.08. OMEC nr. 5.831/19.10.2026
-      (MO 893/26.10.2026) conține calendarul; ordinul nu a fost deschis. De confirmat pe edu.ro și la ISJ Gorj,
-      inclusiv data depunerii dosarelor după repartizare, care nu e trecută pe site.
-- [x] **Probe suplimentare de admitere la liceele tehnologice:** liceul nu le organizează în 2027 (comunicat
-      1.11.2026), deci termenele unității (procedura până la 6.11.2026, publicarea până la 13.11.2026) nu se aplică.
-      Dacă un partener le cere totuși, termenele se confirmă pe ordinul calendarului admiterii.
-- [ ] **Vacanța din februarie, Gorj: 22–26.02.2027:** Hotărârea CA a ISJ Gorj nr. 17/06.04.2026.
-- [ ] **Simulările județene:** Bacalaureat 18–20.01.2027, Evaluare Națională 18–19.01.2027 (document ISJ Gorj).
-- [ ] **Școala altfel (14–18.12.2026) și Săptămâna verde (19–23.04.2027):** decizia unității.
-- [ ] **Rezultatele recente** (pagina Examene): dacă se dorește media liceului la EN 2026, de luat de la ISJ Gorj sau bacplus.ro.
+- [x] **Evaluarea Națională 2027:** OM 5815/2026, MO 872/20.10.2026 (skill, confruntat pe Portal 11.12.2026).
+- [x] **Bacalaureatul 2027, ambele sesiuni și simularea:** OM 5211/2026, MO 758/07.09.2026 (skill).
+- [x] **Certificarea calificării 2027:** OM 5214/2026, MO 745/03.09.2026 (skill, pe Portal 11.12.2026).
+- [x] **Admiterea 2027:** OM 5831/2026, MO 893/26.10.2026, calendarul, și OM 5830/2026, MO 993 bis/02.12.2026,
+      metodologia (skill, pe Portal 11.12.2026).
+- [ ] **Depunerea dosarelor, 23–27.07.2027:** trei surse secundare concordante (27.12.2026), nu textul ordinului.
+      Se confirmă pe OM 5831/2026 sau în broșura ISJ Gorj pentru 2027. În `CALENDAR_ADMITERE`, în calendar și în FAQ.
+- [ ] **Dosarul de înscriere** (`ADMITERE.documente`): lista din metodologia 2026–2027 (OM 6060/2025, broșura ISJ Gorj).
+      Se confruntă cu OM 5830/2026 și cu secretariatul (foaia matricolă, fotografii).
+- [ ] **Oferta propusă pentru clasa a IX-a 2027–2028** (`OFERTA_PROPUSA`): propunerea consiliului profesoral, 22.12.2026.
+      După aprobarea planului se corectează lista și se pune `aprobata: true`.
+- [x] **Clasele a IX-a din 2026–2027:** cele șase specializări și câte 28 de locuri, confirmate pe planul de
+      școlarizare publicat de ISJ Gorj (27.12.2026).
+- [x] **Probe suplimentare de admitere la liceele tehnologice:** liceul nu le organizează în 2027 (comunicat 1.11.2026).
+- [x] **Vacanța din februarie, Gorj: 22–26.02.2027:** Hotărârea CA a ISJ Gorj nr. 17/06.04.2026 (skill, 13.12.2026).
+- [x] **Simulările județene, 18–20.01.2027:** procedura ISJ Gorj publicată la 10.12.2026, citită la 27.12.2026.
+- [x] **Școala altfel (14–18.12.2026) și Săptămâna verde (19–23.04.2027):** decizia unității (skill, 24.09.2026).
+- [x] **Bursele 2026–2027:** HG 732/2025 și HG 738/2026; sumele, confirmate pe edu.ro la 27.12.2026.
+- [ ] **Evaluările naționale la clasele a II-a, a IV-a și a VI-a, 2027:** exista numai un proiect de ordin
+      (17.12.2026), deci nu apar pe site. Se caută ordinul în ianuarie 2027.
+- [ ] **Rezultatele recente** (pagina Examene): site-ul trimite la plusedu.ro (fostul BacPlus). Dacă se doresc cifre
+      pe site, pentru 2026 acolo apar: Bacalaureat 59,4% promovare, media 6,56; Evaluare Națională, media 6,28.
 
 ## 4. Declarația de accesibilitate (`app/accesibilitate/page.tsx`)
 
-- [ ] **Actul normativ:** pagina citează acum generic „legislația privind accesibilitatea site-urilor web ale
-      organismelor din sectorul public, care transpune Directiva (UE) 2016/2102”. Până în noiembrie 2026 citase
-      „HG 780/2022 privind condițiile de accesibilitate pentru produse și servicii”, act care nu a putut fi găsit
-      (titlul seamănă cu Legea nr. 232/2022, care privește produsele și serviciile). Sursele secundare indică
-      **OUG nr. 112/2018, aprobată prin Legea nr. 90/2019**: de confirmat pe legislatie.just.ro și trecut pe pagină.
-- [ ] **Autoritatea pentru plângeri:** pagina o descrie generic. Până în noiembrie 2026 numea ANCOM; sursele secundare
-      indică **Autoritatea pentru Digitalizarea României (ADR)**. De confirmat în actul de mai sus și trecută pe pagină,
-      cu adresa de contact.
-- [ ] **Termenul de răspuns de 15 zile lucrătoare** (angajament al liceului): de comparat cu termenul din act, dacă există.
-- [ ] **Actualizarea periodică a declarației:** de verificat dacă actul cere o revizuire anuală.
+- [x] **Actul normativ:** OUG nr. 112/2018, aprobată prin Legea nr. 90/2019 (adr.gov.ro, 27.12.2026).
+- [x] **Autoritatea pentru plângeri:** Autoritatea pentru Digitalizarea României,
+      monitorizare.accesibilitateweb@adr.gov.ro (adr.gov.ro, 27.12.2026).
+- [ ] **Termenul de răspuns de 15 zile lucrătoare** (angajament al liceului): actul ar prevedea 30 de zile de la
+      înregistrare (rezumat de căutare, 27.12.2026), deci angajamentul e mai strict. De confirmat pe text.
+- [ ] **Actualizarea declarației:** actul ar cere elaborarea anuală și actualizarea în 3 zile de la o modificare
+      (aceeași sursă); normele din 2022 cer și notificarea ADR. De confirmat și de verificat dacă liceul a notificat.
 
 ## 5. Platforma
 
 - [ ] **Panoul `/studio` după trecerea la Sanity 6:** autentificare, deschiderea unui anunț, editare, publicare.
 - [ ] **Conținutul din CMS** (anunțuri, evenimente, documente): la zi și fără date personale inutile.
-- [ ] **Conducerea, din ianuarie 2027:** rezultatele concursului de director au efect de la 1.01.2027; lista e în
-      `lib/constants.ts` (`CONDUCERE`).
+- [ ] **Conducerea, din ianuarie 2027:** toate cele trei posturi ale liceului au fost scoase la concurs, dar în
+      rezultatele finale ale ISJ Gorj (9.12.2026) nu apare niciun candidat pentru Turceni. Cine conduce de la
+      1.01.2027 se confirmă la școală sau la ISJ; lista e în `lib/constants.ts` (`CONDUCERE`).
+- [ ] **Adresa:** site-ul și plusedu.ro au „Str. Educației nr. 1, 217520”; un document al liceului din mai 2026,
+      publicat de ISJ Gorj, are în antet „Str. Culturii nr. 1, 217530”. De confirmat la secretariat (`CONTACT`).
+- [ ] **Numărul de elevi (1604) și de cadre didactice (155):** de confirmat pentru 2026–2027. Planul de acțiune al
+      școlii dă, pentru 2024–2025, 1.606 elevi și 104 cadre didactice. Se modifică în `lib/fetcher.ts` sau în panou.
+- [ ] **Documentele de pe pagina Transparență:** toate cele 18 poziții apar „În curând”; se încarcă din `/studio`.

@@ -18,7 +18,7 @@ const sections = [
   ]},
   { title: "Linkuri externe", items: [
     { icon: "🏛️", label: "ISJ Gorj", href: "https://www.isjgorj.ro/", desc: "Circulare, concursuri.", external: true },
-    { icon: "🎓", label: "Ministerul Educației", href: "https://www.edu.ro/", desc: "Ordine, metodologii.", external: true },
+    { icon: "🎓", label: "Ministerul Educației și Cercetării", href: "https://www.edu.ro/", desc: "Ordine, metodologii.", external: true },
     { icon: "💻", label: "SIIIR", href: "https://siiir.edu.ro/", desc: "Sistemul informatic integrat.", external: true },
     { icon: "📞", label: "Contact", href: "/contact", desc: "Secretariat, formular." },
   ]},

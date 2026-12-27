@@ -63,7 +63,7 @@ app/                            21 pagini publice + studio + 404
 │   ── PAGINI LEGALE / CONFORMITATE ──
 ├── gdpr/                       Politica de confidențialitate (GDPR)
 ├── cookies/                    Politica de cookies
-└── accesibilitate/             Declarație de accesibilitate (HG 780/2022)
+└── accesibilitate/             Declarație de accesibilitate (OUG 112/2018)
 
 components/
 ├── ui/                         Logo, Buton, PaginaAntet, SectionHeader,
@@ -138,6 +138,8 @@ Site-ul funcționează mereu, indiferent de starea CMS-ului.
 
 - Descrierile profilurilor (`lib/data.ts`). Un profil fără clasă a IX-a primește câmpul `faraInscrieri` (textul notei): dispare din homepage, comparator și admitere, rămâne doar ca notă pe pagina Ofertă, iar numărul de profiluri afișat pe site se recalculează singur
 - Testimonialele de pe homepage și graficul absolvenților (`lib/data.ts`) — **fictive, ascunse** până când `CONTINUT_VERIFICAT` din același fișier e trecut pe `true` după înlocuirea lor cu date reale. La fel articolele-exemplu de blog.
+- Oferta propusă pentru clasa a IX-a de anul viitor (`OFERTA_PROPUSA` în `lib/data.ts`), afișată pe pagina Admitere cu mențiunea că e o propunere. După aprobarea planului de școlarizare se corectează lista și se pune `aprobata: true`; secțiunea dispare singură la 1 septembrie
+- Calendarul admiterii (`CALENDAR_ADMITERE`) și cardurile de pe pagina Examene (`EXAMENE`), în `lib/data.ts`; se actualizează în fiecare toamnă, după publicarea ordinelor
 - Informațiile din portaluri (Elevi, Părinți, etc.)
 - Datele de contact (telefon, adresă, email) (`lib/constants.ts`)
 - Programul orelor pentru gimnaziu și liceu — ora de început, durata orei și a pauzei (`PROGRAM_ORE` în `lib/constants.ts`); tabelul de pe paginile Elevi/Părinți și răspunsul din FAQ se generează automat
@@ -159,7 +161,7 @@ Afirmațiile de pe site care așteaptă confirmarea pe sursa oficială (politica
 - Pagină `/cookies` cu detalii despre fiecare tip de cookie
 - Honeypot anti-spam pe formularul de contact (fără CAPTCHA intruziv)
 
-### Accesibilitate (HG 780/2022, Directiva UE 2016/2102)
+### Accesibilitate (OUG 112/2018, aprobată prin Legea 90/2019; Directiva UE 2016/2102)
 - Declarație de accesibilitate la `/accesibilitate`
 - Skip-to-content, navigare cu tastatura, focus vizibil
 - Atribute aria, structură semantică HTML
@@ -248,9 +250,9 @@ Vercel redeploy automat în 1-2 minute.
 
 **Interactivitate:** Dark mode, homepage cu efecte la derulare (etapele IX–XII, profiluri care alunecă orizontal, desene care se trasează singure), calendar interactiv, comparator de profiluri, FAQ cu accordion și filtrare, buton scroll-to-top, breadcrumbs cu schema.org SEO, Google Maps pe pagina de contact
 
-**Comunicare:** Formular de contact (Formspree), buton floating Telefon + Email + FAQ, linkuri instituționale (ISJ Gorj, MEN, ARACIP, BacPlus)
+**Comunicare:** Formular de contact (Formspree), buton floating Telefon + Email + FAQ, linkuri instituționale (ISJ Gorj, Ministerul Educației și Cercetării, ARACIP, PlusEdu)
 
-**Conformitate:** GDPR cu aviz de informare, banner cookies, declarație accesibilitate HG 780/2022, documente ARACIP cu 19 categorii, transparență Legea 544/2001
+**Conformitate:** GDPR cu aviz de informare, banner cookies, declarație de accesibilitate (OUG 112/2018), documente ARACIP cu 19 categorii, transparență Legea 544/2001
 
 **Tehnic:** Responsive, print CSS, accesibilitate (skip-to-content, aria, focus-visible), SEO (metadata pe fiecare pagină), revalidare CMS 60 secunde, fallback la date statice
 
@@ -277,8 +279,8 @@ Vercel redeploy automat în 1-2 minute.
 - **Directori adjuncți:** Prof. Bîcleșeanu Marin, Prof. înv. primar Bivolaru Elena-Cristina
 - **Adresa:** Str. Educației nr. 1, Turceni 217520, Gorj
 - **Telefon:** 0253-335012 | **Email:** licturceni@yahoo.com
-- **Evaluare Națională 2025:** media 7.20
-- **Rezultate BAC:** consultați [bacplus.ro](https://www.bacplus.ro/i/liceul-tehnologic-turceni)
+- **Evaluare Națională 2026:** media 6,28 (plusedu.ro, 46 de absolvenți; 2025: 7,20)
+- **Rezultate BAC:** consultați [plusedu.ro](https://www.plusedu.ro/i/liceul-tehnologic-turceni), fostul BacPlus
 - **Conducere:** vezi `lib/constants.ts` (sursă unică, se propagă în Despre/Profesori/Contact)
 - **Modernizare 2025:** dotare PNRR — mobilier, laptopuri, table interactive, echipamente digitale (2.163.924 lei)
 

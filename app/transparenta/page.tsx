@@ -47,7 +47,7 @@ export default async function TransparentaPage() {
               <h3 className="font-heading text-2xl text-ink mb-3">Solicitare informații publice</h3>
               <p className="font-body text-sm text-ink-soft leading-relaxed">
                 Conform Legii 544/2001, puteți solicita informații la adresa: Str. Educației nr. 1, Turceni 217520 sau pe email la{" "}
-                <a href="mailto:licturceni@yahoo.com" className="font-semibold ltt-accent underline underline-offset-2 hover:decoration-2">licturceni@yahoo.com</a>. Termen: 10 zile lucrătoare.
+                <a href="mailto:licturceni@yahoo.com" className="font-semibold ltt-accent underline underline-offset-2 hover:decoration-2">licturceni@yahoo.com</a>. Răspunsul se dă în 10 zile sau, când solicitarea este complexă, în cel mult 30 de zile de la înregistrare; în acest caz vă înștiințăm în primele 10 zile.
               </p>
             </div>
           </AnimatedSection>

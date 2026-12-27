@@ -20,14 +20,14 @@ export default function ViitoriEleviPage() {
     { n: "1", t: "Informează-te", d: "Explorează profilurile, compară-le." },
     { n: "2", t: "Vizitează-ne", d: "Ziua Porților Deschise — data se anunță în secțiunea Noutăți." },
     { n: "3", t: "Susține Evaluarea Națională", d: "Datele și resursele sunt pe pagina Examene." },
-    { n: "4", t: "Depune dosarul", d: "După repartizare, vino la secretariat." },
+    { n: "4", t: "Depune dosarul", d: "După repartizare, vino la secretariat; termenul este pe pagina Admitere." },
     { n: "5", t: "Bun venit!", d: "Primul clopoțel: septembrie." },
   ];
   return (
     <div className="pt-28">
-      <PaginaAntet eticheta="Pentru clasa a VIII-a" titlu="Viitorul tău începe aici" subtitlu="Ești în clasa a VIII-a? Află ce poți învăța aici, cum arată cei patru ani și cum te înscrii.">
+      <PaginaAntet eticheta="Pentru clasa a VIII-a" titlu="Viitorul tău începe aici" subtitlu="Ești în clasa a VIII-a? Află ce poți învăța aici, ce clase se propun pentru anul viitor și cum te înscrii.">
         <ButonCerneala href="/compara">Compară profilurile</ButonCerneala>
-        <LinkSubliniat href="/admitere">Info admitere</LinkSubliniat>
+        <LinkSubliniat href="/admitere#oferta-propusa">Clasele propuse pentru anul viitor</LinkSubliniat>
       </PaginaAntet>
       <section className="py-20 md:py-24 px-6">
         <div className="max-w-6xl mx-auto">

@@ -27,18 +27,19 @@ const repere = [
 ];
 
 const niveluri = [
-  "Învățământ preșcolar (grădiniță) - Turceni și structura Strâmba-Jiu",
+  "Educație timpurie (creșă și grădinițe) - Creșa Turceni; grădinițe în Turceni și la Strâmba-Jiu",
   "Învățământ primar (clasele pregătitoare - IV) - Turceni și structura Strâmba-Jiu",
   "Învățământ gimnazial (clasele V - VIII)",
   "Liceu teoretic - Matematică-Informatică, Științe ale Naturii, Filologie Bilingv Engleză",
   "Liceu tehnologic - Mecanică, Electronică și automatizări, Electromecanică; Construcții instalații doar în clasele mai mari, fără clasă a IX-a în 2026–2027",
+  "Liceu seral - Clasele a XI-a, a XII-a și a XIII-a",
   "Școală profesională - În lichidare: doar clasele a X-a și a XI-a (sudor, electromecanic centrale electrice), fără înscrieri noi în clasa a IX-a",
 ];
 
 export default async function DesprePage() {
   const settings = await fetchSettings();
   const cifre = [
-    { nr: String(settings.eleviCount), label: `Elevi în anul școlar ${settings.anScolar}` },
+    { nr: String(settings.eleviCount), label: "Elevi, de la creșă la liceu" },
     { nr: String(settings.cadreCount), label: "Cadre didactice" },
     { nr: String(settings.profileCount), label: "Profiluri de liceu, teoretic și tehnologic" },
     { nr: settings.aniExcelenta, label: "Ani școlari, din 1982–1983 până azi" },
@@ -46,7 +47,7 @@ export default async function DesprePage() {
   return (
     <div className="pt-28">
       <Breadcrumbs items={[{ label: "Despre noi" }]} />
-      <PaginaAntet eticheta="Din 1982" titlu="Despre noi" subtitlu="Un liceu complet pentru Turceni și satele din jur: de la grădiniță până la bacalaureat și certificat de calificare." />
+      <PaginaAntet eticheta="Din 1982" titlu="Despre noi" subtitlu="Un liceu complet pentru Turceni și satele din jur: de la creșă până la bacalaureat și certificat de calificare." />
 
       {/* Intro */}
       <section className="py-20 md:py-28 px-6">
@@ -63,7 +64,7 @@ export default async function DesprePage() {
               De-a lungul a peste patru decenii, liceul a evoluat de la o instituție industrială la un centru educațional complet, cu profiluri atât teoretice cât și tehnice, școlarizând elevi din Turceni și din localitățile învecinate ale județului Gorj.
             </p>
             <p>
-              Astăzi, liceul este situat în zona centrală a orașului și oferă educație de la grădiniță până la liceu, cu <strong className="text-ink font-medium">{settings.eleviCount} de elevi</strong> și <strong className="text-ink font-medium">{settings.cadreCount} de cadre didactice</strong>.
+              Astăzi, liceul este situat în zona centrală a orașului și oferă educație de la creșă până la liceu, cu <strong className="text-ink font-medium">{settings.eleviCount} de elevi</strong> și <strong className="text-ink font-medium">{settings.cadreCount} de cadre didactice</strong>.
             </p>
             <p>
               În 2025, liceul a beneficiat de un proiect PNRR în valoare de <strong className="text-ink font-medium">2.163.924 lei</strong> pentru dotarea cu mobilier modern, laptopuri, table interactive, imprimante multifuncționale și scannere, modernizând laboratoarele de informatică, chimie, fizică, biologie, atelierele și sala de sport.

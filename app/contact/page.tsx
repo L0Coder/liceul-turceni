@@ -49,7 +49,7 @@ export default function ContactPage() {
             <SectionHeader label="Hartă" title="Unde ne găsești" />
             <HartaGoogle />
             <p className="font-body text-[13px] text-ink-soft mt-3">
-              Str. Educației nr. 1, Turceni 217520, Județul Gorj — pe DN66
+              Str. Educației nr. 1, Turceni 217520, Județul Gorj — pe drumul județean DJ 674
             </p>
           </AnimatedSection>
         </div>
