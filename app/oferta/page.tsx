@@ -1,11 +1,12 @@
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
-import { AnimatedSection } from "@/components/ui/SectionHeader";
+import { AnimatedSection, SectionHeader } from "@/components/ui/SectionHeader";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
 import { PROFILE_ADMITERE as PROFILE, PROFILE_FARA_INSCRIERI, FILIERA } from "@/lib/data";
-import { anAdmitere } from "@/lib/constants";
+import { anAdmitere, anScolarCurent } from "@/lib/constants";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 import { ButonCerneala, LinkSubliniat, Kicker } from "@/components/ui/Buton";
+import { OfertaPropusa } from "@/components/ui/OfertaPropusa";
 import { DESEN_PROFIL } from "@/components/home/Desene";
 
 export const metadata: Metadata = { title: "Oferta educațională", description: `Cele ${PROFILE.length} profiluri de liceu ale Liceului Tehnologic Turceni: teoretic și tehnologic.` };
@@ -14,10 +15,19 @@ export default function OfertaPage() {
   return (
     <div className="pt-28">
       <Breadcrumbs items={[{ label: "Oferta educațională" }]} />
-      <PaginaAntet eticheta={`${PROFILE.length} profiluri · 2 filiere`} titlu="Oferta educațională" subtitlu="Liceu teoretic și filieră tehnologică. Fiecare profil, cu disciplinele, competențele și drumurile de după.">
+      <PaginaAntet eticheta="Liceu teoretic și tehnologic" titlu="Oferta educațională" subtitlu={`Clasele propuse pentru admiterea din ${anAdmitere()} și profilurile care funcționează acum.`}>
         <ButonCerneala href="/compara">Compară profilurile</ButonCerneala>
         <LinkSubliniat href="/admitere">Admitere {anAdmitere()}</LinkSubliniat>
       </PaginaAntet>
+
+      {/* Întâi oferta pentru admiterea următoare, apoi profilurile care funcționează acum */}
+      <OfertaPropusa />
+
+      <div className="px-6 pt-16 md:pt-20">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeader label={`An școlar ${anScolarCurent().replace("-", "–")}`} title="Profilurile de acum" subtitle="Profilurile la care s-au format clase a IX-a în acest an școlar, cu disciplinele, competențele și drumurile de după." />
+        </div>
+      </div>
 
       {/* cuprins */}
       <nav aria-label="Profiluri" className="px-6 py-8 border-b border-line">
