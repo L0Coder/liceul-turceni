@@ -75,9 +75,8 @@ Textul Regulamentului se citește pe eur-lex.europa.eu, forma consolidată a Reg
 
 - [ ] **Panoul `/studio` după trecerea la Sanity 6:** autentificare, deschiderea unui anunț, editare, publicare.
 - [ ] **Conținutul din CMS** (anunțuri, evenimente, documente): la zi și fără date personale inutile.
-- [ ] **Conducerea, din ianuarie 2027:** toate cele trei posturi ale liceului au fost scoase la concurs, dar în
-      rezultatele finale ale ISJ Gorj (9.12.2026) nu apare niciun candidat pentru Turceni. Cine conduce de la
-      1.01.2027 se confirmă la școală sau la ISJ; lista e în `lib/constants.ts` (`CONDUCERE`).
+- [x] **Conducerea, din ianuarie 2027:** rămâne aceeași (confirmat de școală, 27.12.2026). Lista e în
+      `lib/constants.ts` (`CONDUCERE`).
 - [ ] **Adresa:** site-ul și plusedu.ro au „Str. Educației nr. 1, 217520”; un document al liceului din mai 2026,
       publicat de ISJ Gorj, are în antet „Str. Culturii nr. 1, 217530”. De confirmat la secretariat (`CONTACT`).
 - [ ] **Numărul de elevi (1604) și de cadre didactice (155):** de confirmat pentru 2026–2027. Planul de acțiune al
