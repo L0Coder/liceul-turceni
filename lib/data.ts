@@ -202,7 +202,7 @@ export const OFERTA_PROPUSA: Record<number, { aprobata: boolean; clase: { titlu:
       { titlu: "Matematică-informatică", filiera: "Teoretic · Real" },
       { titlu: "Științe ale naturii", filiera: "Teoretic · Real" },
       { titlu: "Filologie, bilingv engleză", filiera: "Teoretic · Uman", detaliu: "Cu probă de limba engleză, în mai 2027" },
-      { titlu: "Filologie", filiera: "Teoretic · Uman", detaliu: "Clasă nouă în ofertă" },
+      { titlu: "Filologie", filiera: "Teoretic · Uman" },
       { titlu: "Electromecanică", filiera: "Tehnologic · Tehnic" },
       { titlu: "Mecanică / Construcții", filiera: "Tehnologic · Tehnic", detaliu: "O clasă cu două specializări, pe grupe" },
     ],
