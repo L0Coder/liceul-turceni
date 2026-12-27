@@ -6,18 +6,21 @@ import { CONTINUT_VERIFICAT } from "@/lib/data";
 import { EXAMENE } from "@/lib/data";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 
-export const metadata: Metadata = { title: "Examene", description: "Calendar BAC, Evaluare Națională și rezultate LTT." };
+export const metadata: Metadata = { title: "Examene", description: "Calendarul simulărilor, al Evaluării Naționale, al Bacalaureatului și al certificării calificării, cu linkuri către rezultate." };
 
 const secs = [
-  { d: EXAMENE.bac },
+  { d: EXAMENE.simulari },
   { d: EXAMENE.evaluare },
+  { d: EXAMENE.bac },
+  { d: EXAMENE.bacAugust },
+  { d: EXAMENE.certificare },
   { d: EXAMENE.rezultate },
 ];
 
 const resurse = [
-  { label: "Rezultate BAC — BacPlus.ro", href: "https://www.bacplus.ro/i/liceul-tehnologic-turceni", desc: "Statistici complete pe ani, specializări, clase." },
-  { label: "Rezultate EN — BacPlus.ro", href: "https://www.bacplus.ro/i/liceul-tehnologic-turceni/gimnaziu", desc: "Medii Evaluare Națională pe ani." },
-  { label: "Bacalaureat.edu.ro", href: "https://bacalaureat.edu.ro/", desc: "Rezultate oficiale, Ministerul Educației." },
+  { label: "Rezultate BAC — PlusEdu (fostul BacPlus)", href: "https://www.plusedu.ro/i/liceul-tehnologic-turceni", desc: "Statistici complete pe ani, specializări, clase." },
+  { label: "Rezultate EN — PlusEdu (fostul BacPlus)", href: "https://www.plusedu.ro/i/liceul-tehnologic-turceni/gimnaziu", desc: "Medii Evaluare Națională pe ani." },
+  { label: "Bacalaureat.edu.ro", href: "https://bacalaureat.edu.ro/", desc: "Rezultate oficiale, Ministerul Educației și Cercetării." },
   { label: "Evaluare.edu.ro", href: "https://evaluare.edu.ro/", desc: "Rezultate oficiale Evaluare Națională." },
 ];
 
@@ -25,7 +28,7 @@ export default function ExamenePage() {
   return (
     <div className="pt-28">
       <Breadcrumbs items={[{ label: "Examene" }]} />
-      <PaginaAntet eticheta="Bacalaureat · Evaluare Națională" titlu="Examene" subtitlu="Calendarul bacalaureatului și al Evaluării Naționale, cu linkuri către rezultatele oficiale." />
+      <PaginaAntet eticheta="Bacalaureat · Evaluare Națională" titlu="Examene" subtitlu="Simulări, Evaluare Națională, Bacalaureat și certificarea calificării, cu linkuri către rezultate." />
 
       {/* Calendare BAC, EN, Rezultate */}
       <section className="py-20 md:py-24 px-6">
@@ -44,7 +47,7 @@ export default function ExamenePage() {
       <section className="py-20 px-6 ltt-nuanta">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection>
-            <SectionHeader label="Rezultate" title="Rezultate oficiale" subtitle="Consultați sursele oficiale pentru rezultatele complete la BAC și Evaluare Națională." />
+            <SectionHeader label="Rezultate" title="Unde găsiți rezultatele" subtitle="Site-urile ministerului au rezultatele oficiale; PlusEdu este un site privat, cu statistici pe ani." />
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 border-t border-line">

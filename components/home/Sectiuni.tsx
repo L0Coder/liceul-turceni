@@ -86,10 +86,10 @@ export function HeroAcasa({ admitere, elevi, ani, profileCount }: { admitere: nu
 
 /* ═══ 01 · LICEUL ═══ */
 
-export function Liceul({ elevi, cadre, profileCount, anScolar }: { elevi: number; cadre: number; profileCount: number; anScolar: string }) {
+export function Liceul({ elevi, cadre, profileCount }: { elevi: number; cadre: number; profileCount: number }) {
   const cifre = [
     ["1982", "Prima zi de școală: 1 septembrie."],
-    [String(elevi), `Elevi în anul școlar ${anScolar}.`],
+    [String(elevi), "Elevi, de la creșă la liceu."],
     [String(cadre), "Cadre didactice."],
     [String(profileCount), "Profiluri de liceu: teoretic și tehnologic."],
   ];
@@ -450,7 +450,7 @@ export function Admitere({ admitere }: { admitere: number }) {
         </div>
         <div className="ltt-rise" style={{ transitionDelay: "0.15s" }}>
           <ol className="border-t border-white/15">
-            {calendarAdmitere(admitere).map((c) => (
+            {calendarAdmitere(admitere).filter((c) => c.principal).map((c) => (
               <li key={c.eveniment} className="grid grid-cols-[10rem_1fr] gap-6 border-b border-white/15 py-5">
                 <span className="ltt-kicker !text-[10px] text-accent-light pt-1">{c.data}</span>
                 <span className="font-heading text-xl">{c.eveniment}</span>
@@ -458,7 +458,7 @@ export function Admitere({ admitere }: { admitere: number }) {
             ))}
           </ol>
           <p className="font-body text-[12px] text-white/60 mt-4">
-            {calendarAdmitereOficial(admitere) ? "Calendarul Ministerului Educației; datele oficiale: edu.ro și ISJ Gorj." : "Calendar orientativ; datele exacte se anunță în secțiunea Noutăți."}
+            {calendarAdmitereOficial(admitere) ? "Calendarul complet este pe pagina Admitere; datele oficiale: edu.ro și ISJ Gorj." : "Calendar orientativ; datele exacte se anunță în secțiunea Noutăți."}
           </p>
         </div>
       </InView>

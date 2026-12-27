@@ -45,7 +45,7 @@ export default function AccesibilitatePage() {
               <div className="bg-paper rounded-sm border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Angajament</h2>
                 <p className="font-body text-sm text-ink-soft leading-relaxed">
-                  Liceul Tehnologic Turceni se angajează să asigure accesibilitatea site-ului pentru toate persoanele, inclusiv pentru persoanele cu dizabilități, conform legislației privind accesibilitatea site-urilor web ale organismelor din sectorul public, care transpune Directiva (UE) 2016/2102.
+                  Liceul Tehnologic Turceni se angajează să asigure accesibilitatea site-ului pentru toate persoanele, inclusiv pentru persoanele cu dizabilități, conform Ordonanței de urgență a Guvernului nr. 112/2018 privind accesibilitatea site-urilor web și a aplicațiilor mobile ale organismelor din sectorul public, aprobată prin Legea nr. 90/2019, care transpune Directiva (UE) 2016/2102.
                 </p>
               </div>
 
@@ -92,12 +92,12 @@ export default function AccesibilitatePage() {
               <div className="bg-paper rounded-sm border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Procedura de aplicare</h2>
                 <p className="font-body text-sm text-ink-soft leading-relaxed">
-                  Dacă nu primiți un răspuns satisfăcător la solicitarea dvs., vă puteți adresa autorității care monitorizează accesibilitatea site-urilor web ale instituțiilor publice.
+                  Dacă nu primiți un răspuns satisfăcător la solicitarea dvs., vă puteți adresa Autorității pentru Digitalizarea României (ADR), care controlează respectarea acestor obligații: <a href="mailto:monitorizare.accesibilitateweb@adr.gov.ro" className={L}>monitorizare.accesibilitateweb@adr.gov.ro</a>, <a href="https://www.adr.gov.ro/accesibilitate-site-uri-web" target="_blank" rel="noopener noreferrer" className={L}>adr.gov.ro</a>.
                 </p>
               </div>
 
               <p className="font-body text-xs text-ink-soft text-center">
-                Această declarație a fost întocmită în martie 2026 și actualizată în noiembrie 2026.
+                Această declarație a fost întocmită în martie 2026 și actualizată în decembrie 2026.
               </p>
             </div>
           </AnimatedSection>

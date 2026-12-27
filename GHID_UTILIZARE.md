@@ -202,7 +202,7 @@ Site-ul are 3 pagini legale care asigură conformitatea cu legislația:
 |---|---|---|---|
 | **GDPR** | /gdpr | Politica de confidențialitate, DPO, drepturi persoane vizate | Administratorul tehnic + DPO |
 | **Cookies** | /cookies | Ce cookies folosim, cum se dezactivează | Administratorul tehnic |
-| **Accesibilitate** | /accesibilitate | Declarație conformitate HG 780/2022, WCAG 2.1 | Administratorul tehnic |
+| **Accesibilitate** | /accesibilitate | Declarație conformitate OUG 112/2018, WCAG 2.1 | Administratorul tehnic |
 
 **Aceste pagini sunt în codul site-ului, nu în CMS.** Dacă trebuie modificate (ex: se schimbă DPO-ul, se adaugă Google Analytics), contactați administratorul tehnic.
 

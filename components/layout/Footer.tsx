@@ -25,7 +25,7 @@ const cols = [
 
 const institutii = [
   { label: "ISJ Gorj", href: "https://www.isjgorj.ro/" },
-  { label: "Ministerul Educației", href: "https://www.edu.ro/" },
+  { label: "Ministerul Educației și Cercetării", href: "https://www.edu.ro/" },
   { label: "ARACIP", href: "https://aracip.eu/" },
   { label: "Primăria Turceni", href: "https://www.primariaturceni.ro/" },
 ];
