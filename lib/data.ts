@@ -346,6 +346,11 @@ export function calendarAdmitere(an: number = anAdmitere()): EtapaAdmitere[] {
 }
 
 /* ═══ TRANSPARENȚĂ ═══ */
+/** Documente ale liceului publicate deja în altă parte: până la încărcarea lor aici, lista trimite acolo. */
+export const TRANSPARENTA_EXTERN: Record<string, { url: string; unde: string }> = {
+  "PDI — Plan de dezvoltare instituțională": { url: "https://www.isjgorj.ro/2026/08/05/pdi-pas-unitati-de-invatamant/", unde: "Pe site-ul ISJ Gorj" },
+};
+
 export const TRANSPARENTA = [
   "ROF — Regulament de organizare și funcționare",
   "RI — Regulament intern",

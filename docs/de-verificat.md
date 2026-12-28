@@ -94,4 +94,5 @@ angajare”. Dacă școala le confirmă, se pun la loc în `lib/data.ts`.
       publicat de ISJ Gorj, are în antet „Str. Culturii nr. 1, 217530”. De confirmat la secretariat (`CONTACT`).
 - [ ] **Numărul de elevi (1604) și de cadre didactice (155):** de confirmat pentru 2026–2027. Planul de acțiune al
       școlii dă, pentru 2024–2025, 1.606 elevi și 104 cadre didactice. Se modifică în `lib/fetcher.ts` sau în panou.
-- [ ] **Documentele de pe pagina Transparență:** toate cele 18 poziții apar „În curând”; se încarcă din `/studio`.
+- [ ] **Documentele de pe pagina Transparență:** 17 din 18 poziții apar „În curând”; se încarcă din `/studio`. PDI-ul trimite la
+      pagina ISJ Gorj unde e publicat (28.12.2026): de confirmat că e versiunea în vigoare (`TRANSPARENTA_EXTERN`).

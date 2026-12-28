@@ -22,23 +22,13 @@ export default async function TransparentaPage() {
           <AnimatedSection>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 border-t border-line">
               {documente.map((doc: any) => {
-                const inner = (
-                  <>
-                                        <span className="flex-1">{doc.title}</span>
-                    {doc.fileUrl ? <span className="ltt-kicker ltt-accent">PDF ↓</span> : <span className="ltt-kicker text-ink-soft">În curând</span>}
-                  </>
-                );
-                const cls = "font-body text-[16px] text-ink py-4 border-b border-line flex items-center gap-4 transition-colors";
-                
-                return doc.fileUrl ? (
-                  <a key={doc._id} href={doc.fileUrl} target="_blank" rel="noopener noreferrer" className={`${cls} hover:text-accent-text`} download>
-                    {inner}
-                  </a>
-                ) : (
-                  <div key={doc._id} className={`${cls} cursor-default`}>
-                    {inner}
-                  </div>
-                );
+                const cls = "font-body text-[16px] text-ink py-4 border-b border-line flex items-center gap-4";
+                const url = doc.fileUrl ?? doc.extern?.url;
+                const stare = doc.fileUrl ? "PDF ↓" : doc.extern ? `${doc.extern.unde} ↗` : "În curând";
+                const inner = <><span className="flex-1">{doc.title}</span><span className={`ltt-kicker text-right ${url ? "ltt-accent" : "text-ink-soft"}`}>{stare}</span></>;
+                return url
+                  ? <a key={doc._id} href={url} target="_blank" rel="noopener noreferrer" className={`${cls} hover:underline underline-offset-4`}>{inner}</a>
+                  : <div key={doc._id} className={cls}>{inner}</div>;
               })}
             </div>
           </AnimatedSection>
