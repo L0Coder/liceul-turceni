@@ -4,6 +4,7 @@ import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { fetchProfesori, fetchSettings } from "@/lib/fetcher";
 import { imagineCms } from "@/lib/sanity";
 import { CONDUCERE } from "@/lib/constants";
+import { cuNumar } from "@/lib/data";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 
 export const metadata: Metadata = { title: "Profesori", description: "Echipa de conducere și cadrele didactice ale Liceului Tehnologic Turceni, pe catedre." };
@@ -68,7 +69,7 @@ export default async function ProfesoriPage() {
     <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "Profesori" }]} />
       <PaginaAntet eticheta="Oamenii liceului" titlu="Profesori și conducere"
-        subtitlu={`${settings.cadreCount} de cadre didactice, de la creșă până la liceu.`} />
+        subtitlu={`${cuNumar(settings.cadreCount, "cadre didactice")}, de la creșă până la liceu.`} />
 
       {/* Conducere */}
       <section className="py-14 md:py-16 px-6">

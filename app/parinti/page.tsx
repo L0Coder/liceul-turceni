@@ -19,7 +19,7 @@ const sections = [
   ]},
   { title: "Comunicare", items: [
     { icon: "📞", label: "Contact", href: "/contact", desc: "Telefon, email, formular." },
-    { icon: "📄", label: "Transparență", href: "/transparenta", desc: "Regulament, buget, GDPR." },
+    { icon: "📄", label: "Transparență", href: "/transparenta", desc: "Documente publice și cereri de informații." },
     { icon: "📰", label: "Noutăți", href: "/noutati", desc: "Anunțuri oficiale." },
     { icon: "👩‍🏫", label: "Profesori", href: "/profesori", desc: "Echipa didactică." },
   ]},
