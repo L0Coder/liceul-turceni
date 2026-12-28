@@ -1,5 +1,8 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Kicker } from "@/components/ui/Buton";
+
+export const metadata: Metadata = { title: "Pagina nu a fost găsită" };
 
 export default function NotFound() {
   return (

@@ -3,7 +3,6 @@ import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/ui/Widgets";
-import { CookieBanner } from "@/components/ui/CookieBanner";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import { SITE_META, anAdmitere, IS_PRODUCTION_DOMAIN, ADRESA } from "@/lib/constants";
 import { tema } from "@/lib/paleta";
@@ -69,7 +68,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <FloatingContact />
         <ScrollToTop />
-        <CookieBanner />
       </body>
     </html>
   );

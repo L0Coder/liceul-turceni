@@ -15,7 +15,7 @@ export function FloatingContact() {
   }, [open]);
   const rand = "flex items-center justify-between gap-6 px-5 py-4 border-b border-line last:border-0 hover:bg-paper transition-colors";
   return (
-    <div className="floating-widget fixed bottom-6 right-6 z-50 hidden sm:flex flex-col items-end gap-3">
+    <aside aria-label="Contact rapid" className="floating-widget fixed bottom-6 right-6 z-50 hidden sm:flex flex-col items-end gap-3">
       {open && (
         <div id="contact-rapid" className="w-80 rounded-3xl overflow-hidden bg-paper-2 border border-line shadow-2xl mb-1">
           <div className="ltt-kicker text-ink-soft px-5 pt-4 pb-2">Secretariat</div>
@@ -31,7 +31,7 @@ export function FloatingContact() {
           ? <svg {...icon}><path d="M6 6l12 12M18 6L6 18" /></svg>
           : <svg {...icon} width={22} height={22}><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>}
       </button>
-    </div>
+    </aside>
   );
 }
 
@@ -61,39 +61,5 @@ export function DarkModeToggle() {
         ? <svg {...icon} width={16} height={16}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
         : <svg {...icon} width={16} height={16}><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></svg>}
     </button>
-  );
-}
-
-/* ═══ ABSOLVENTI MAP ═══ */
-export function AbsolventiMap() {
-  const data = [
-    { loc: "CEO Turceni", count: 45, type: "Ingineri, tehnicieni" },
-    { loc: "CEO Rovinari", count: 12, type: "Electricieni, mecanici" },
-    { loc: "Universitatea din Craiova", count: 15, type: "Studenți" },
-    { loc: "Politehnică București", count: 8, type: "Studenți inginerie" },
-    { loc: "Firme construcții Gorj", count: 10, type: "Instalatori" },
-    { loc: "Industria auto Craiova", count: 8, type: "Tehnicieni" },
-    { loc: "Firme IT București", count: 6, type: "Programatori" },
-    { loc: "Germania — industrie", count: 5, type: "Sudori certificați" },
-  ];
-  const max = Math.max(...data.map(d => d.count));
-  return (
-    <div>
-      <h3 className="ltt-kicker text-ink-soft mb-6">Unde lucrează și studiază absolvenții</h3>
-      <ul className="border-t border-line">
-        {data.map((d, i) => (
-          <li key={i} className="grid grid-cols-[1fr_auto] sm:grid-cols-[16rem_1fr_3rem] items-center gap-x-6 gap-y-2 py-4 border-b border-line">
-            <div>
-              <div className="font-heading text-lg text-ink">{d.loc}</div>
-              <div className="font-body text-[14px] text-ink-soft">{d.type}</div>
-            </div>
-            <div className="order-3 sm:order-none col-span-2 sm:col-span-1 h-[3px] bg-line">
-              <div className="h-full bg-ink" style={{ width: `${(d.count / max) * 100}%` }} />
-            </div>
-            <span className="font-heading text-2xl text-ink text-right">{d.count}</span>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

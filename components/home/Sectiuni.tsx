@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { InView } from "./InView";
 import { DesenScoala, DesenCaiet, DesenBalon, DesenAtelier, DesenToca } from "./Desene";
-import { TESTIMONIALE, PROFILE_ADMITERE, calendarAdmitere, calendarAdmitereOficial, numarInLitere } from "@/lib/data";
+import { PROFILE_ADMITERE, calendarAdmitere, calendarAdmitereOficial, numarInLitere } from "@/lib/data";
 import { QUICK_ACCESS, anAdmitere, anScolarCurent } from "@/lib/constants";
 import { aziRO, incheiata } from "@/lib/timp";
 import { comune, culoareCategorie, tema } from "@/lib/paleta";
-import { ButonPlin, LinkSubliniat, Kicker } from "@/components/ui/Buton";
+import { ButonPlin, LinkSubliniat } from "@/components/ui/Buton";
 import { GrilaProfiluri } from "@/components/ui/GrilaProfiluri";
 
 /* Secțiunile primei pagini, în ordinea afișării. Pe suprafețele colorate textul e mereu `night`. */
@@ -203,27 +203,6 @@ export function Liceul({ elevi, cadre }: { elevi: number; cadre: number }) {
             </div>
           ))}
         </dl>
-      </InView>
-    </section>
-  );
-}
-
-/* ═══ VOCI — apare doar cu testimoniale reale (CONTINUT_VERIFICAT din lib/data.ts) ═══ */
-
-export function Voci() {
-  return (
-    <section id="voci" className="py-12 md:py-20 px-6">
-      <InView className="max-w-6xl mx-auto">
-        <Kicker className="text-ink-soft">Elevi, absolvenți, părinți</Kicker>
-        <h2 className={`${TITLU} text-ink mt-3`}>Ce spun cei care ne cunosc</h2>
-        <div className="grid md:grid-cols-2 gap-5 mt-9">
-          {TESTIMONIALE.map((q) => (
-            <blockquote key={q.author} className="ltt-rise rounded-3xl ltt-caseta p-7">
-              <p className="font-heading text-2xl leading-snug text-ink">„{q.text}”</p>
-              <footer className="font-body text-[15px] text-ink-soft mt-4">{q.author}, {q.role}</footer>
-            </blockquote>
-          ))}
-        </div>
       </InView>
     </section>
   );

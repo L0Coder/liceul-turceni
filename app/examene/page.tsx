@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
-import { AbsolventiMap } from "@/components/ui/Widgets";
-import { CONTINUT_VERIFICAT } from "@/lib/data";
 import { EXAMENE } from "@/lib/data";
 import { aziRO, incheiata } from "@/lib/timp";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
@@ -66,16 +64,6 @@ export default function ExamenePage() {
           </AnimatedSection>
         </div>
       </section>
-
-      {/* Harta absolvenților — doar după ce școala confirmă cifrele (lib/data.ts) */}
-      {CONTINUT_VERIFICAT.absolventi && (
-      <section id="absolventi" className="py-14 md:py-16 px-6 scroll-mt-24">
-        <div className="max-w-6xl mx-auto">
-          <AnimatedSection><SectionHeader label="Absolvenți" title="Unde ajung elevii noștri" /></AnimatedSection>
-          <AnimatedSection delay={0.1}><AbsolventiMap /></AnimatedSection>
-        </div>
-      </section>
-      )}
     </div>
   );
 }

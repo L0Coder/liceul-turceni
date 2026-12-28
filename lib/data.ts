@@ -1,14 +1,4 @@
 import { anAdmitere } from "./constants";
-/* ═══ CONȚINUT DE VERIFICAT ═══
-   Testimonialele, cifrele despre absolvenți și articolele-exemplu de pe blog au fost scrise
-   ca demonstrație, nu vin de la oameni reali. Rămân ascunse până când școala le confirmă
-   (sau le înlocuiește cu unele reale) și pune aici `true`. */
-export const CONTINUT_VERIFICAT = {
-  testimoniale: false,   // secțiunea „Ce spun cei care ne cunosc” de pe homepage
-  absolventi: false,     // graficul „Unde ajung elevii noștri” de pe pagina Examene
-  articoleDemo: false,   // articolele-exemplu din Jurnal LTT (cele din CMS apar oricum)
-};
-
 /* ═══ PROFILE EDUCAȚIONALE ═══ */
 export interface Profil {
   slug: string; icon: string; title: string; shortDesc: string; fullDesc: string;
@@ -224,14 +214,6 @@ export const NOUTATI: Noutate[] = [
     sursa: "Ordinul nr. 3194/2026, Monitorul Oficial nr. 126 din 16 februarie 2026" },
 ];
 
-/* ═══ TESTIMONIALE ═══ */
-export const TESTIMONIALE = [
-  { text: "LTT mi-a oferit baza carierei. Profesorii de electronică m-au învățat să gândesc practic. Astăzi lucrez la CEO.", author: "Alexandru M.", role: "Absolvent 2018, inginer la CEO" },
-  { text: "Ca părinte, apreciez implicarea profesorilor. Fiul meu a descoperit pasiunea pentru robotică aici.", author: "Maria D.", role: "Părinte" },
-  { text: "Practica în ateliere m-a pregătit pentru lumea reală. Am fost angajat înainte să termin liceul.", author: "Andrei P.", role: "Absolvent 2024, Școala Profesională" },
-  { text: "Erasmus+ mi-a deschis orizonturi. Am fost în Italia și Spania, am lucrat cu elevi din alte țări.", author: "Elena S.", role: "Elevă clasa a XII-a, Filologie" },
-];
-
 /* ═══ EXAMENE ═══
    `pana` = ultima zi a etapei: după ea, pagina Examene o marchează singură ca încheiată. */
 export interface Examen { titlu: string; etape: { text: string; pana: string }[]; sursa: string }
@@ -429,6 +411,7 @@ export const EVENIMENTE_STATICE: { date: string; /** ultima zi, la evenimentele 
   { date: "2027-06-18", title: "Bacalaureat - limba și literatura maternă", type: "examen", description: null },
   { date: "2027-06-18", title: "Încheierea cursurilor", type: "administrativ", description: "Pentru majoritatea claselor, inclusiv clasa a IX-a. Clasele a X-a și a XI-a de la filiera tehnologică și învățământul profesional: 25 iunie 2027." },
   { date: "2027-06-19", endDate: "2027-09-05", title: "Vacanța de vară", type: "vacanta", description: "Clasele a X-a și a XI-a de la filiera tehnologică și învățământul profesional au cursuri până pe 25 iunie." },
+  { date: "2027-06-21", title: "A doua zi de Rusalii", type: "vacanta", description: "Zi liberă legală: nu se țin cursuri nici la clasele a X-a și a XI-a de la filiera tehnologică și învățământul profesional." },
   { date: "2027-06-22", title: "Evaluare Națională - limba și literatura română", type: "examen", description: null },
   { date: "2027-06-24", title: "Evaluare Națională - matematică", type: "examen", description: null },
   { date: "2027-06-25", title: "Evaluare Națională - limba maternă", type: "examen", description: null },

@@ -92,8 +92,8 @@ export default function GDPRPage() {
                 </div>
 
                 <div className="p-4 bg-paper rounded-2xl">
-                  <h3 className="font-semibold text-ink mb-2">b) Preferințele de afișare</h3>
-                  <Bullet>Răspunsul dat bannerului de cookies și alegerea modului luminos sau întunecat se rețin numai în browserul dvs. (stocare locală) și nu sunt transmise liceului</Bullet>
+                  <h3 className="font-semibold text-ink mb-2">b) Preferința de afișare</h3>
+                  <Bullet>Alegerea modului luminos sau întunecat se reține numai în browserul dvs. (stocare locală) și nu este transmisă liceului</Bullet>
                   <Bullet>Detalii: <a href="/cookies" className={L}>Politica de cookies</a></Bullet>
                 </div>
 

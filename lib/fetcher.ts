@@ -7,8 +7,8 @@ import {
   getGalerie, getProfesori, getFaq, getSettings, isSanityConfigured,
 } from "./sanity";
 import { aniDeActivitate, anScolarCurent } from "./constants";
-import { NOUTATI, TESTIMONIALE, EXAMENE, ADMITERE, TRANSPARENTA, TRANSPARENTA_EXTERN, GALERIE_CATEGORII, PROFILE, PROFILE_ADMITERE, EVENIMENTE_STATICE, CONTINUT_VERIFICAT } from "./data";
-import { FAQ_DATA, BLOG_POSTS } from "./data-extra";
+import { NOUTATI, EXAMENE, ADMITERE, TRANSPARENTA, TRANSPARENTA_EXTERN, GALERIE_CATEGORII, PROFILE, PROFILE_ADMITERE, EVENIMENTE_STATICE } from "./data";
+import { FAQ_DATA } from "./data-extra";
 
 // Wrapper sigur — nu crapă dacă Sanity nu e configurat.
 // Tipul e dictat de `fallback` (care are shape-ul corect), nu de fetcher (care e any din GROQ).
@@ -71,15 +71,7 @@ export async function fetchEvenimente() {
 }
 
 export async function fetchArticole() {
-  // Articolele-exemplu (fictive) apar doar dacă școala le-a validat — vezi CONTINUT_VERIFICAT.
-  const staticData = (CONTINUT_VERIFICAT.articoleDemo ? BLOG_POSTS : []).map(p => ({
-    _id: p.slug, title: p.title, slug: p.slug, author: p.author,
-    authorRole: p.authorRole, date: p.date, category: p.category,
-    excerpt: p.excerpt, content: p.content,
-    imageUrl: p.image ? `/imagini/${p.image}` : null,
-  }));
-  const result = await safeFetch(getArticole, staticData);
-  return withRoDates(result);
+  return withRoDates(await safeFetch<any[]>(getArticole, []));
 }
 
 export async function fetchGalerie(): Promise<Array<{ _id: string; title: string; category: string; imageUrl: string | null; date: string | null }>> {
@@ -109,4 +101,4 @@ export async function fetchSettings() {
 }
 
 // Re-export date statice care nu sunt în CMS (încă)
-export { PROFILE, TESTIMONIALE, EXAMENE, ADMITERE, GALERIE_CATEGORII };
+export { PROFILE, EXAMENE, ADMITERE, GALERIE_CATEGORII };

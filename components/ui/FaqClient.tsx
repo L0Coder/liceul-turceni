@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
+import { Pliate } from "@/components/ui/Pliate";
 
 const cats = [
   { k: "all", l: "Toate" }, { k: "admitere", l: "Admitere" },
@@ -8,20 +9,14 @@ const cats = [
 ];
 
 function Acc({ id, q, a }: { id: string; q: string; a: string }) {
-  const [open, setOpen] = useState(false);
   return (
-    <div className="border-b border-line">
-      <button onClick={() => setOpen(!open)} aria-expanded={open} aria-controls={`faq-${id}`}
-        className="group w-full flex items-start justify-between gap-6 py-6 text-left">
-        <span className="font-heading text-xl md:text-2xl text-ink group-hover:text-accent-text transition-colors">{q}</span>
-        <span aria-hidden="true" className={`mt-1 w-9 h-9 rounded-full bg-galben text-night font-bold text-xl leading-none grid place-items-center flex-shrink-0 transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
-      </button>
-      <div id={`faq-${id}`} className={`ltt-raspuns grid transition-[grid-template-rows,visibility] duration-300 ${open ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"}`}>
-        <div className="overflow-hidden">
-          <p className="font-body text-[16px] text-ink-soft leading-[1.7] pb-6 max-w-2xl">{a}</p>
-        </div>
-      </div>
-    </div>
+    <details id={id} className="group scroll-mt-24 border-b border-line">
+      <summary className="flex items-start justify-between gap-6 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <span className="font-heading text-xl md:text-2xl text-ink hover:text-accent-text transition-colors">{q}</span>
+        <span aria-hidden="true" className="mt-1 w-9 h-9 rounded-full bg-galben text-night font-bold text-xl leading-none grid place-items-center flex-shrink-0 transition-transform duration-300 group-open:rotate-45">+</span>
+      </summary>
+      <p className="font-body text-[16px] text-ink-soft leading-[1.7] pb-6 max-w-2xl">{a}</p>
+    </details>
   );
 }
 
@@ -33,6 +28,7 @@ export function FaqClient({ data }: { data: FaqItem[] }) {
 
   return (
     <div className="max-w-4xl">
+      <Pliate />
       <div aria-label="Categorii" className="flex flex-wrap gap-3 mb-8">
         {cats.map(c => (
           <button key={c.k} aria-pressed={f === c.k} onClick={() => setF(c.k)}
