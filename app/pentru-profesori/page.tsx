@@ -11,7 +11,7 @@ const sections = [
     { icon: "📸", label: "Galerie", href: "/galerie", desc: "Laboratoare, ateliere, evenimente." },
   ]},
   { title: "Documente", items: [
-    { icon: "📄", label: "Transparență", href: "/transparenta", desc: "Regulament, hotărâri, organigramă." },
+    { icon: "📄", label: "Transparență", href: "/transparenta", desc: "Documentele publice ale liceului." },
     { icon: "👥", label: "Echipa", href: "/profesori", desc: "Cadrele didactice pe catedre." },
     { icon: "📰", label: "Noutăți", href: "/noutati", desc: "Comunicări oficiale." },
     { icon: "✍️", label: "Blog", href: "/blog", desc: "Publică articole, proiecte." },

@@ -61,7 +61,7 @@ export const PROFILE: Profil[] = [
     imagini: ["02_laboratoare/Lab_electronica_1.jpg", "02_laboratoare/Lab_electronica_2.jpg"] },
   { slug: "electromecanica", icon: "🔧", title: "Electromecanică",
     specializari: ["Tehnician electromecanic", "Electromecanic centrale electrice"],
-    shortDesc: "Motoare, generatoare, sisteme energetice. Parteneriat cu CEO.",
+    shortDesc: "Motoare, generatoare, sisteme energetice. Parteneriat cu Complexul Energetic Oltenia.",
     fullDesc: "Specialiști în motoare electrice, generatoare și sisteme energetice. Parteneriat direct cu Complexul Energetic Oltenia — practică în centrale.",
     discipline: ["Electromecanică", "Mașini electrice", "Instalații electrice", "Automatizări", "Protecția muncii"],
     competente: ["Montaj motoare", "Bobinare", "Instalații de forță", "Securitate electrică", "Diagnosticare"],
@@ -94,6 +94,12 @@ export const PROFILE_FARA_INSCRIERI = PROFILE.filter(p => p.faraInscrieri);
 /** „Șapte profiluri.” — numărul scris în litere, pentru titluri. */
 export function numarInLitere(n: number): string {
   return ["Zero", "Un", "Două", "Trei", "Patru", "Cinci", "Șase", "Șapte", "Opt", "Nouă", "Zece"][n] ?? String(n);
+}
+
+/** „1604 elevi”, dar „155 de cadre”: „de” lipsește când numărul se termină în 01–19. */
+export function cuNumar(n: number, substantiv: string): string {
+  const rest = Math.abs(n) % 100;
+  return `${n} ${n === 0 || (rest >= 1 && rest <= 19) ? "" : "de "}${substantiv}`;
 }
 
 /** Filiera și profilul fiecărei specializări, pentru etichete. */
@@ -143,6 +149,7 @@ export const NOUTATI: Noutate[] = [
       ["Fără concurs separat", "concursul organizat de licee a fost eliminat prin Legea nr. 189/2026"],
       ["Mediile din gimnaziu", "nu intră în media de admitere, dar sunt primul criteriu de departajare la medii egale"],
       ["Filologie bilingv engleză", "probă de limba engleză: înscriere 19 - 21 mai, probe 24 - 28 mai 2027"],
+      ["Locurile pentru elevii romi", "recomandarea scrisă de la o organizație a romilor se depune până la 31 martie 2027, la școala la care învață elevul; după această dată nu mai este luată în considerare"],
       ["Opțiuni", "12 - 16 și 19 iulie 2027"],
       ["Repartizare", "22 iulie 2027"],
     ],
@@ -294,6 +301,7 @@ export const ADMITERE = {
 interface EtapaAdmitere { data: string; eveniment: string; principal?: boolean; /** ultima zi, pentru marcajul „încheiat” */ pana?: string }
 const CALENDAR_ADMITERE: Record<number, EtapaAdmitere[]> = {
   2027: [
+    { data: "Până la 31 martie 2027", pana: "2027-03-31", eveniment: "Pentru locurile destinate elevilor romi: recomandarea scrisă de la o organizație a romilor se depune la școala la care învață elevul" },
     { data: "19 - 21 mai 2027", pana: "2027-05-21", eveniment: "Înscrierea la proba de limba engleză, pentru clasa bilingvă" },
     { data: "24 - 28 mai 2027", pana: "2027-05-28", eveniment: "Proba de limba engleză pentru clasa bilingvă (rezultate finale: 2 iunie)", principal: true },
     { data: "22 - 25 iunie 2027", pana: "2027-06-25", eveniment: "Evaluare Națională (rezultate finale: 7 iulie)", principal: true },
@@ -346,9 +354,10 @@ export function calendarAdmitere(an: number = anAdmitere()): EtapaAdmitere[] {
 }
 
 /* ═══ TRANSPARENȚĂ ═══ */
-/** Documente ale liceului publicate deja în altă parte: până la încărcarea lor aici, lista trimite acolo. */
+/** Documente publicate deja în altă parte (altă pagină a site-ului sau alt site): până la încărcarea lor, lista trimite acolo. */
 export const TRANSPARENTA_EXTERN: Record<string, { url: string; unde: string }> = {
   "PDI — Plan de dezvoltare instituțională": { url: "https://www.isjgorj.ro/2026/08/05/pdi-pas-unitati-de-invatamant/", unde: "Pe site-ul ISJ Gorj" },
+  "Politica GDPR — Protecția datelor personale": { url: "/gdpr", unde: "Vezi pagina" },
 };
 
 export const TRANSPARENTA = [
@@ -402,6 +411,7 @@ export const EVENIMENTE_STATICE: { date: string; /** ultima zi, la evenimentele 
   { date: "2027-03-01", title: "Reluarea cursurilor - modulul 4", type: "eveniment", description: null },
   { date: "2027-03-16", endDate: "2027-03-18", title: "Simulare Evaluare Națională 2027", type: "examen", description: "Rezultate: 30 martie." },
   { date: "2027-03-22", endDate: "2027-03-25", title: "Simulare Bacalaureat 2027", type: "examen", description: "Rezultate: 9 aprilie." },
+  { date: "2027-03-31", title: "Admitere 2027 - ultima zi pentru recomandările elevilor romi", type: "administrativ", description: "Se depun la școala la care învață elevul." },
   { date: "2027-04-05", endDate: "2027-04-09", title: "Bacalaureat 2027 - înscrierea candidaților", type: "examen", description: null },
   { date: "2027-04-12", endDate: "2027-04-23", title: "Bacalaureat 2027 - probele de competențe", type: "examen", description: "Română oral: 12 - 14 aprilie; limba maternă: 14 - 16 aprilie; limba modernă: 19 - 21 aprilie; competențe digitale: 21 - 23 aprilie 2027." },
   { date: "2027-04-19", endDate: "2027-04-23", title: "Săptămâna verde", type: "eveniment", description: "La clasele de liceu tehnologic: săptămână de instruire practică." },

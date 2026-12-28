@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { CONDUCERE, ADRESA } from "@/lib/constants";
+import { cuNumar } from "@/lib/data";
 import { fetchSettings } from "@/lib/fetcher";
 import { ButonPlin, LinkSubliniat } from "@/components/ui/Buton";
 import { DesenScoala } from "@/components/home/Desene";
@@ -18,7 +19,7 @@ export const revalidate = 60;
 const repere = [
   { an: "1982", text: "Înființarea liceului la 1 septembrie, ca necesitate de instruire a salariaților termocentralei Turceni și de asigurare a forței de muncă viitoare." },
   { an: "1990", text: "Reorganizare post-revoluție. Diversificarea ofertei educaționale cu profiluri teoretice alături de cele tehnice." },
-  { an: "2000+", text: "Dezvoltarea parteneriatelor cu Complexul Energetic Oltenia. Introducerea proiectelor Erasmus+ și a mobilităților internaționale." },
+  { an: "2000+", text: "Dezvoltarea parteneriatelor cu industria energetică din zonă, astăzi Complexul Energetic Oltenia. Introducerea proiectelor europene și a mobilităților internaționale, astăzi prin programul Erasmus+." },
   { an: "2012", text: "Redenumirea oficială în Liceul Tehnologic Turceni, conform noii legislații a învățământului." },
   { an: "2016", text: "Locul II la concursul național de educație ecologică Școala Zero Waste - premiu pentru implicarea în protecția mediului." },
   { an: "2020+", text: "Înființarea Clubului de Robotică. Participare la concursuri naționale. Elevă finalistă la competiția Solve for Tomorrow (Samsung România)." },
@@ -64,7 +65,7 @@ export default async function DesprePage() {
               De-a lungul a peste patru decenii, liceul a evoluat de la o instituție industrială la un centru educațional complet, cu profiluri atât teoretice cât și tehnice, școlarizând elevi din Turceni și din localitățile învecinate ale județului Gorj.
             </p>
             <p>
-              Astăzi, liceul este situat în zona centrală a orașului și oferă educație de la creșă până la liceu, cu <strong className="text-ink font-medium">{settings.eleviCount} de elevi</strong> și <strong className="text-ink font-medium">{settings.cadreCount} de cadre didactice</strong>.
+              Astăzi, liceul este situat în zona centrală a orașului și oferă educație de la creșă până la liceu, cu <strong className="text-ink font-medium">{cuNumar(settings.eleviCount, "elevi")}</strong> și <strong className="text-ink font-medium">{cuNumar(settings.cadreCount, "cadre didactice")}</strong>.
             </p>
             <p>
               În 2025, liceul a beneficiat de un proiect PNRR în valoare de <strong className="text-ink font-medium">2.163.924 lei</strong> pentru dotarea cu mobilier modern, laptopuri, table interactive, imprimante multifuncționale și scannere, modernizând laboratoarele de informatică, chimie, fizică, biologie, atelierele și sala de sport.
