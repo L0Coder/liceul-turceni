@@ -67,10 +67,10 @@ html.dark .ltt-nuanta-calda { background-color: rgb(var(--galben) / 0.08); }
 @keyframes ltt-pluteste { 50% { transform: translateX(16px); } }
 .ltt-nor { animation: ltt-pluteste 9s ease-in-out infinite; }
 
-/* Apariție la scroll: textul urcă ușor la loc */
-.ltt-rise { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .7, .2, 1); }
-.is-in .ltt-rise, .ltt-rise.is-in { opacity: 1; transform: none; }
+/* Apariție la derulare: vezi components/home/InView.tsx. Fără clasa .ltt-asteapta, textul e vizibil. */
+.ltt-rise { transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .7, .2, 1); }
+.ltt-asteapta .ltt-rise, .ltt-asteapta.ltt-rise { opacity: 0; transform: translateY(18px); }
 
 @media (prefers-reduced-motion: reduce) {
-  .ltt-rise { opacity: 1; transform: none; }
+  .ltt-asteapta .ltt-rise, .ltt-asteapta.ltt-rise { opacity: 1; transform: none; }
 }
