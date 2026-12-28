@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { InteractiveCalendar } from "@/components/ui/Calendar";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
@@ -14,8 +13,7 @@ export default async function CalendarPage() {
 
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Calendar" }]} />
-      <PaginaAntet eticheta="Anul școlar" titlu="Calendar școlar" subtitlu="Examene, vacanțe, competiții — totul într-un loc." />
+      <PaginaAntet traseu="Calendar" eticheta="Anul școlar" titlu="Calendar școlar" subtitlu="Examene, vacanțe, competiții — totul într-un loc." />
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto"><AnimatedSection><InteractiveCalendar events={events} azi={aziRO()} /></AnimatedSection></div>
       </section>

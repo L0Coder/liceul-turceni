@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { anAdmitere } from "@/lib/constants";
 import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
@@ -18,8 +17,7 @@ export default function AdmiterePage() {
   const azi = aziRO();
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: `Admitere ${anAdmitere()}` }]} />
-      <PaginaAntet culoare="galben" desen={<DesenToca className="w-full" />} eticheta="Clasa a IX-a" titlu={<>Admitere {anAdmitere()}</>} subtitlu={<>Depuneți dosarele la secretariat, {CONTACT.adresa}.</>}>
+      <PaginaAntet traseu={`Admitere ${anAdmitere()}`} culoare="galben" desen={<DesenToca className="w-full" />} eticheta="Clasa a IX-a" titlu={<>Admitere {anAdmitere()}</>} subtitlu={<>Depuneți dosarele la secretariat, {CONTACT.adresa}.</>}>
         <ButonPlin href="/contact" ton="night">Contactează secretariatul</ButonPlin>
         <LinkSubliniat href="/oferta" pe="culoare">Vezi profilurile</LinkSubliniat>
       </PaginaAntet>

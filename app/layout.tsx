@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export const viewport: Viewport = {
-  themeColor: tema.luminos.paper,
+  themeColor: tema.luminos.footer,
 };
 
 // Schema.org — Google înțelege structurat că e o școală

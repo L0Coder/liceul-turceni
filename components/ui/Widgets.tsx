@@ -13,11 +13,11 @@ export function FloatingContact() {
     window.addEventListener("keydown", k);
     return () => window.removeEventListener("keydown", k);
   }, [open]);
-  const rand = "flex items-center justify-between gap-6 px-5 py-4 border-b border-line last:border-0 hover:bg-paper-2 transition-colors";
+  const rand = "flex items-center justify-between gap-6 px-5 py-4 border-b border-line last:border-0 hover:bg-paper transition-colors";
   return (
     <div className="floating-widget fixed bottom-6 right-6 z-50 hidden sm:flex flex-col items-end gap-3">
       {open && (
-        <div id="contact-rapid" className="w-80 rounded-3xl overflow-hidden bg-paper border border-line shadow-2xl mb-1">
+        <div id="contact-rapid" className="w-80 rounded-3xl overflow-hidden bg-paper-2 border border-line shadow-2xl mb-1">
           <div className="ltt-kicker text-ink-soft px-5 pt-4 pb-2">Secretariat</div>
           <a href="tel:+40253335012" className={rand}><span className="font-heading text-lg text-ink">0253-335012</span><span className="ltt-kicker ltt-accent">Sună</span></a>
           <a href="mailto:licturceni@yahoo.com" className={rand}><span className="font-heading text-lg text-ink">licturceni@yahoo.com</span><span className="ltt-kicker ltt-accent">Email</span></a>
@@ -55,7 +55,7 @@ export function DarkModeToggle() {
   };
   if (dark === null) return <div className="w-11 h-11" />;
   return (
-    <button onClick={toggle} className="w-11 h-11 rounded-full grid place-items-center text-ink-soft border-2 border-chenar hover:text-ink hover:border-ink/40 transition-colors"
+    <button onClick={toggle} className="w-11 h-11 rounded-full grid place-items-center text-white border-2 border-white/50 hover:border-white transition-colors"
       aria-label={dark ? "Mod luminos" : "Mod întunecat"} title={dark ? "Mod luminos" : "Mod întunecat"}>
       {dark
         ? <svg {...icon} width={16} height={16}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>

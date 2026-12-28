@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
@@ -34,22 +33,21 @@ const LIMITARI = [
 export default function AccesibilitatePage() {
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Accesibilitate" }]} />
-      <PaginaAntet eticheta="Pentru toți vizitatorii" titlu="Declarație de accesibilitate" subtitlu="Cât de accesibil este site-ul și cum ne semnalați o problemă" />
+      <PaginaAntet traseu="Accesibilitate" eticheta="Pentru toți vizitatorii" titlu="Declarație de accesibilitate" subtitlu="Cât de accesibil este site-ul și cum ne semnalați o problemă" />
 
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-3xl mx-auto">
           <AnimatedSection>
             <div className="space-y-6">
 
-              <div className="bg-paper rounded-2xl border border-line p-6">
+              <div className="bg-paper-2 rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Angajament</h2>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed">
                   Liceul Tehnologic Turceni se angajează să asigure accesibilitatea site-ului pentru toate persoanele, inclusiv pentru persoanele cu dizabilități, conform Ordonanței de urgență a Guvernului nr. 112/2018 privind accesibilitatea site-urilor web și a aplicațiilor mobile ale organismelor din sectorul public, aprobată prin Legea nr. 90/2019, care transpune Directiva (UE) 2016/2102.
                 </p>
               </div>
 
-              <div className="bg-paper rounded-2xl border border-line p-6">
+              <div className="bg-paper-2 rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Starea de conformitate</h2>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed mb-3">
                   Acest site este <strong>parțial conform</strong> cu standardul WCAG 2.1, nivel AA.
@@ -67,7 +65,7 @@ export default function AccesibilitatePage() {
                 </ul>
               </div>
 
-              <div className="bg-paper rounded-2xl border border-line p-6">
+              <div className="bg-paper-2 rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Limitări cunoscute</h2>
                 <ul className="space-y-2">
                   {LIMITARI.map((m) => (
@@ -78,7 +76,7 @@ export default function AccesibilitatePage() {
                 </ul>
               </div>
 
-              <div className="bg-paper rounded-2xl border border-line p-6">
+              <div className="bg-paper-2 rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Feedback și contact</h2>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed">
                   Dacă întâmpinați dificultăți de accesare a oricărei pagini de pe acest site, vă rugăm să ne contactați:<br /><br />
@@ -89,7 +87,7 @@ export default function AccesibilitatePage() {
                 </p>
               </div>
 
-              <div className="bg-paper rounded-2xl border border-line p-6">
+              <div className="bg-paper-2 rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Procedura de aplicare</h2>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed">
                   Dacă nu primiți un răspuns satisfăcător la solicitarea dvs., vă puteți adresa Autorității pentru Digitalizarea României (ADR), care controlează respectarea acestor obligații: <a href="mailto:monitorizare.accesibilitateweb@adr.gov.ro" className={L}>monitorizare.accesibilitateweb@adr.gov.ro</a>, <a href="https://www.adr.gov.ro/accesibilitate-site-uri-web" target="_blank" rel="noopener noreferrer" className={L}>adr.gov.ro</a>.

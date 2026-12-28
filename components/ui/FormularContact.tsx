@@ -6,7 +6,7 @@ import { CONTACT, FORMSPREE_ID } from "@/lib/constants";
    Fără el, formularul deschide aplicația de email a vizitatorului cu mesajul deja completat —
    așa nu se pierde niciun mesaj cât timp Formspree nu e configurat. */
 
-const camp = "w-full rounded-2xl px-4 py-3 border-2 border-chenar bg-paper font-body text-[16px] text-ink focus:border-ink transition-colors placeholder:text-ink-soft/60";
+const camp = "w-full rounded-2xl px-4 py-3 border-2 border-chenar bg-paper-2 font-body text-[16px] text-ink focus:border-ink transition-colors placeholder:text-ink-soft/60";
 const eticheta = "block ltt-kicker text-ink-soft mb-2";
 
 export function FormularContact() {

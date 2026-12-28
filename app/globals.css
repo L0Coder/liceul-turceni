@@ -14,10 +14,10 @@ body { overflow-x: hidden; overflow-wrap: break-word; }
 /* Focus: conturul are culoarea textului, deci se vede pe orice fundal; pe suprafețele colorate, bleumarin */
 *:focus-visible { outline: 3px solid rgb(var(--ink)); outline-offset: 3px; }
 .ltt-plin :focus-visible, .ltt-plin:focus-visible { outline-color: rgb(var(--night)); }
-footer :focus-visible { outline-color: rgb(var(--galben)); }
+header :focus-visible, footer :focus-visible { outline-color: rgb(var(--galben)); }
 
 /* Skip to content */
-.skip-link { position: absolute; top: -100px; left: 16px; z-index: 9999; background: #10223a; color: #fff; padding: 12px 24px; border-radius: 0 0 8px 8px; font-size: 14px; transition: top 0.3s; }
+.skip-link { position: absolute; top: -100px; left: 16px; z-index: 9999; background: rgb(var(--galben)); color: rgb(var(--night)); font-weight: 700; padding: 12px 24px; border-radius: 0 0 8px 8px; font-size: 14px; transition: top 0.3s; }
 .skip-link:focus { top: 0; }
 
 /* Tipărire: tot conținutul, inclusiv ce apare pe ecran abia la derulare și răspunsurile închise din FAQ;
@@ -53,6 +53,10 @@ body { color: rgb(var(--ink)); }
 .ltt-nuanta-calda { background-color: rgb(var(--galben) / 0.25); }
 html.dark .ltt-nuanta { background-color: rgb(var(--turcoaz) / 0.10); }
 html.dark .ltt-nuanta-calda { background-color: rgb(var(--galben) / 0.08); }
+
+/* Caseta: albă pe crem, cu un contur subțire ca să se desprindă; în modul întunecat ajunge culoarea */
+.ltt-caseta { background-color: rgb(var(--paper-2)); box-shadow: 0 0 0 1px rgb(var(--line)); }
+html.dark .ltt-caseta { box-shadow: none; }
 
 /* Accentul ca text mic: portocaliul liceului, închis destul pentru AA pe ambele hârtii */
 .ltt-accent { color: rgb(var(--accent-text)); }

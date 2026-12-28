@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection, SectionHeader } from "@/components/ui/SectionHeader";
 import { FormularContact } from "@/components/ui/FormularContact";
@@ -20,8 +19,7 @@ const info: { label: string; value: string; href?: string }[] = [
 export default function ContactPage() {
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Contact" }]} />
-      <PaginaAntet eticheta="Secretariat" titlu="Contact" subtitlu="Ne găsiți la secretariat, la telefon sau pe email." />
+      <PaginaAntet traseu="Contact" eticheta="Secretariat" titlu="Contact" subtitlu="Ne găsiți la secretariat, la telefon sau pe email." />
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.4fr] gap-14 md:gap-20">
           <AnimatedSection>

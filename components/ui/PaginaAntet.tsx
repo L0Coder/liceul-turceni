@@ -1,16 +1,19 @@
 import { Kicker } from "./Buton";
+import { Breadcrumbs } from "./Breadcrumbs";
 
-const FUNDAL = { sobru: "bg-paper-2 text-ink", galben: "bg-galben text-night", turcoaz: "bg-turcoaz text-night", portocaliu: "bg-portocaliu text-night", albastru: "bg-albastru text-night", verde: "bg-verde text-night", roz: "bg-roz text-night" } as const;
+const FUNDAL = { sobru: "ltt-nuanta text-ink", galben: "bg-galben text-night", turcoaz: "bg-turcoaz text-night", portocaliu: "bg-portocaliu text-night", albastru: "bg-albastru text-night", verde: "bg-verde text-night", roz: "bg-roz text-night" } as const;
 
 /** Antetul paginilor interioare. Paginile pentru elevi primesc o `culoare` și un desen;
     cele oficiale (examene, transparență, GDPR...) rămân „sobre”. */
-export function PaginaAntet({ titlu, subtitlu, eticheta, culoare = "sobru", desen, children }: {
-  titlu: React.ReactNode; subtitlu?: React.ReactNode; eticheta?: string; culoare?: keyof typeof FUNDAL;
+export function PaginaAntet({ traseu, titlu, subtitlu, eticheta, culoare = "sobru", desen, children }: {
+  /** numele paginii în „Acasă › …”; lipsește pe paginile-portal */
+  traseu?: string; titlu: React.ReactNode; subtitlu?: React.ReactNode; eticheta?: string; culoare?: keyof typeof FUNDAL;
   desen?: React.ReactNode; children?: React.ReactNode;
 }) {
   const viu = culoare !== "sobru";
   return (
-    <section className={`px-6 py-12 md:py-16 ${FUNDAL[culoare]} ${viu ? "ltt-plin" : "border-y border-line"}`}>
+    <section className={`px-6 ${traseu ? "pt-2 pb-12 md:pb-16" : "py-12 md:py-16"} ${FUNDAL[culoare]} ${viu ? "ltt-plin" : "border-b border-line"}`}>
+      {traseu && <div className="max-w-6xl mx-auto mb-7 md:mb-9"><Breadcrumbs pagina={traseu} /></div>}
       <div className={`max-w-6xl mx-auto ${desen ? "grid md:grid-cols-[1.4fr_1fr] gap-8 items-center" : ""}`}>
         <div>
           {eticheta && (viu

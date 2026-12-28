@@ -42,7 +42,7 @@ export function InteractiveCalendar({ events, azi }: { events: CalEvent[]; azi: 
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
-      <div className="lg:col-span-3 rounded-3xl bg-paper-2 p-4 sm:p-7">
+      <div className="lg:col-span-3 rounded-3xl ltt-caseta p-4 sm:p-7">
         <div className="flex items-center justify-between mb-5">
           <button onClick={() => muta(-1)} className={buton} aria-label="Luna anterioară">←</button>
           <h2 aria-live="polite" className="font-heading text-2xl text-ink">{MONTHS[luna]} {an}</h2>
@@ -74,7 +74,7 @@ export function InteractiveCalendar({ events, azi }: { events: CalEvent[]; azi: 
           ))}
         </ul>
       </div>
-      <div className="lg:col-span-2 rounded-3xl bg-paper-2 p-5 sm:p-7">
+      <div className="lg:col-span-2 rounded-3xl ltt-caseta p-5 sm:p-7">
         <div className="flex items-center justify-between gap-3 mb-4">
           <h2 className="font-heading text-2xl text-ink">{ales ? ziLuna(ales) : `În ${MONTHS[luna].toLowerCase()}`}</h2>
           {ales && <button onClick={() => setAles(null)} className="min-h-11 font-body font-bold text-[15px] text-ink underline underline-offset-4">Toată luna</button>}

@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CONTACT } from "@/lib/constants";
@@ -15,8 +14,7 @@ export default async function TransparentaPage() {
 
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Transparență" }]} />
-      <PaginaAntet eticheta="Documente publice" titlu="Transparență instituțională" subtitlu="Regulamente, rapoarte, buget, hotărâri și alte documente de interes public ale liceului." />
+      <PaginaAntet traseu="Transparență" eticheta="Documente publice" titlu="Transparență instituțională" subtitlu="Regulamente, rapoarte, buget, hotărâri și alte documente de interes public ale liceului." />
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection>
@@ -37,7 +35,7 @@ export default async function TransparentaPage() {
             </div>
           </AnimatedSection>
           <AnimatedSection delay={0.2}>
-            <div id="solicitare" className="scroll-mt-28 mt-14 p-8 rounded-3xl bg-paper-2 max-w-3xl">
+            <div id="solicitare" className="scroll-mt-28 mt-14 p-8 rounded-3xl ltt-caseta max-w-3xl">
               <h3 className="font-heading text-2xl text-ink mb-3">Solicitare informații publice</h3>
               <p className="font-body text-[16px] text-ink-soft leading-relaxed">
                 Conform Legii 544/2001, puteți solicita informații la adresa: {CONTACT.adresa} sau pe email la{" "}
