@@ -19,18 +19,18 @@ const info: { label: string; value: string; href?: string }[] = [
 
 export default function ContactPage() {
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "Contact" }]} />
       <PaginaAntet eticheta="Secretariat" titlu="Contact" subtitlu="Ne găsiți la secretariat, la telefon sau pe email." />
-      <section className="py-20 md:py-24 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.4fr] gap-14 md:gap-20">
           <AnimatedSection>
             <SectionHeader label="Date de contact" title="Secretariatul" />
             <dl className="border-t border-line">
               {info.map(it => (
                 <div key={it.label} className="grid grid-cols-[7rem_1fr] gap-4 py-4 border-b border-line">
-                  <dt className="ltt-kicker !text-[10px] text-ink-soft pt-1">{it.label}</dt>
-                  <dd className="font-body text-[15px] text-ink">{it.href ? <a href={it.href} className="hover:underline underline-offset-4">{it.value}</a> : it.value}</dd>
+                  <dt className="ltt-kicker text-ink-soft pt-1">{it.label}</dt>
+                  <dd className="font-body text-[16px] text-ink">{it.href ? <a href={it.href} className="hover:underline underline-offset-4">{it.value}</a> : it.value}</dd>
                 </div>
               ))}
             </dl>
@@ -43,12 +43,12 @@ export default function ContactPage() {
       </section>
 
       {/* Google Maps */}
-      <section className="py-20 px-6 ltt-nuanta">
+      <section className="py-14 md:py-16 px-6 ltt-nuanta">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection>
             <SectionHeader label="Hartă" title="Unde ne găsești" />
             <HartaGoogle />
-            <p className="font-body text-[13px] text-ink-soft mt-3">
+            <p className="font-body text-[14px] text-ink-soft mt-3">
               Str. Educației nr. 1, Turceni 217520, Județul Gorj — pe drumul județean DJ 674
             </p>
           </AnimatedSection>

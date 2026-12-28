@@ -71,8 +71,7 @@ components/
 │                               Calendar, FaqClient, Widgets, CookieBanner,
 │                               ScrollToTop, Breadcrumbs
 ├── layout/                     Header, Footer, PortalPage
-└── home/                       Homepage: Sectiuni (hero, drumul, profiluri…),
-                                Desene (ilustrații SVG), scroll (efecte la derulare)
+└── home/                       Homepage: Sectiuni; Desene (ilustrații SVG colorate); InView
 
 lib/
 ├── paleta.ts                   Toate culorile site-ului (luminos, întunecat, siglă)
@@ -140,6 +139,9 @@ Site-ul funcționează mereu, indiferent de starea CMS-ului.
 - Testimonialele de pe homepage și graficul absolvenților (`lib/data.ts`) — **fictive, ascunse** până când `CONTINUT_VERIFICAT` din același fișier e trecut pe `true` după înlocuirea lor cu date reale. La fel articolele-exemplu de blog.
 - Oferta propusă pentru clasa a IX-a de anul viitor (`OFERTA_PROPUSA` în `lib/data.ts`), afișată pe pagina Admitere cu mențiunea că e o propunere. După aprobarea planului de școlarizare se corectează lista și se pune `aprobata: true`; secțiunea dispare singură la 1 septembrie
 - Calendarul admiterii (`CALENDAR_ADMITERE`) și cardurile de pe pagina Examene (`EXAMENE`), în `lib/data.ts`; se actualizează în fiecare toamnă, după publicarea ordinelor
+- Anunțurile din cod (`NOUTATI`): `puncte` afișează detaliile ca listă, `sursa` apare dedesubt; primele patru se văd întregi, restul la clic
+- Evenimentele din calendar (`EVENIMENTE_STATICE`): `endDate` pentru vacanțe și perioade; aceeași opțiune există în panou („Ultima zi”)
+- Etapele trecute de pe paginile Admitere și Examene se marchează singure „încheiat” (câmpul `pana`), iar prima pagină arată doar ce urmează
 - Informațiile din portaluri (Elevi, Părinți, etc.)
 - Datele de contact (telefon, adresă, email) (`lib/constants.ts`)
 - Programul orelor pentru gimnaziu și liceu — ora de început, durata orei și a pauzei (`PROGRAM_ORE` în `lib/constants.ts`); tabelul de pe paginile Elevi/Părinți și răspunsul din FAQ se generează automat
@@ -205,7 +207,9 @@ Până atunci formularul nu pierde mesaje: deschide aplicația de email a vizita
 
 **Prin CMS (recomandat pentru galerie):** Studio → Galerie foto → Upload → Publish. Ajung pe CDN Sanity automat.
 
-**Prin cod (pentru profiluri, homepage):** Pune fișierele în `public/imagini/` cu structura din `lib/data.ts`. Apoi `git push`.
+**Prin cod (profiluri și galerie):** cât timp o imagine din `public/imagini/` are `"status": "placeholder"` în `MANIFEST.json`, site-ul arată în locul ei un desen colorat. Pui fotografia cu același nume, în același folder, schimbi starea în `"real"`, apoi `git push`: poza apare singură în Galerie și în Ofertă.
+
+**Culori:** vii pe paginile pentru elevi, sobre pe cele oficiale. Fiecare profil și fiecare categorie de anunțuri are culoarea ei, în `lib/paleta.ts`. Pe suprafețele colorate textul e mereu bleumarin (`night`), nu alb.
 
 ---
 
@@ -248,7 +252,7 @@ Vercel redeploy automat în 1-2 minute.
 
 **CMS:** Sanity Studio integrat — secretariatul gestionează conținut din browser
 
-**Interactivitate:** Dark mode, homepage cu efecte la derulare (etapele IX–XII, profiluri care alunecă orizontal, desene care se trasează singure), calendar interactiv, comparator de profiluri, FAQ cu accordion și filtrare, buton scroll-to-top, breadcrumbs cu schema.org SEO, Google Maps pe pagina de contact
+**Interactivitate:** mod întunecat (numai la cerere, din buton; site-ul pornește mereu luminos), homepage cu ilustrații colorate, calendar interactiv, comparator de profiluri, FAQ cu accordion și filtrare, buton scroll-to-top, breadcrumbs cu schema.org SEO, Google Maps pe pagina de contact
 
 **Comunicare:** Formular de contact (Formspree), buton floating Telefon + Email + FAQ, linkuri instituționale (ISJ Gorj, Ministerul Educației și Cercetării, ARACIP, PlusEdu)
 
@@ -267,7 +271,7 @@ Vercel redeploy automat în 1-2 minute.
 - **Sanity v6** — CMS headless
 - **Formspree** — formular contact
 - **Vercel** — hosting gratuit
-- **Playfair Display + DM Sans** — fonturi
+- **Bricolage Grotesque + DM Sans** — fonturi
 
 ---
 

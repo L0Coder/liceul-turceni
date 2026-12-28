@@ -7,7 +7,7 @@ import {
   getGalerie, getProfesori, getFaq, getSettings, isSanityConfigured,
 } from "./sanity";
 import { aniDeActivitate, anScolarCurent } from "./constants";
-import { NOUTATI, TESTIMONIALE, EXAMENE, ADMITERE, TRANSPARENTA, GALERIE_CATEGORII, PROFILE, PROFILE_ADMITERE, EVENIMENTE_STATICE, CONTINUT_VERIFICAT } from "./data";
+import { NOUTATI, TESTIMONIALE, EXAMENE, ADMITERE, TRANSPARENTA, TRANSPARENTA_EXTERN, GALERIE_CATEGORII, PROFILE, PROFILE_ADMITERE, EVENIMENTE_STATICE, CONTINUT_VERIFICAT } from "./data";
 import { FAQ_DATA, BLOG_POSTS } from "./data-extra";
 
 // Wrapper sigur — nu crapă dacă Sanity nu e configurat.
@@ -50,7 +50,7 @@ export async function fetchNoutati() {
   const staticData = NOUTATI.map(n => ({
     _id: n.slug, title: n.title, slug: n.slug, category: n.category,
     date: n.date, excerpt: n.excerpt, content: n.content,
-    imageUrl: n.image ? `/imagini/${n.image}` : null,
+    imageUrl: n.image ? `/imagini/${n.image}` : null, puncte: n.puncte, sursa: n.sursa,
   }));
   const result = await safeFetch(getNoutati, staticData);
   return withRoDates(result);
@@ -58,7 +58,7 @@ export async function fetchNoutati() {
 
 export async function fetchDocumente() {
   const staticData = TRANSPARENTA.map((t, i) => ({
-    _id: `doc-${i}`, title: t, category: "altele", date: null, description: null, fileUrl: null,
+    _id: `doc-${i}`, title: t, category: "altele", date: null, description: null, fileUrl: null as string | null, extern: TRANSPARENTA_EXTERN[t],
   }));
   const result = await safeFetch(getDocumente, staticData);
   return withRoDates(result);

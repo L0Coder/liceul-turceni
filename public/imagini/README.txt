@@ -31,7 +31,8 @@
 # 1. Faceți fotografia reală
 # 2. Redenumiți-o EXACT ca placeholder-ul (ex: Lab_fizica_1.jpg)
 # 3. Puneți-o în ACELAȘI folder
-# 4. Ștergeți placeholder-ul
+# 4. În MANIFEST.json schimbați "status" din "placeholder" în "real".
+#    Până atunci site-ul arată un desen colorat în locul imaginii.
 #
 # MANIFEST.json conține lista completă cu detalii pentru fiecare imagine.
 #

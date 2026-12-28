@@ -71,7 +71,20 @@ Textul Regulamentului se citește pe eur-lex.europa.eu, forma consolidată a Reg
 - [ ] **Actualizarea declarației:** actul ar cere elaborarea anuală și actualizarea în 3 zile de la o modificare
       (aceeași sursă); normele din 2022 cer și notificarea ADR. De confirmat și de verificat dacă liceul a notificat.
 
-## 5. Platforma
+## 5. Afirmații despre dotări și activități — de confirmat la școală
+
+Scoase de pe site la 28.12.2026, pentru că nu aveau o dovadă: certificările Cambridge, „laboratoare echipate modern”,
+strungurile, frezele și CNC-ul din ateliere, „locuri fruntașe la concursuri naționale de robotică”, „rată ridicată de
+angajare”. Dacă școala le confirmă, se pun la loc în `lib/data.ts`.
+
+- [ ] **Clubul de robotică** (FAQ, `lib/data-extra.ts`): două întâlniri pe săptămână, laborator dedicat, Arduino,
+      Raspberry Pi, imprimantă 3D.
+- [ ] **Practica la firme** și partenerii (FAQ, pagina Viitori elevi).
+
+## 6. Platforma
+
+- [ ] **Google:** site-ul rămâne neindexat (decizie din 28.12.2026) până la mutarea pe domeniul propriu.
+- [ ] **Panoul `/studio`:** proiectul Sanity nu e conectat; pagina spune asta. Se conectează după pașii din README.
 
 - [ ] **Panoul `/studio` după trecerea la Sanity 6:** autentificare, deschiderea unui anunț, editare, publicare.
 - [ ] **Conținutul din CMS** (anunțuri, evenimente, documente): la zi și fără date personale inutile.
@@ -81,4 +94,5 @@ Textul Regulamentului se citește pe eur-lex.europa.eu, forma consolidată a Reg
       publicat de ISJ Gorj, are în antet „Str. Culturii nr. 1, 217530”. De confirmat la secretariat (`CONTACT`).
 - [ ] **Numărul de elevi (1604) și de cadre didactice (155):** de confirmat pentru 2026–2027. Planul de acțiune al
       școlii dă, pentru 2024–2025, 1.606 elevi și 104 cadre didactice. Se modifică în `lib/fetcher.ts` sau în panou.
-- [ ] **Documentele de pe pagina Transparență:** toate cele 18 poziții apar „În curând”; se încarcă din `/studio`.
+- [ ] **Documentele de pe pagina Transparență:** 17 din 18 poziții apar „În curând”; se încarcă din `/studio`. PDI-ul trimite la
+      pagina ISJ Gorj unde e publicat (28.12.2026): de confirmat că e versiunea în vigoare (`TRANSPARENTA_EXTERN`).

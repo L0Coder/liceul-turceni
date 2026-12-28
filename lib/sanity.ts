@@ -65,7 +65,7 @@ export async function getDocumente() {
 export async function getEvenimente() {
   return query(
     `*[_type == "eveniment"] | order(date asc) {
-      _id, title, date, type, description
+      _id, title, date, endDate, type, description
     }`
   );
 }

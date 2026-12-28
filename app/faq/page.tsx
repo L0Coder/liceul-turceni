@@ -11,7 +11,7 @@ export default async function FAQPage() {
   const faq = await fetchFaq();
 
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "FAQ" }]} />
       <PaginaAntet eticheta="Răspunsuri" titlu="Întrebări frecvente" subtitlu="Admitere, orar, burse, examene, practică — răspunsurile pe care le căutați cel mai des." />
       <section className="py-16 md:py-20 px-6">

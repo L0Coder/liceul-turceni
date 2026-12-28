@@ -1,5 +1,7 @@
 export const NAV_ITEMS = [
   { label: "Acasă", href: "/" },
+  { label: "Oferta", href: "/oferta" },
+  { label: "Noutăți", href: "/noutati" },
   { label: "Elevi", href: "/elevi" },
   { label: "Părinți", href: "/parinti" },
   { label: "Viitori elevi", href: "/viitori-elevi" },
@@ -86,6 +88,10 @@ export const DPO = {
   email: CONTACT.email,
   mentiune: "În atenția responsabilului cu protecția datelor (DPO)",
 } as const;
+
+/** Formularul de contact trimite prin Formspree numai dacă pe Vercel e setat NEXT_PUBLIC_FORMSPREE_ID;
+    altfel deschide aplicația de email a vizitatorului. */
+export const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
 /* ═══ ADRESA SITE-ULUI ═══
    SURSĂ UNICĂ. Folosită de sitemap, robots.txt, breadcrumbs, OpenGraph și

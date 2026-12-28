@@ -1,30 +1,37 @@
 import Link from "next/link";
 
-/* Butoanele site-ului: unul plin (cerneală) și unul ca link subliniat. Pe fundal închis, `light`. */
+/* Butoanele site-ului: `ButonPlin` pentru acțiunea principală și `LinkSubliniat` pentru cea secundară.
+   Pe suprafețe colorate se folosește ton="night". */
 
-const plin = "group inline-flex items-center justify-center gap-3 px-7 py-4 ltt-kicker !text-[12px] transition-colors";
+const TON = {
+  accent: "bg-accent text-night hover:bg-accent-hover",
+  night: "bg-night text-white hover:bg-white hover:text-night",
+  galben: "bg-galben text-night hover:bg-white",
+} as const;
 
-export function ButonCerneala({ href, children, light = false, onClick, type }: {
-  href?: string; children: React.ReactNode; light?: boolean; onClick?: () => void; type?: "submit" | "button";
+export function ButonPlin({ href, children, ton = "accent", onClick, type }: {
+  href?: string; children: React.ReactNode; ton?: keyof typeof TON; onClick?: () => void; type?: "submit" | "button";
 }) {
-  const cls = `${plin} ${light ? "bg-chalk text-night hover:bg-accent-bright" : "bg-ink text-paper hover:bg-accent hover:text-white"}`;
+  const cls = `group inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-body font-bold text-[16px] leading-tight transition-colors ${TON[ton]}`;
   const inner = <>{children}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span></>;
   if (href) return <Link href={href} className={cls}>{inner}</Link>;
   return <button type={type ?? "button"} onClick={onClick} className={cls}>{inner}</button>;
 }
 
-export function LinkSubliniat({ href, children, light = false, extern = false }: {
-  href: string; children: React.ReactNode; light?: boolean; extern?: boolean;
+/** `pe`: suprafața pe care stă linkul (pagina obișnuită, o culoare plină sau fundal bleumarin). */
+export function LinkSubliniat({ href, children, pe = "pagina" }: {
+  href: string; children: React.ReactNode; pe?: "pagina" | "culoare" | "night";
 }) {
-  const cls = `inline-block ltt-kicker !text-[12px] py-3 border-b transition-colors ${light ? "text-white border-white/40 hover:border-white" : "text-ink border-ink/40 hover:border-ink"}`;
-  if (extern) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{children} ↗</a>;
-  return <Link href={href} className={cls}>{children}</Link>;
+  const culoare = { pagina: "text-ink decoration-accent", culoare: "text-night decoration-night/50", night: "text-white decoration-galben" }[pe];
+  return (
+    <Link href={href} className={`inline-block font-body font-bold text-[16px] py-2.5 underline decoration-[3px] underline-offset-[6px] hover:decoration-[5px] ${culoare}`}>{children}</Link>
+  );
 }
 
 export function Kicker({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`ltt-kicker flex items-center gap-3 ${className}`}>
-      <span aria-hidden="true" className="w-8 h-px bg-current opacity-60" />{children}
+    <div className={`ltt-kicker flex items-center gap-2.5 ${className}`}>
+      <span aria-hidden="true" className="w-6 h-1.5 rounded-full bg-accent" />{children}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Newsreader, DM_Sans } from "next/font/google";
+import { Bricolage_Grotesque, DM_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/ui/Widgets";
@@ -9,9 +9,9 @@ import { SITE_META, anAdmitere, IS_PRODUCTION_DOMAIN } from "@/lib/constants";
 import { tema } from "@/lib/paleta";
 import "./globals.css";
 
-// Titluri: serif editorial (Newsreader), corp de text: DM Sans.
+// Titluri: Bricolage Grotesque (gros, prietenos), corp de text: DM Sans.
 // Ambele cu latin-ext, pentru diacriticele românești.
-const heading = Newsreader({ subsets: ["latin", "latin-ext"], variable: "--font-heading", display: "swap", style: ["normal", "italic"], axes: ["opsz"] });
+const heading = Bricolage_Grotesque({ subsets: ["latin", "latin-ext"], variable: "--font-heading", display: "swap" });
 const dmSans = DM_Sans({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
@@ -28,10 +28,7 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: tema.luminos.paper },
-    { media: "(prefers-color-scheme: dark)", color: tema.intunecat.paper },
-  ],
+  themeColor: tema.luminos.paper,
 };
 
 // Schema.org — Google înțelege structurat că e o școală
@@ -59,13 +56,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="ro" className={`${heading.variable} ${dmSans.variable}`} suppressHydrationWarning>
       <head>
-        {/* Anti-flash: aplică dark mode ÎNAINTE de primul paint */}
+        {/* Site-ul pornește mereu luminos; modul întunecat se aplică doar cui l-a ales din buton, ÎNAINTE de primul paint */}
         <script dangerouslySetInnerHTML={{ __html:
-          `try{var s=localStorage.getItem("ltt-dark-mode");if(s==="true"||(!s&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}`
+          `try{if(localStorage.getItem("ltt-dark-mode")==="true")document.documentElement.classList.add("dark")}catch(e){}`
         }} />
         {/* Fără JavaScript, conținutul animat la scroll trebuie să fie vizibil de la început */}
         <noscript><style dangerouslySetInnerHTML={{ __html:
-          `.ltt-rise{opacity:1!important;transform:none!important}.ltt-draw *{stroke-dashoffset:0!important}.ltt-draw .ltt-fill{opacity:1!important}main [style*="opacity: 0"]{opacity:1!important;transform:none!important}`
+          `.ltt-rise{opacity:1!important;transform:none!important}`
         }} /></noscript>
       </head>
       <body className="font-body bg-paper text-ink antialiased">

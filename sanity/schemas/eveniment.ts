@@ -6,7 +6,8 @@ export default defineType({
   type: "document",
   fields: [
     defineField({ name: "title", title: "Titlu", type: "string", validation: (r) => r.required() }),
-    defineField({ name: "date", title: "Data", type: "date", validation: (r) => r.required() }),
+    defineField({ name: "date", title: "Data (prima zi)", type: "date", validation: (r) => r.required() }),
+    defineField({ name: "endDate", title: "Ultima zi (opțional, pentru vacanțe și perioade)", type: "date", validation: (r) => r.min(r.valueOfField("date")) }),
     defineField({
       name: "type", title: "Tip eveniment", type: "string",
       options: { list: [
