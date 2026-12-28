@@ -1,7 +1,6 @@
-import { HeroAcasa, Liceul, Drumul, Profiluri, Noutati, Voci, Admitere } from "@/components/home/Sectiuni";
+import { HeroAcasa, Liceul, Drumul, Profiluri, Noutati, Admitere } from "@/components/home/Sectiuni";
 import { fetchNoutati, fetchSettings } from "@/lib/fetcher";
 import { anAdmitere } from "@/lib/constants";
-import { CONTINUT_VERIFICAT } from "@/lib/data";
 
 // Homepage-ul citește din CMS — anunțurile noi și statisticile actualizate
 // apar aici în maxim 60 de secunde, ca pe restul paginilor.
@@ -18,6 +17,5 @@ export default async function HomePage() {
     <Profiluri />
     <Drumul />
     <Liceul elevi={settings.eleviCount} cadre={settings.cadreCount} />
-    {CONTINUT_VERIFICAT.testimoniale && <Voci />}
   </>);
 }

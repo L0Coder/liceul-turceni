@@ -5,7 +5,7 @@ import { imagineCms } from "@/lib/sanity";
 import { DesenAvizier } from "@/components/home/Desene";
 import { culoareCategorie } from "@/lib/paleta";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
-import { DeschideAnunt } from "@/components/ui/DeschideAnunt";
+import { Pliate } from "@/components/ui/Pliate";
 
 export const metadata: Metadata = { title: "Noutăți", description: "Ultimele noutăți de la Liceul Tehnologic Turceni." };
 
@@ -45,7 +45,7 @@ export default async function NoutatiPage() {
 
   return (
     <div className="pt-[75px]">
-      <DeschideAnunt />
+      <Pliate />
       <PaginaAntet traseu="Noutăți" culoare="galben" desen={<DesenAvizier className="w-full" />} eticheta="Avizier" titlu="Noutăți și anunțuri" subtitlu="Anunțurile oficiale ale liceului: an școlar, examene, vacanțe și evenimente." />
       <section className="py-16 md:py-20 px-6">
         <div className="max-w-5xl mx-auto grid gap-5">

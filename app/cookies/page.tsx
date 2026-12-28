@@ -30,30 +30,19 @@ export default function CookiesPage() {
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Ce cookies folosim?</h2>
                 <div className="space-y-4">
                   <div className="p-5 bg-paper border-l-2 border-ink/40">
-                    <h3 className="ltt-kicker text-ink mb-2">Preferințe păstrate în browser (strict necesare)</h3>
+                    <h3 className="ltt-kicker text-ink mb-2">Preferința de afișare, păstrată în browser</h3>
                     <p className="font-body text-[14px] text-ink-soft">
-                      Site-ul nu setează cookies proprii. Două preferințe se păstrează în stocarea locală a browserului și nu sunt transmise liceului. Sunt strict necesare și nu necesită consimțământ.
+                      Site-ul nu setează cookies proprii. Dacă alegeți din buton modul luminos sau întunecat, alegerea se păstrează în stocarea locală a browserului și nu este transmisă liceului. Este strict necesară pentru funcția cerută, de aceea nu afișăm un banner de consimțământ.
                     </p>
                     <div className="mt-2 font-body text-[14px] text-ink-soft">
-                      <code className="bg-paper px-1 rounded">ltt-cookie-consent</code> — răspunsul dat bannerului de cookies.
-                      <code className="bg-paper px-1 rounded ml-1">ltt-dark-mode</code> — modul de afișare ales (luminos sau întunecat).
-                    </div>
-                  </div>
-
-                  <div className="p-5 bg-paper border-l-2 border-ink/40">
-                    <h3 className="ltt-kicker text-ink mb-2">Cookies funcționale</h3>
-                    <p className="font-body text-[14px] text-ink-soft">
-                      Îmbunătățesc experiența de navigare. Se activează doar cu consimțământul dvs.
-                    </p>
-                    <div className="mt-2 font-body text-[14px] text-ink-soft">
-                      În prezent, site-ul nu folosește cookies funcționale suplimentare.
+                      <code className="bg-paper-2 px-1 rounded">ltt-dark-mode</code> — modul de afișare ales (luminos sau întunecat).
                     </div>
                   </div>
 
                   <div className="p-5 bg-paper border-l-2 border-ink/40">
                     <h3 className="ltt-kicker text-ink mb-2">Cookies de analiză</h3>
                     <p className="font-body text-[14px] text-ink-soft">
-                      În prezent, site-ul <strong>nu folosește</strong> servicii de analiză (Google Analytics, Plausible sau altele). Dacă în viitor se va implementa un serviciu de analiză, această pagină va fi actualizată.
+                      În prezent, site-ul <strong>nu folosește</strong> servicii de analiză (Google Analytics, Plausible sau altele). Dacă în viitor se va implementa un serviciu de analiză, această pagină va fi actualizată și vă vom cere acordul înainte, dacă este necesar.
                     </p>
                   </div>
 
@@ -76,7 +65,7 @@ export default function CookiesPage() {
               <div className="bg-paper-2 rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Cum dezactivezi cookies?</h2>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed">
-                  Puteți controla și șterge cookies din setările browser-ului dvs. Rețineți că dezactivarea cookies poate afecta funcționalitatea site-ului (de exemplu, preferința pentru modul luminos sau întunecat nu va fi salvată).
+                  Puteți controla și șterge cookies din setările browser-ului dvs. Rețineți că dacă blocați stocarea locală, preferința pentru modul luminos sau întunecat nu va fi salvată; restul site-ului funcționează la fel.
                 </p>
               </div>
 

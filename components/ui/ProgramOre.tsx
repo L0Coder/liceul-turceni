@@ -8,7 +8,7 @@ export function ProgramOre() {
       <div className="max-w-3xl mx-auto">
         <h2 className="font-heading text-3xl md:text-4xl text-ink mb-3">Programul orelor</h2>
         <p className="font-body text-[16px] text-ink-soft leading-relaxed mb-6">
-          Gimnaziu și liceu, numai dimineața. Orele durează {PROGRAM_ORE.durata} de minute, cu pauze de {PROGRAM_ORE.pauza} minute între ele.
+          Gimnaziu și liceu de zi, numai dimineața. Orele durează {PROGRAM_ORE.durata} de minute, cu pauze de {PROGRAM_ORE.pauza} minute între ele.
           Majoritatea claselor au 6 sau 7 ore pe zi, mai rar 5.
         </p>
         <div className="bg-paper-2 rounded-2xl border border-line overflow-hidden">

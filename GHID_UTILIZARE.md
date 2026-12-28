@@ -207,7 +207,7 @@ Site-ul are 3 pagini legale care asigură conformitatea cu legislația:
 
 **Aceste pagini sunt în codul site-ului, nu în CMS.** Dacă trebuie modificate (ex: se schimbă DPO-ul, se adaugă Google Analytics), contactați administratorul tehnic.
 
-**Banner de cookies:** La prima vizită pe site, apare un banner cu "Accept" / "Refuză". Alegerea se salvează — nu mai apare la vizitele următoare. Nu necesită intervenție din partea secretariatului.
+**Banner de cookies:** Nu există și nu e nevoie de el: site-ul nu setează cookies proprii și nu urmărește vizitatorii. Dacă se adaugă un serviciu de analiză (ex: Google Analytics), trebuie cerut acordul vizitatorilor.
 
 ---
 
@@ -217,7 +217,7 @@ Site-ul are conținut demonstrativ (texte exemplu, noutăți de test). Acest con
 
 **Odată ce adaugi primul anunț real, conținutul demonstrativ dispare** pentru acel tip de conținut.
 
-**Excepție — conținutul fictiv e ascuns de la început.** Testimonialele („Ce spun cei care ne cunosc”), graficul „Unde ajung elevii noștri” și articolele-exemplu din Jurnal LTT au fost scrise ca demonstrație și nu vin de la oameni reali, așa că nu apar pe site. Testimonialele și graficul nu au loc în panoul Sanity: se modifică în cod, în `lib/data.ts`. Ca să le publicați, cereți persoanei care întreține site-ul să le înlocuiască cu texte și cifre reale (cu acordul celor citați) și să treacă pe `true` comutatorul corespunzător din `CONTINUT_VERIFICAT`, în același fișier. Articolele reale de blog se publică normal din panou și apar imediat.
+**Jurnal LTT, testimoniale, absolvenți:** site-ul nu conține texte sau cifre inventate. Articolele reale de blog se publică din panou și apar imediat. Pentru testimoniale sau statistici despre absolvenți, cereți persoanei care întreține site-ul să adauge secțiunea, cu date reale și cu acordul celor citați.
 
 **Ordinea recomandată de migrare:**
 1. Adaugă noutățile/anunțurile reale
@@ -272,8 +272,8 @@ R: Verifică contul Google/GitHub. Cere administratorului să te reinvite.
 **Î: Vreau să schimb textul din pagina GDPR.**
 R: Contactează administratorul tehnic — paginile legale sunt în codul site-ului.
 
-**Î: Apare un banner de cookies pe site. E normal?**
-R: Da. Apare o singură dată, la prima vizită. După ce vizitatorul alege Accept sau Refuză, nu mai apare.
+**Î: De ce nu apare un banner de cookies?**
+R: Pentru că site-ul nu setează cookies proprii și nu urmărește vizitatorii. Detaliile sunt pe pagina Cookies.
 
 **Î: Trebuie să fac ceva pentru ARACIP pe site?**
 R: Urcă documentele solicitate (ROF, RAEI, plan managerial, etc.) în secțiunea "Documente oficiale" din panou, alegând categoria corectă. PDF-urile vor apărea pe pagina de Transparență.

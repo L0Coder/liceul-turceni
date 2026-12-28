@@ -27,13 +27,14 @@ header :focus-visible, footer :focus-visible { outline-color: rgb(var(--galben))
   html.dark { --paper: 255 255 255; --paper-2: 255 255 255; --ink: 16 34 58; --ink-soft: 67 84 107; --line: 213 223 233; --accent-text: 184 67 0; }
   body { background: white !important; }
   .ltt-rise { opacity: 1 !important; transform: none !important; }
-  .ltt-raspuns { display: block !important; visibility: visible !important; }
   main { padding-top: 0 !important; }
   main > div { padding-top: 0 !important; }
   main section { padding-top: 1.2rem !important; padding-bottom: 1.2rem !important; }
   li, tr, h2, h3 { break-inside: avoid; }
   h2, h3 { break-after: avoid; }
-  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; overflow-wrap: anywhere; }
+  main a.flex[href^="http"] { flex-wrap: wrap; }
+  main a.flex[href^="http"]::after { flex-basis: 100%; }
 }
 
 /* Reduced motion */

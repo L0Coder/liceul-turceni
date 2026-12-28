@@ -29,7 +29,7 @@ Verificarea codului: `npm run lint` (ESLint). Nu rulează la publicarea pe Verce
 ```
 app/                            21 pagini publice + studio + 404
 ├── page.tsx                    Homepage
-├── layout.tsx                  Layout global (Header, Footer, CookieBanner, FloatingContact)
+├── layout.tsx                  Layout global (Header, Footer, FloatingContact)
 ├── globals.css                 Stiluri globale + dark mode + print (culorile vin din lib/paleta.ts)
 ├── not-found.tsx               Pagina 404
 ├── icon.svg                    Favicon (logo LTT)
@@ -67,8 +67,8 @@ app/                            21 pagini publice + studio + 404
 
 components/
 ├── ui/                         Logo, Buton, PaginaAntet, SectionHeader,
-│                               GrilaProfiluri, FormularContact, PlaceholderImage,
-│                               Calendar, FaqClient, Widgets, CookieBanner,
+│                               GrilaProfiluri, FormularContact, Fotografie,
+│                               Calendar, FaqClient, Pliate, Widgets,
 │                               ScrollToTop, Breadcrumbs
 ├── layout/                     Header, Footer, PortalPage
 └── home/                       Homepage: Sectiuni; Desene (ilustrații SVG colorate); InView
@@ -136,7 +136,6 @@ Site-ul funcționează mereu, indiferent de starea CMS-ului.
 ### Conținut care NU e în CMS (e în cod)
 
 - Descrierile profilurilor (`lib/data.ts`). Un profil fără clasă a IX-a primește câmpul `faraInscrieri` (textul notei): dispare din homepage, comparator și admitere, rămâne doar ca notă pe pagina Ofertă, iar numărul de profiluri afișat pe site se recalculează singur
-- Testimonialele de pe homepage și graficul absolvenților (`lib/data.ts`) — **fictive, ascunse** până când `CONTINUT_VERIFICAT` din același fișier e trecut pe `true` după înlocuirea lor cu date reale. La fel articolele-exemplu de blog.
 - Oferta propusă pentru clasa a IX-a de anul viitor (`OFERTA_PROPUSA` în `lib/data.ts`), afișată pe pagina Admitere cu mențiunea că e o propunere. După aprobarea planului de școlarizare se corectează lista și se pune `aprobata: true`; secțiunea dispare singură la 1 septembrie
 - Calendarul admiterii (`CALENDAR_ADMITERE`) și cardurile de pe pagina Examene (`EXAMENE`), în `lib/data.ts`; se actualizează în fiecare toamnă, după publicarea ordinelor
 - Anunțurile din cod (`NOUTATI`): `puncte` afișează detaliile ca listă, `sursa` apare dedesubt; primele patru se văd întregi, restul la clic
@@ -159,7 +158,7 @@ Afirmațiile de pe site care așteaptă confirmarea pe sursa oficială (politica
 
 ### GDPR (Regulamentul UE 2016/679)
 - Pagină dedicată `/gdpr` cu: operator de date, DPO, scopuri prelucrare, temei legal, drepturi persoane vizate, protecția minorilor, transfer date
-- Banner de cookies la prima vizită cu Accept/Refuză
+- Fără banner de cookies: site-ul nu setează cookies proprii și nu are servicii de analiză. Dacă se adaugă vreodată unul, trebuie cerut acordul înainte de încărcare
 - Pagină `/cookies` cu detalii despre fiecare tip de cookie
 - Honeypot anti-spam pe formularul de contact (fără CAPTCHA intruziv)
 
@@ -256,7 +255,7 @@ Vercel redeploy automat în 1-2 minute.
 
 **Comunicare:** Formular de contact (Formspree), buton floating Telefon + Email + FAQ, linkuri instituționale (ISJ Gorj, Ministerul Educației și Cercetării, ARACIP, PlusEdu)
 
-**Conformitate:** GDPR cu aviz de informare, banner cookies, declarație de accesibilitate (OUG 112/2018), documente ARACIP cu 19 categorii, transparență Legea 544/2001
+**Conformitate:** GDPR cu aviz de informare, politică de cookies, declarație de accesibilitate (OUG 112/2018), documente ARACIP cu 19 categorii, transparență Legea 544/2001
 
 **Tehnic:** Responsive, print CSS, accesibilitate (skip-to-content, aria, focus-visible), SEO (metadata pe fiecare pagină), revalidare CMS 60 secunde, fallback la date statice
 
