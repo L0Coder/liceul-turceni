@@ -1,19 +1,26 @@
 import { Kicker } from "./Buton";
 
-/** Antetul paginilor interioare: etichetă mică, titlu mare serif, o tușă portocalie, subtitlu. */
-export function PaginaAntet({ titlu, subtitlu, eticheta, children }: {
-  titlu: React.ReactNode; subtitlu?: React.ReactNode; eticheta?: string; children?: React.ReactNode;
+const FUNDAL = { sobru: "bg-paper-2 text-ink", galben: "bg-galben text-night", turcoaz: "bg-turcoaz text-night", portocaliu: "bg-portocaliu text-night", albastru: "bg-albastru text-night", verde: "bg-verde text-night", roz: "bg-roz text-night" } as const;
+
+/** Antetul paginilor interioare. Paginile pentru elevi primesc o `culoare` și un desen;
+    cele oficiale (examene, transparență, GDPR...) rămân „sobre”. */
+export function PaginaAntet({ titlu, subtitlu, eticheta, culoare = "sobru", desen, children }: {
+  titlu: React.ReactNode; subtitlu?: React.ReactNode; eticheta?: string; culoare?: keyof typeof FUNDAL;
+  desen?: React.ReactNode; children?: React.ReactNode;
 }) {
+  const viu = culoare !== "sobru";
   return (
-    <section className="px-6 pt-10 md:pt-16 pb-14 md:pb-20 border-b border-line">
-      <div className="max-w-6xl mx-auto">
-        {eticheta && <Kicker className="text-ink-soft">{eticheta}</Kicker>}
-        <h1 className="font-heading text-ink text-[2.6rem] sm:text-6xl md:text-7xl leading-[1.04] mt-6 max-w-4xl">{titlu}</h1>
-        <svg viewBox="0 0 220 14" className="w-44 mt-6 text-accent-2" aria-hidden="true">
-          <path d="M3 9 C50 3 120 6 217 5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-        </svg>
-        {subtitlu && <p className="font-body text-[17px] leading-[1.8] text-ink-soft max-w-2xl mt-6">{subtitlu}</p>}
-        {children && <div className="flex flex-wrap items-center gap-8 mt-9">{children}</div>}
+    <section className={`px-6 py-12 md:py-16 ${FUNDAL[culoare]} ${viu ? "ltt-plin" : "border-y border-line"}`}>
+      <div className={`max-w-6xl mx-auto ${desen ? "grid md:grid-cols-[1.4fr_1fr] gap-8 items-center" : ""}`}>
+        <div>
+          {eticheta && (viu
+            ? <div className="ltt-kicker">{eticheta}</div>
+            : <Kicker className="text-ink-soft">{eticheta}</Kicker>)}
+          <h1 className="font-heading text-[2.6rem] sm:text-6xl md:text-[4.2rem] leading-[1.02] mt-3 max-w-4xl text-balance">{titlu}</h1>
+          {subtitlu && <p className={`font-body text-[18px] leading-[1.65] max-w-2xl mt-5 ${viu ? "text-night" : "text-ink-soft"}`}>{subtitlu}</p>}
+          {children && <div className="flex flex-wrap items-center gap-x-8 gap-y-3 mt-7">{children}</div>}
+        </div>
+        {desen && <div className="hidden md:block justify-self-center w-full max-w-[300px]">{desen}</div>}
       </div>
     </section>
   );

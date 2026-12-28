@@ -1,5 +1,7 @@
 export const NAV_ITEMS = [
   { label: "Acasă", href: "/" },
+  { label: "Oferta", href: "/oferta" },
+  { label: "Noutăți", href: "/noutati" },
   { label: "Elevi", href: "/elevi" },
   { label: "Părinți", href: "/parinti" },
   { label: "Viitori elevi", href: "/viitori-elevi" },

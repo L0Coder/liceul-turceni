@@ -3,14 +3,14 @@ import { useRef, useState, useEffect } from "react";
 
 export function SectionHeader({ label, title, subtitle, light = false }: { label?: string; title: string; subtitle?: string; light?: boolean; }) {
   return (
-    <div className="mb-12">
+    <div className="mb-10">
       {label && (
-        <div className={`ltt-kicker flex items-center gap-3 mb-4 ${light ? "text-white/60" : "text-ink-soft"}`}>
-          <span aria-hidden="true" className="w-8 h-px bg-current opacity-60" />{label}
+        <div className={`ltt-kicker flex items-center gap-2.5 mb-3 ${light ? "text-white" : "text-ink-soft"}`}>
+          <span aria-hidden="true" className="w-6 h-1.5 rounded-full bg-accent" />{label}
         </div>
       )}
-      <h2 className={`font-heading text-3xl md:text-[2.6rem] leading-tight ${light ? "text-white" : "text-ink"}`}>{title}</h2>
-      {subtitle && <p className={`font-body text-[16px] leading-relaxed max-w-xl mt-4 ${light ? "text-white/70" : "text-ink-soft"}`}>{subtitle}</p>}
+      <h2 className={`font-heading text-3xl md:text-[2.7rem] leading-[1.08] text-balance ${light ? "text-white" : "text-ink"}`}>{title}</h2>
+      {subtitle && <p className={`font-body text-[17px] leading-relaxed max-w-xl mt-4 ${light ? "text-white/70" : "text-ink-soft"}`}>{subtitle}</p>}
     </div>
   );
 }

@@ -195,16 +195,16 @@ const CALENDAR_ADMITERE: Record<number, EtapaAdmitere[]> = {
 /** Clasele a IX-a propuse de consiliul profesoral pentru anul de admitere indicat.
     E o PROPUNERE, nu planul aprobat: secțiunea o spune explicit și dispare singură după campanie.
     Când planul e aprobat de ISJ Gorj, se corectează lista și se pune `aprobata: true`. */
-export const OFERTA_PROPUSA: Record<number, { aprobata: boolean; clase: { titlu: string; filiera: string; detaliu?: string }[] }> = {
+export const OFERTA_PROPUSA: Record<number, { aprobata: boolean; clase: { slug: string; titlu: string; filiera: string; detaliu?: string }[] }> = {
   2027: {
     aprobata: false,
     clase: [
-      { titlu: "Matematică-informatică", filiera: "Teoretic · Real" },
-      { titlu: "Științe ale naturii", filiera: "Teoretic · Real" },
-      { titlu: "Filologie, bilingv engleză", filiera: "Teoretic · Uman", detaliu: "Cu probă de limba engleză, în mai 2027" },
-      { titlu: "Filologie", filiera: "Teoretic · Uman" },
-      { titlu: "Electromecanică", filiera: "Tehnologic · Tehnic" },
-      { titlu: "Mecanică / Construcții", filiera: "Tehnologic · Tehnic", detaliu: "O clasă cu două specializări, pe grupe" },
+      { slug: "matematica-informatica", titlu: "Matematică-informatică", filiera: "Teoretic · Real" },
+      { slug: "stiinte-ale-naturii", titlu: "Științe ale naturii", filiera: "Teoretic · Real" },
+      { slug: "filologie-bilingv-engleza", titlu: "Filologie, bilingv engleză", filiera: "Teoretic · Uman", detaliu: "Cu probă de limba engleză, în mai 2027" },
+      { slug: "filologie", titlu: "Filologie", filiera: "Teoretic · Uman" },
+      { slug: "electromecanica", titlu: "Electromecanică", filiera: "Tehnologic · Tehnic" },
+      { slug: "mecanica", titlu: "Mecanică / Construcții", filiera: "Tehnologic · Tehnic", detaliu: "O clasă cu două specializări, pe grupe" },
     ],
   },
 };

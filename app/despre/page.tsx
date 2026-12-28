@@ -3,7 +3,7 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { CONDUCERE } from "@/lib/constants";
 import { fetchSettings } from "@/lib/fetcher";
-import { ButonCerneala, LinkSubliniat } from "@/components/ui/Buton";
+import { ButonPlin, LinkSubliniat } from "@/components/ui/Buton";
 import { DesenScoala } from "@/components/home/Desene";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 
@@ -28,8 +28,8 @@ const repere = [
 
 const niveluri = [
   "Educație timpurie (creșă și grădinițe) - Creșa Turceni; grădinițe în Turceni și la Strâmba-Jiu",
-  "Învățământ primar (clasele pregătitoare - IV) - Turceni și structura Strâmba-Jiu",
-  "Învățământ gimnazial (clasele V - VIII)",
+  "Învățământ primar (clasa pregătitoare – clasa a IV-a) - Turceni și structura Strâmba-Jiu",
+  "Învățământ gimnazial (clasele V–VIII)",
   "Liceu teoretic - Matematică-Informatică, Științe ale Naturii, Filologie Bilingv Engleză",
   "Liceu tehnologic - Mecanică, Electronică și automatizări, Electromecanică; Construcții instalații doar în clasele mai mari, fără clasă a IX-a în 2026–2027",
   "Liceu seral - Clasele a XI-a, a XII-a și a XIII-a",
@@ -45,19 +45,19 @@ export default async function DesprePage() {
     { nr: settings.aniExcelenta, label: "Ani școlari, din 1982–1983 până azi" },
   ];
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "Despre noi" }]} />
-      <PaginaAntet eticheta="Din 1982" titlu="Despre noi" subtitlu="Un liceu complet pentru Turceni și satele din jur: de la creșă până la bacalaureat și certificat de calificare." />
+      <PaginaAntet culoare="turcoaz" eticheta="Din 1982" titlu="Despre noi" subtitlu="Un liceu complet pentru Turceni și satele din jur: de la creșă până la bacalaureat și certificat de calificare." />
 
       {/* Intro */}
-      <section className="py-20 md:py-28 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.15fr] gap-14 md:gap-20 items-start">
           <AnimatedSection className="text-ink">
-            <DesenScoala className="w-full max-w-md" />
-            <p className="font-heading italic text-3xl md:text-4xl text-ink leading-snug mt-8">Carte și meserie, sub același acoperiș.</p>
+            <div className="rounded-[2rem] bg-galben p-6 pb-0 overflow-hidden"><DesenScoala className="w-full" /></div>
+            <p className="font-heading text-3xl md:text-4xl text-ink leading-snug mt-8">Carte și meserie, sub același acoperiș.</p>
           </AnimatedSection>
-          <AnimatedSection delay={0.1} className="font-body text-[16px] text-ink-soft leading-[1.9] space-y-5">
-            <p className="first-letter:font-heading first-letter:text-6xl first-letter:float-left first-letter:mr-3 first-letter:leading-[0.8] first-letter:text-ink">
+          <AnimatedSection delay={0.1} className="font-body text-[17px] text-ink-soft leading-[1.7] space-y-5">
+            <p>
               Liceul Tehnologic Turceni a fost înființat la <strong className="text-ink font-medium">1 septembrie 1982</strong>, ca o necesitate de instruire a elevilor și a salariaților termocentralei Turceni, cu scopul de a asigura forța de muncă calificată pentru industria energetică a zonei.
             </p>
             <p>
@@ -79,14 +79,14 @@ export default async function DesprePage() {
           {cifre.map((c, i) => (
             <AnimatedSection key={c.label} delay={i * 0.06}>
               <div className="font-heading text-5xl md:text-6xl text-ink leading-none">{c.nr}</div>
-              <p className="font-body text-[13px] text-ink-soft mt-3 max-w-[14rem]">{c.label}</p>
+              <p className="font-body text-[14px] text-ink-soft mt-3 max-w-[14rem]">{c.label}</p>
             </AnimatedSection>
           ))}
         </div>
       </section>
 
       {/* Niveluri de școlarizare */}
-      <section className="py-20 md:py-24 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.6fr] gap-12">
           <AnimatedSection><SectionHeader label="Structură" title="Niveluri de școlarizare" /></AnimatedSection>
           <AnimatedSection delay={0.1}>
@@ -96,7 +96,7 @@ export default async function DesprePage() {
                 return (
                   <li key={i} className="grid grid-cols-[3rem_1fr] gap-4 py-5 border-b border-line">
                     <span className="font-heading ltt-accent">{String(i + 1).padStart(2, "0")}</span>
-                    <div><div className="font-heading text-xl text-ink">{nivel}</div>{detalii && <div className="font-body text-[14px] text-ink-soft mt-1">{detalii}</div>}</div>
+                    <div><div className="font-heading text-xl text-ink">{nivel}</div>{detalii && <div className="font-body text-[15px] text-ink-soft mt-1">{detalii}</div>}</div>
                   </li>
                 );
               })}
@@ -106,7 +106,7 @@ export default async function DesprePage() {
       </section>
 
       {/* Repere istorice */}
-      <section className="py-20 md:py-24 px-6 ltt-nuanta">
+      <section className="py-14 md:py-16 px-6 ltt-nuanta">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.6fr] gap-12">
           <AnimatedSection><SectionHeader label="Istorie" title="Repere istorice" subtitle="Patru decenii, pe scurt." /></AnimatedSection>
           <ol className="relative border-l border-line ml-2">
@@ -115,7 +115,7 @@ export default async function DesprePage() {
                 <AnimatedSection delay={i * 0.05} className="relative pl-8">
                   <span aria-hidden="true" className="absolute -left-[5px] top-3 w-[9px] h-[9px] rounded-full bg-accent-2" />
                   <div className="font-heading text-3xl text-ink">{r.an}</div>
-                  <p className="font-body text-[15px] text-ink-soft leading-relaxed mt-2 max-w-xl">{r.text}</p>
+                  <p className="font-body text-[16px] text-ink-soft leading-relaxed mt-2 max-w-xl">{r.text}</p>
                 </AnimatedSection>
               </li>
             ))}
@@ -124,16 +124,16 @@ export default async function DesprePage() {
       </section>
 
       {/* Conducere */}
-      <section className="py-20 md:py-24 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.6fr] gap-12">
           <AnimatedSection><SectionHeader label="Conducere" title="Echipa de conducere" /></AnimatedSection>
           <AnimatedSection delay={0.1}>
             <ul className="border-t border-line">
               {CONDUCERE.map(p => (
                 <li key={p.nume} className="flex gap-6 items-center py-6 border-b border-line">
-                  <span aria-hidden="true" className="w-16 h-16 border border-line bg-paper-2 grid place-items-center font-heading text-3xl text-ink flex-shrink-0">{p.nume.charAt(0)}</span>
+                  <span aria-hidden="true" className="w-16 h-16 rounded-full bg-galben grid place-items-center font-heading text-3xl text-night flex-shrink-0">{p.nume.charAt(0)}</span>
                   <div>
-                    <div className="ltt-kicker ltt-accent !text-[10px]">{p.functie}</div>
+                    <div className="ltt-kicker ltt-accent">{p.functie}</div>
                     <h3 className="font-heading text-2xl text-ink mt-1">{p.titlu} {p.nume}</h3>
                   </div>
                 </li>
@@ -145,15 +145,15 @@ export default async function DesprePage() {
       </section>
 
       {/* Contact */}
-      <section className="py-20 md:py-24 px-6 border-t border-line ltt-nuanta">
+      <section className="py-14 md:py-16 px-6 border-t border-line ltt-nuanta">
         <AnimatedSection className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-8">
           <div>
             <h2 className="font-heading text-4xl md:text-5xl text-ink">Vino să ne cunoști.</h2>
-            <p className="font-body text-[15px] text-ink-soft mt-4">
+            <p className="font-body text-[16px] text-ink-soft mt-4">
               Str. Educației nr. 1, Turceni · <a href="tel:+40253335012" className="underline underline-offset-4 hover:decoration-2">0253-335012</a> · <a href="mailto:licturceni@yahoo.com" className="underline underline-offset-4 hover:decoration-2">licturceni@yahoo.com</a>
             </p>
           </div>
-          <ButonCerneala href="/contact">Pagina de contact</ButonCerneala>
+          <ButonPlin href="/contact">Pagina de contact</ButonPlin>
         </AnimatedSection>
       </section>
     </div>

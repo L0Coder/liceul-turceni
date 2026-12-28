@@ -7,8 +7,8 @@ import { CONTACT } from "@/lib/constants";
    așa nu se pierde niciun mesaj cât timp Formspree nu e configurat. */
 const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
-const camp = "w-full px-4 py-3 border border-line bg-paper font-body text-[15px] text-ink outline-none focus:border-ink transition-colors placeholder:text-ink-soft/60";
-const eticheta = "block ltt-kicker !text-[10px] text-ink-soft mb-2";
+const camp = "w-full rounded-2xl px-4 py-3 border-2 border-line bg-paper font-body text-[16px] text-ink focus:border-ink transition-colors placeholder:text-ink-soft/60";
+const eticheta = "block ltt-kicker text-ink-soft mb-2";
 
 export function FormularContact() {
   const [stare, setStare] = useState<"gol" | "trimit" | "trimis" | "eroare" | "email">("gol");
@@ -37,7 +37,7 @@ export function FormularContact() {
     return (
       <div role="status" className="py-10">
         <p className="font-heading text-3xl text-ink">Mulțumim! Mesajul a ajuns.</p>
-        <p className="font-body text-[15px] text-ink-soft mt-3">Secretariatul vă răspunde pe email în zilele lucrătoare.</p>
+        <p className="font-body text-[16px] text-ink-soft mt-3">Secretariatul vă răspunde pe email în zilele lucrătoare.</p>
       </div>
     );
   }
@@ -52,10 +52,10 @@ export function FormularContact() {
       <div><label htmlFor="message" className={eticheta}>Mesaj</label><textarea id="message" name="message" required rows={6} className={`${camp} resize-y`} /></div>
       <div className="flex flex-wrap items-center gap-5 pt-2">
         <button type="submit" disabled={stare === "trimit"}
-          className="group inline-flex items-center gap-3 bg-ink text-paper px-7 py-4 ltt-kicker !text-[12px] hover:bg-accent hover:text-white transition-colors disabled:opacity-60">
+          className="group inline-flex items-center gap-3 rounded-full bg-accent text-night px-7 py-3.5 font-body font-bold text-[16px] hover:bg-accent-hover transition-colors disabled:opacity-60">
           {stare === "trimit" ? "Se trimite…" : "Trimite mesajul"}<span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
         </button>
-        <p aria-live="polite" className="font-body text-[13px] text-ink-soft">
+        <p aria-live="polite" className="font-body text-[14px] text-ink-soft">
           {stare === "eroare" && <>Mesajul nu a putut fi trimis. Scrieți-ne direct la <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</>}
           {stare === "email" && <>S-a deschis aplicația de email, cu mesajul completat. Dacă nu s-a deschis, scrieți la <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</>}
         </p>

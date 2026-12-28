@@ -12,10 +12,10 @@ export default async function CalendarPage() {
   const events = await fetchEvenimente();
 
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "Calendar" }]} />
       <PaginaAntet eticheta="Anul școlar" titlu="Calendar școlar" subtitlu="Examene, vacanțe, competiții — totul într-un loc." />
-      <section className="py-20 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto"><AnimatedSection><InteractiveCalendar events={events} /></AnimatedSection></div>
       </section>
     </div>

@@ -65,31 +65,31 @@ export default async function ProfesoriPage() {
     : null;
 
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "Profesori" }]} />
       <PaginaAntet eticheta="Oamenii liceului" titlu="Profesori și conducere"
         subtitlu={`${settings.cadreCount} de cadre didactice, de la creșă până la liceu.`} />
 
       {/* Conducere */}
-      <section className="py-20 md:py-24 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection><SectionHeader label="Conducere" title="Echipa de conducere" /></AnimatedSection>
-          <div className="grid grid-cols-1 md:grid-cols-3 border-t border-l border-line">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {conducere.map((p: any, i: number) => (
-              <AnimatedSection key={p._id} delay={i * 0.1} className="border-r border-b border-line p-7">
+              <AnimatedSection key={p._id} delay={i * 0.1} className="rounded-3xl overflow-hidden bg-paper-2 pb-7">
                 {p.imageUrl ? (
-                  <div className="aspect-[4/5] overflow-hidden bg-paper-2 border border-line">
+                  <div className="aspect-[4/3] overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element -- poza e deja micșorată de CDN-ul Sanity (imagineCms) */}
                     <img {...imagineCms(p.imageUrl, 400)} alt={p.name} className="w-full h-full object-cover" />
                   </div>
                 ) : (
-                  <div aria-hidden="true" className="aspect-[4/5] bg-paper-2 border border-line grid place-items-center">
-                    <span className="font-heading text-7xl text-ink/30">{initiala(p.name)}</span>
+                  <div aria-hidden="true" className={`aspect-[2/1] grid place-items-center ${["bg-galben", "bg-turcoaz", "bg-albastru"][i % 3]}`}>
+                    <span className="font-heading text-7xl text-night">{initiala(p.name)}</span>
                   </div>
                 )}
-                <div className="ltt-kicker ltt-accent !text-[10px] mt-6">{roleLabels[p.role] || p.role}</div>
-                <h3 className="font-heading text-2xl text-ink mt-2">{p.name}</h3>
-                {p.description && <p className="font-body text-[14px] text-ink-soft mt-2">{p.description}</p>}
+                <div className="ltt-kicker ltt-accent mt-6 px-7">{roleLabels[p.role] || p.role}</div>
+                <h3 className="font-heading text-2xl text-ink mt-1 px-7">{p.name}</h3>
+                {p.description && <p className="font-body text-[15px] text-ink-soft mt-2 px-7">{p.description}</p>}
               </AnimatedSection>
             ))}
           </div>
@@ -97,7 +97,7 @@ export default async function ProfesoriPage() {
       </section>
 
       {/* Cadre didactice */}
-      <section className="py-20 md:py-24 px-6 ltt-nuanta">
+      <section className="py-14 md:py-16 px-6 ltt-nuanta">
         <div className="max-w-6xl mx-auto">
           <AnimatedSection>
             <SectionHeader label="Colectiv" title="Cadre didactice pe catedre"
@@ -109,14 +109,14 @@ export default async function ProfesoriPage() {
                 <AnimatedSection key={catName} delay={i * 0.05} className="py-6 border-b border-line">
                   <h3 className="font-heading text-xl text-ink">{catName}</h3>
                   <ul className="mt-3">
-                    {profs.map((p: any) => <li key={p._id} className="font-body text-[14px] text-ink-soft py-1">{p.name}</li>)}
+                    {profs.map((p: any) => <li key={p._id} className="font-body text-[15px] text-ink-soft py-1">{p.name}</li>)}
                   </ul>
                 </AnimatedSection>
               ))
             ) : (
               staticCatedre.map((c, i) => (
                 <AnimatedSection key={c} delay={i * 0.05} className="py-6 border-b border-line">
-                  <span className="font-heading text-sm ltt-accent">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-heading text-[16px] ltt-accent">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="font-heading text-xl text-ink mt-2">{c}</h3>
                 </AnimatedSection>
               ))

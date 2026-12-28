@@ -11,9 +11,9 @@ export const metadata: Metadata = {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-paper rounded-sm border border-line p-6">
+    <div className="bg-paper rounded-2xl border border-line p-6">
       <h2 className="font-heading text-xl font-bold text-ink mb-4">{title}</h2>
-      <div className="font-body text-sm text-ink-soft leading-relaxed space-y-3">{children}</div>
+      <div className="font-body text-[16px] text-ink-soft leading-relaxed space-y-3">{children}</div>
     </div>
   );
 }
@@ -29,11 +29,11 @@ const extern = (href: string, text: string) => <a href={href} target="_blank" re
 
 export default function GDPRPage() {
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "GDPR" }]} />
       <PaginaAntet eticheta="Date personale" titlu="Politica de confidențialitate" subtitlu="Protecția datelor cu caracter personal pe site-ul liceului" />
 
-      <section className="py-20 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-3xl mx-auto">
           <AnimatedSection>
             <div className="space-y-6">
@@ -70,7 +70,7 @@ export default function GDPRPage() {
                 <p>
                   Pentru orice întrebare sau cerere privind datele dumneavoastră, vă puteți adresa responsabilului cu protecția datelor al liceului:
                 </p>
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <p>
                     Email: <a href={`mailto:${DPO.email}?subject=${encodeURIComponent(DPO.mentiune)}`} className={L}>{DPO.email}</a>, cu mențiunea „{DPO.mentiune}”<br />
                     În scris, la sediul liceului: {CONTACT.adresa}
@@ -79,7 +79,7 @@ export default function GDPRPage() {
               </Section>
 
               <Section title="4. Ce date prelucrăm prin site și de ce">
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <h3 className="font-semibold text-ink mb-2">a) Mesajele trimise prin formularul de contact</h3>
                   <Bullet>Date: nume, adresă de email, subiect, conținutul mesajului</Bullet>
                   <Bullet>Scop: răspunsul la solicitările adresate de părinți, elevi sau alte persoane</Bullet>
@@ -88,25 +88,25 @@ export default function GDPRPage() {
                   <Bullet>Mesajul ajunge la liceu prin serviciul Formspree (secțiunea 6) sau, dacă formularul deschide aplicația dvs. de email, direct pe adresa liceului</Bullet>
                 </div>
 
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <h3 className="font-semibold text-ink mb-2">b) Preferințele de afișare</h3>
                   <Bullet>Răspunsul dat bannerului de cookies și alegerea modului luminos sau întunecat se rețin numai în browserul dvs. (stocare locală) și nu sunt transmise liceului</Bullet>
                   <Bullet>Detalii: <a href="/cookies" className={L}>Politica de cookies</a></Bullet>
                 </div>
 
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <h3 className="font-semibold text-ink mb-2">c) Harta de pe pagina Contact</h3>
                   <Bullet>Harta Google se încarcă numai dacă apăsați „Afișează harta”. Până atunci nu se transmite nimic către Google.</Bullet>
                   <Bullet>După afișare, Google primește adresa IP a dispozitivului și poate folosi cookies proprii, potrivit {extern("https://policies.google.com/privacy", "politicii Google")}</Bullet>
                 </div>
 
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <h3 className="font-semibold text-ink mb-2">d) Date tehnice de acces</h3>
                   <Bullet>La fiecare vizită, furnizorul de găzduire (secțiunea 6) prelucrează adresa IP și datele tehnice ale cererii, necesare livrării paginilor și securității site-ului</Bullet>
                   <Bullet>Site-ul nu folosește servicii de analiză, publicitate sau profilare</Bullet>
                 </div>
 
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <h3 className="font-semibold text-ink mb-2">e) Documente publicate pe site</h3>
                   <Bullet>Documentele de pe pagina Transparență (hotărâri, regulamente, rapoarte) pot conține numele și funcția unor angajați</Bullet>
                   <Bullet>Temei: obligațiile legale de transparență ale instituției (art. 6 alin. (1) lit. c) din GDPR)</Bullet>
@@ -116,7 +116,7 @@ export default function GDPRPage() {
 
               <Section title="5. Elevii minori și fotografiile">
                 <div className="p-5 bg-paper-2 border-l-2 border-accent">
-                  <p className="ltt-kicker !text-[11px] ltt-accent mb-2">⚠ Secțiune cu atenție specială</p>
+                  <p className="ltt-kicker ltt-accent mb-2">⚠ Secțiune cu atenție specială</p>
                   <p className="text-ink">
                     Conform Legii nr. 272/2004 și principiului interesului superior al copilului, liceul acordă protecție sporită datelor elevilor minori.
                   </p>
@@ -134,7 +134,7 @@ export default function GDPRPage() {
 
               <Section title="6. Furnizorii site-ului și transferul datelor">
                 <p>Site-ul folosește următorii furnizori de servicii, care pot prelucra date în numele liceului:</p>
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <Bullet><strong className="text-ink">Vercel Inc.</strong> (SUA) — găzduirea site-ului. Date: adresa IP și datele tehnice ale vizitelor. {extern("https://vercel.com/legal/privacy-policy", "Politica Vercel")}</Bullet>
                   <Bullet><strong className="text-ink">Formspree Inc.</strong> (SUA) — transmiterea mesajelor din formularul de contact. Date: nume, email, mesaj. {extern("https://formspree.io/legal/privacy-policy", "Politica Formspree")}</Bullet>
                   <Bullet><strong className="text-ink">Sanity AS</strong> (Norvegia) — sistemul de administrare a conținutului. Date: conținutul publicat și conturile administratorilor site-ului. {extern("https://www.sanity.io/legal/privacy", "Politica Sanity")}</Bullet>
@@ -182,7 +182,7 @@ export default function GDPRPage() {
                 <p>
                   Dacă considerați că prelucrarea datelor dumneavoastră încalcă legea, puteți depune o plângere la:
                 </p>
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <p className="font-semibold text-ink">
                     Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal (ANSPDCP)
                   </p>
@@ -205,7 +205,7 @@ export default function GDPRPage() {
               </Section>
 
               <Section title="12. Contact">
-                <div className="p-4 bg-paper-2 rounded-sm">
+                <div className="p-4 bg-paper-2 rounded-2xl">
                   <p>
                     <strong className="text-ink">Liceul Tehnologic Turceni</strong><br />
                     {CONTACT.adresa}<br />
@@ -216,7 +216,7 @@ export default function GDPRPage() {
                 </div>
               </Section>
 
-              <p className="font-body text-xs text-ink-soft text-center">
+              <p className="font-body text-[14px] text-ink-soft text-center">
                 Ultima actualizare: octombrie 2026
               </p>
 

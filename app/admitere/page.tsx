@@ -2,48 +2,49 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { anAdmitere } from "@/lib/constants";
 import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
-import { ADMITERE, PROFILE_ADMITERE, calendarAdmitere, calendarAdmitereOficial } from "@/lib/data";
+import { ADMITERE, OFERTA_PROPUSA, calendarAdmitere, calendarAdmitereOficial } from "@/lib/data";
 import { CONTACT } from "@/lib/constants";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
+import { DesenToca } from "@/components/home/Desene";
 import { OfertaPropusa } from "@/components/ui/OfertaPropusa";
 import { GrilaProfiluri } from "@/components/ui/GrilaProfiluri";
-import { ButonCerneala, LinkSubliniat } from "@/components/ui/Buton";
+import { ButonPlin, LinkSubliniat } from "@/components/ui/Buton";
 
 export const metadata: Metadata = { title: `Admitere ${anAdmitere()}`, description: "Documente, calendar și profiluri disponibile la Liceul Tehnologic Turceni." };
 
 export default function AdmiterePage() {
   const an = anAdmitere();
   return (
-    <div className="pt-28">
+    <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: `Admitere ${anAdmitere()}` }]} />
-      <PaginaAntet eticheta="Clasa a IX-a" titlu={<>Admitere {anAdmitere()}</>} subtitlu={<>Depuneți dosarele la secretariat, {CONTACT.adresa}.</>}>
-        <ButonCerneala href="/contact">Contactează secretariatul</ButonCerneala>
-        <LinkSubliniat href="/oferta">Vezi profilurile</LinkSubliniat>
+      <PaginaAntet culoare="galben" desen={<DesenToca className="w-full" />} eticheta="Clasa a IX-a" titlu={<>Admitere {anAdmitere()}</>} subtitlu={<>Depuneți dosarele la secretariat, {CONTACT.adresa}.</>}>
+        <ButonPlin href="/contact" ton="night">Contactează secretariatul</ButonPlin>
+        <LinkSubliniat href="/oferta" pe="culoare">Vezi profilurile</LinkSubliniat>
       </PaginaAntet>
-      <section className="py-20 md:py-24 px-6">
+      <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-14 md:gap-20">
           <AnimatedSection>
             <SectionHeader label="Dosarul" title="Documente necesare" />
             <ol className="border-t border-line">
               {ADMITERE.documente.map((d, i) => (
-                <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 py-4 border-b border-line font-body text-[15px] text-ink">
-                  <span className="font-heading ltt-accent">{String(i + 1).padStart(2, "0")}</span>{d}
+                <li key={i} className="grid grid-cols-[2.5rem_1fr] gap-3 py-4 border-b border-line font-body text-[16px] text-ink">
+                  <span aria-hidden="true" className="w-8 h-8 rounded-full bg-galben text-night grid place-items-center font-heading">{i + 1}</span>{d}
                 </li>
               ))}
             </ol>
-            <p className="font-body text-[13px] text-ink-soft mt-4">{ADMITERE.nota}</p>
+            <p className="font-body text-[14px] text-ink-soft mt-4">{ADMITERE.nota}</p>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
             <SectionHeader label="Termene" title="Calendar admitere" />
             <ol className="border-t border-line">
               {calendarAdmitere().map((c, i) => (
-                <li key={i} className="grid grid-cols-[9rem_1fr] gap-4 py-4 border-b border-line">
-                  <span className="ltt-kicker !text-[10px] ltt-accent pt-1.5">{c.data}</span>
-                  <span className="font-heading text-xl text-ink">{c.eveniment}</span>
+                <li key={i} className="grid sm:grid-cols-[11rem_1fr] gap-x-4 py-4 border-b border-line">
+                  <span className="font-body font-bold text-[16px] ltt-accent">{c.data}</span>
+                  <span className="font-body text-[17px] leading-snug text-ink">{c.eveniment}</span>
                 </li>
               ))}
             </ol>
-            <p className="font-body text-[13px] text-ink-soft mt-4">
+            <p className="font-body text-[14px] text-ink-soft mt-4">
               {calendarAdmitereOficial()
                 ? <>Datele sunt cele din calendarul admiterii stabilit de Ministerul Educației și Cercetării. Înainte de fiecare etapă, verificați anunțurile oficiale pe <a href="https://www.edu.ro/admitere-liceu-si-inv-profesional" target="_blank" rel="noopener noreferrer" className="ltt-accent underline underline-offset-2 hover:decoration-2">edu.ro</a> și la <a href="https://www.isjgorj.ro/admitere/" target="_blank" rel="noopener noreferrer" className="ltt-accent underline underline-offset-2 hover:decoration-2">ISJ Gorj</a>.</>
                 : "Calendar orientativ. Datele exacte se stabilesc prin ordin al ministrului educației și se publică în secțiunea Noutăți."}
@@ -52,12 +53,23 @@ export default function AdmiterePage() {
         </div>
       </section>
       <OfertaPropusa />
-      <section className="py-20 md:py-24 px-6 ltt-nuanta">
-        <div className="max-w-6xl mx-auto">
-          <AnimatedSection><SectionHeader label="Profiluri" title="Alege-ți viitorul" subtitle={`În 2026–2027, clasele a IX-a au fost la aceste ${PROFILE_ADMITERE.length} profiluri, teoretic și tehnologic. Oferta pentru ${an} se confirmă prin planul de școlarizare aprobat. Școala profesională nu mai primește elevi în clasa a IX-a.`} /></AnimatedSection>
-          <GrilaProfiluri />
-        </div>
-      </section>
+      {OFERTA_PROPUSA[an]
+        ? (
+          <section className="py-12 px-6 ltt-nuanta">
+            <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-x-10 gap-y-3">
+              <p className="font-body text-[17px] leading-relaxed text-ink max-w-2xl">Vrei să știi ce se învață la fiecare profil? Le găsești descrise pe pagina Ofertă. Școala profesională nu mai primește elevi în clasa a IX-a.</p>
+              <LinkSubliniat href="/oferta">Oferta educațională</LinkSubliniat>
+            </div>
+          </section>
+        )
+        : (
+          <section className="py-14 md:py-16 px-6 ltt-nuanta">
+            <div className="max-w-6xl mx-auto">
+              <AnimatedSection><SectionHeader label="Profiluri" title="Alege-ți profilul" subtitle={`Oferta pentru ${an} se confirmă prin planul de școlarizare aprobat. Școala profesională nu mai primește elevi în clasa a IX-a.`} /></AnimatedSection>
+              <GrilaProfiluri />
+            </div>
+          </section>
+        )}
     </div>
   );
 }

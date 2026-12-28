@@ -1,10 +1,12 @@
 /* ═══ PALETA SITE-ULUI ═══
    Singurul loc unde se schimbă culorile. tailwind.config.ts le transformă în variabile CSS
-   (--paper, --accent...) și în clase (bg-paper, text-accent, hover:bg-accent-hover...).
+   (--paper, --accent...) și în clase (bg-paper, text-accent-text, bg-galben...).
    Imaginea de previzualizare (opengraph) și culoarea barei browserului le citesc direct de aici.
-   Valorile sunt hex obișnuit; opacitatea se pune din clase (bg-accent/10, text-chalk/75).
-   Paleta pornește de la siglă: bleumarin pentru cerneală, portocaliu și turcoaz pentru accente.
-   Secțiunile nuanțate (.ltt-nuanta, .ltt-nuanta-calda din globals.css) sunt accent-2 și accent, transparente. */
+   Valorile sunt hex obișnuit; opacitatea se pune din clase (bg-galben/20).
+
+   Regula de folosire: vii pe paginile pentru elevi, sobre pe cele oficiale. Pe suprafețele colorate
+   (galben, turcoaz, portocaliu, culorile profilurilor) textul e mereu `night`: contrast de cel puțin 5:1.
+   Albul pe ele NU se citește destul (sub 4,5:1). */
 
 /** Culorile siglei LTT. */
 export const sigla = {
@@ -16,39 +18,58 @@ export const sigla = {
 /** Culori care se schimbă între modul luminos și cel întunecat. */
 export const tema = {
   luminos: {
-    paper: "#fdfbf7",      // hârtia: fundalul paginii, alb abia cald
-    "paper-2": "#f5f2ec",  // hârtie puțin mai închisă: carduri, casete
-    ink: "#16263b",        // cerneala: textul principal, bleumarin foarte închis
-    "ink-soft": "#4a5a6e", // text secundar
-    line: "#e5e0d6",       // linii și borduri
-    "accent-text": "#bb4500", // accentul ca text mic, închis destul pentru AA pe ambele hârtii
-    "accent-display": "#e25300", // accentul în titlurile mari (AA pentru text mare)
-    "accent-2": "#1f8f87", // turcoazul siglei, pentru buline, borduri și sublinieri (nu pentru text mic)
-    footer: "#172e48",     // subsolul: bleumarinul siglei, puțin mai adânc ca text-white/50 să treacă AA
-    band: "#10223a",       // banda de admitere de pe homepage (ca night)
+    paper: "#ffffff",      // fundalul paginii: alb curat
+    "paper-2": "#f2f6fa",  // carduri, casete, antetele paginilor oficiale
+    ink: "#10223a",        // textul principal, bleumarin foarte închis
+    "ink-soft": "#43546b", // text secundar
+    line: "#d5dfe9",       // linii și borduri
+    "accent-text": "#b84300", // portocaliul ca text mic: AA pe alb, pe paper-2 și pe nuanțe
+    "accent-2": "#1f8f87", // turcoazul siglei, pentru borduri și sublinieri (nu pentru text mic)
+    footer: "#142b47",
   },
   intunecat: {
-    paper: "#0f1826",
-    "paper-2": "#162133",
-    ink: "#ece8e0",
-    "ink-soft": "#a3adbb",
-    line: "#2a3648",
-    "accent-text": "#ff8f4d",
-    "accent-display": "#ff8f4d",
-    "accent-2": "#34d1c4",
-    footer: "#0a1220",
-    band: "#172c4b",       // noaptea, puțin mai deschisă decât pagina, ca banda să se distingă
+    paper: "#0f1b2d",
+    "paper-2": "#18283f",
+    ink: "#eef3f8",
+    "ink-soft": "#aebccd",
+    line: "#2c3f58",
+    "accent-text": "#ff9d57",
+    "accent-2": "#33bdb2",
+    footer: "#0a1322",
   },
 };
 
 /** Culori la fel în ambele moduri. */
 export const comune = {
-  accent: "#cc4700",          // portocaliul liceului pe suprafețe cu text alb: butoane, buline, bara de progres
-  "accent-hover": "#a83a00",  // butonul plin portocaliu, la hover
-  "accent-bright": "#ff7a1a", // accentul pe fundal de noapte: butoane, strălucire, scântei
-  "accent-light": "#ff8f4d",  // accentul ca text pe fundal de noapte
-  "accent-pale": "#ffb15c",   // scânteile mai deschise
-  sketch: "#f26b00",          // detaliul colorat din desenele în cerneală, portocaliul siglei
-  night: "#10223a",           // secțiunile întunecate (admitere, „Patru ani”), bleumarin adânc
-  chalk: "#f3efe6",           // textul pe secțiunile întunecate
+  accent: "#f26b00",          // portocaliul siglei: butoane, cu text `night`
+  "accent-hover": "#ff8a2b",
+  galben: "#ffc93c",
+  turcoaz: "#33bdb2",
+  portocaliu: "#ff8a1f",
+  roz: "#ff7fa8",
+  verde: "#3cc47c",
+  albastru: "#5aa2ff",
+  violet: "#a98bff",
+  crem: "#fff4d6",            // fața clădirii și alte suprafețe din desene
+  night: "#10223a",           // textul de pe suprafețele colorate, conturul desenelor, subsolul
 };
+
+/** Culoarea fiecărui profil: aceeași pe prima pagină, în Ofertă, în comparator și la Admitere. */
+const PROFILURI: Record<string, string> = {
+  "matematica-informatica": comune.albastru,
+  "stiinte-ale-naturii": comune.verde,
+  "filologie-bilingv-engleza": comune.roz,
+  filologie: comune.roz,
+  mecanica: comune.portocaliu,
+  "electronica-automatizari": comune.violet,
+  electromecanica: comune.turcoaz,
+  "constructii-instalatii": comune.galben,
+};
+export const culoareProfil = (slug: string) => PROFILURI[slug] ?? comune.galben;
+
+/** Culoarea fiecărei categorii de anunțuri. */
+const CATEGORII: Record<string, string> = {
+  Admitere: comune.turcoaz, Examen: comune.portocaliu, Burse: comune.galben, Concurs: comune.violet,
+  Calendar: comune.albastru, Eveniment: comune.verde, Proiect: comune.roz,
+};
+export const culoareCategorie = (categorie: string) => CATEGORII[categorie] ?? comune.galben;
