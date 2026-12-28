@@ -90,8 +90,8 @@ angajare”. Dacă școala le confirmă, se pun la loc în `lib/data.ts`.
 - [ ] **Conținutul din CMS** (anunțuri, evenimente, documente): la zi și fără date personale inutile.
 - [x] **Conducerea, din ianuarie 2027:** rămâne aceeași (confirmat de școală, 27.12.2026). Lista e în
       `lib/constants.ts` (`CONDUCERE`).
-- [ ] **Adresa:** site-ul și plusedu.ro au „Str. Educației nr. 1, 217520”; un document al liceului din mai 2026,
-      publicat de ISJ Gorj, are în antet „Str. Culturii nr. 1, 217530”. De confirmat la secretariat (`CONTACT`).
+- [x] **Adresa:** Str. Culturii nr. 1, Turceni 217530 (strada, confirmată de școală la 28.12.2026; codul poștal, din antetul
+      documentului liceului publicat de ISJ Gorj în mai 2026). Se modifică în `ADRESA` din `lib/constants.ts`.
 - [ ] **Numărul de elevi (1604) și de cadre didactice (155):** de confirmat pentru 2026–2027. Planul de acțiune al
       școlii dă, pentru 2024–2025, 1.606 elevi și 104 cadre didactice. Se modifică în `lib/fetcher.ts` sau în panou.
 - [ ] **Documentele de pe pagina Transparență:** 17 din 18 poziții apar „În curând”; se încarcă din `/studio`. PDI-ul trimite la

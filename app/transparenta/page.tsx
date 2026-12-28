@@ -1,5 +1,6 @@
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
+import { CONTACT } from "@/lib/constants";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { fetchDocumente } from "@/lib/fetcher";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
@@ -36,7 +37,7 @@ export default async function TransparentaPage() {
             <div id="solicitare" className="scroll-mt-28 mt-14 p-8 rounded-3xl bg-paper-2 max-w-3xl">
               <h3 className="font-heading text-2xl text-ink mb-3">Solicitare informații publice</h3>
               <p className="font-body text-[16px] text-ink-soft leading-relaxed">
-                Conform Legii 544/2001, puteți solicita informații la adresa: Str. Educației nr. 1, Turceni 217520 sau pe email la{" "}
+                Conform Legii 544/2001, puteți solicita informații la adresa: {CONTACT.adresa} sau pe email la{" "}
                 <a href="mailto:licturceni@yahoo.com" className="font-semibold ltt-accent underline underline-offset-2 hover:decoration-2">licturceni@yahoo.com</a>. Răspunsul se dă în 10 zile sau, când solicitarea este complexă, în cel mult 30 de zile de la înregistrare; în acest caz vă înștiințăm în primele 10 zile.
               </p>
             </div>
