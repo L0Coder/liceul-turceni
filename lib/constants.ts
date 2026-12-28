@@ -72,8 +72,11 @@ export const CONDUCERE = [
   { titlu: "Prof. înv. primar", nume: "Bivolaru Elena-Cristina", functie: "Director adjunct" },
 ] as const;
 
+/** Adresa liceului. Se modifică DOAR aici: se propagă în toate paginile, în FAQ și în datele pentru Google. */
+export const ADRESA = { strada: "Str. Culturii nr. 1", localitate: "Turceni", codPostal: "217530", judet: "Gorj" } as const;
+
 export const CONTACT = {
-  adresa: "Str. Educației nr. 1, Turceni 217520, Județul Gorj",
+  adresa: `${ADRESA.strada}, ${ADRESA.localitate} ${ADRESA.codPostal}, Județul ${ADRESA.judet}`,
   telefon: "0253-335012", fax: "0253-335011",
   email: "licturceni@yahoo.com",
   program: "Luni — Vineri: 8:00 — 16:00",

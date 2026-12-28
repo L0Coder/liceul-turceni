@@ -281,7 +281,7 @@ Vercel redeploy automat în 1-2 minute.
 - **Elevi:** 1604 | **Cadre didactice:** 155
 - **Director:** Prof. Manolache Mihai
 - **Directori adjuncți:** Prof. Bîcleșeanu Marin, Prof. înv. primar Bivolaru Elena-Cristina
-- **Adresa:** Str. Educației nr. 1, Turceni 217520, Gorj
+- **Adresa:** Str. Culturii nr. 1, Turceni 217530, Gorj (`ADRESA` în `lib/constants.ts`)
 - **Telefon:** 0253-335012 | **Email:** licturceni@yahoo.com
 - **Evaluare Națională 2026:** media 6,28 (plusedu.ro, 46 de absolvenți; 2025: 7,20)
 - **Rezultate BAC:** consultați [plusedu.ro](https://www.plusedu.ro/i/liceul-tehnologic-turceni), fostul BacPlus

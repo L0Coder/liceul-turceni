@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
-import { CONDUCERE } from "@/lib/constants";
+import { CONDUCERE, ADRESA } from "@/lib/constants";
 import { fetchSettings } from "@/lib/fetcher";
 import { ButonPlin, LinkSubliniat } from "@/components/ui/Buton";
 import { DesenScoala } from "@/components/home/Desene";
@@ -150,7 +150,7 @@ export default async function DesprePage() {
           <div>
             <h2 className="font-heading text-4xl md:text-5xl text-ink">Vino să ne cunoști.</h2>
             <p className="font-body text-[16px] text-ink-soft mt-4">
-              Str. Educației nr. 1, Turceni · <a href="tel:+40253335012" className="underline underline-offset-4 hover:decoration-2">0253-335012</a> · <a href="mailto:licturceni@yahoo.com" className="underline underline-offset-4 hover:decoration-2">licturceni@yahoo.com</a>
+              {ADRESA.strada}, {ADRESA.localitate} · <a href="tel:+40253335012" className="underline underline-offset-4 hover:decoration-2">0253-335012</a> · <a href="mailto:licturceni@yahoo.com" className="underline underline-offset-4 hover:decoration-2">licturceni@yahoo.com</a>
             </p>
           </div>
           <ButonPlin href="/contact">Pagina de contact</ButonPlin>

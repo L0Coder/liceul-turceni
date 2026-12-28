@@ -1,4 +1,4 @@
-import { PROGRAM_ORE, graficOre } from "./constants";
+import { PROGRAM_ORE, graficOre, ADRESA } from "./constants";
 /* ═══ FAQ ═══ */
 export interface FAQItem { question: string; answer: string; category: "admitere" | "scoala" | "examene" | "general"; }
 
@@ -17,7 +17,7 @@ export const FAQ_DATA: FAQItem[] = [
   { category: "scoala", question: "Elevii fac practică la firme?", answer: "Da. Profilurile tehnice fac practică la CEO și la alți parteneri." },
   { category: "examene", question: "Care e rata de promovare la BAC?", answer: "Rezultatele variază de la an la an. Pe pagina Examene găsiți linkuri către sursa oficială (bacalaureat.edu.ro) și către PlusEdu, fostul BacPlus, cu statistici complete pe ani și specializări." },
   { category: "examene", question: "Când sunt simulările?", answer: "Simulările județene: 18 - 19 ianuarie 2027 pentru Evaluarea Națională și 18 - 20 ianuarie 2027 pentru Bacalaureat. Simulările naționale: 16 - 18 martie 2027 pentru Evaluarea Națională și 22 - 25 martie 2027 pentru Bacalaureat. Detalii pe pagina Examene." },
-  { category: "general", question: "Cum ajung la liceu?", answer: "Str. Educației nr. 1, Turceni. Orașul este pe drumul județean DJ 674. Se ajunge și cu transportul public din Târgu Jiu." },
+  { category: "general", question: "Cum ajung la liceu?", answer: `${ADRESA.strada}, ${ADRESA.localitate}. Orașul este pe drumul județean DJ 674. Se ajunge și cu transportul public din Târgu Jiu.` },
   { category: "general", question: "Cum contactez secretariatul?", answer: "Tel: 0253-335012, Email: licturceni@yahoo.com. Luni-Vineri, 8:00-16:00." },
 ];
 

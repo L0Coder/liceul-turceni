@@ -5,7 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { FloatingContact } from "@/components/ui/Widgets";
 import { CookieBanner } from "@/components/ui/CookieBanner";
 import { ScrollToTop } from "@/components/ui/ScrollToTop";
-import { SITE_META, anAdmitere, IS_PRODUCTION_DOMAIN } from "@/lib/constants";
+import { SITE_META, anAdmitere, IS_PRODUCTION_DOMAIN, ADRESA } from "@/lib/constants";
 import { tema } from "@/lib/paleta";
 import "./globals.css";
 
@@ -43,9 +43,9 @@ const schoolSchema = {
   email: "licturceni@yahoo.com",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Str. Educației nr. 1",
+    streetAddress: ADRESA.strada,
     addressLocality: "Turceni",
-    postalCode: "217520",
+    postalCode: ADRESA.codPostal,
     addressRegion: "Gorj",
     addressCountry: "RO",
   },
