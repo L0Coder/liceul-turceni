@@ -60,10 +60,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html:
           `try{if(localStorage.getItem("ltt-dark-mode")==="true")document.documentElement.classList.add("dark")}catch(e){}`
         }} />
-        {/* Fără JavaScript, conținutul animat la scroll trebuie să fie vizibil de la început */}
-        <noscript><style dangerouslySetInnerHTML={{ __html:
-          `.ltt-rise{opacity:1!important;transform:none!important}`
-        }} /></noscript>
       </head>
       <body className="font-body bg-paper text-ink antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolSchema) }} />
