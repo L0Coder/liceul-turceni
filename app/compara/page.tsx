@@ -5,6 +5,7 @@ import { AnimatedSection } from "@/components/ui/SectionHeader";
 import { PROFILE_ADMITERE as PROFILE, FILIERA } from "@/lib/data";
 import { culoareProfil } from "@/lib/paleta";
 import { DESEN_PROFIL } from "@/components/home/Desene";
+import { NotaOferta } from "@/components/ui/NotaOferta";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 
 export default function ComparaPage() {
@@ -20,7 +21,7 @@ export default function ComparaPage() {
             const activ = sel.includes(p.slug);
             return (
               <button key={p.slug} onClick={() => toggle(p.slug)} aria-pressed={activ}
-                className={`min-h-11 rounded-full border-2 font-body font-bold text-[16px] px-5 transition-colors ${activ ? "text-night border-transparent" : "text-ink border-line hover:border-ink"}`}
+                className={`min-h-11 rounded-full border-2 font-body font-bold text-[16px] px-5 transition-colors ${activ ? "text-night border-transparent" : "text-ink border-chenar hover:border-ink"}`}
                 style={activ ? { background: culoareProfil(p.slug) } : undefined}>
                 {p.title}
               </button>
@@ -46,6 +47,7 @@ export default function ComparaPage() {
                         {Desen && <Desen className="w-28" />}
                         <div className="ltt-kicker mt-4">{FILIERA[p.slug]}</div>
                         <h2 className="font-heading text-3xl leading-tight mt-1">{p.title}</h2>
+                        <NotaOferta slug={p.slug} className="mt-3" />
                       </div>
                       <div className="p-7">
                       {p.specializari && <p className="font-body text-[14px] text-ink mt-2 leading-snug">{p.specializari.join(" / ")}</p>}

@@ -1,6 +1,8 @@
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
+import { FORMSPREE_ID } from "@/lib/constants";
+import { isSanityConfigured } from "@/lib/sanity";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 
 export const metadata: Metadata = {
@@ -69,7 +71,7 @@ export default function CookiesPage() {
               <div className="bg-paper rounded-2xl border border-line p-6">
                 <h2 className="font-heading text-xl font-bold text-ink mb-4">Cookies de la terți</h2>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed">
-                  Harta Google de pe pagina Contact se încarcă numai dacă apăsați „Afișează harta”; după afișare, Google poate folosi cookies proprii, potrivit <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="ltt-accent underline underline-offset-2 hover:decoration-2">politicii Google</a>. La trimiterea unui mesaj prin formularul de contact, datele ajung la serviciul Formspree, potrivit politicii acestuia. Panoul de administrare (/studio), folosit doar de administratorii site-ului, folosește cookies pentru autentificare.
+                  Harta Google de pe pagina Contact se încarcă numai dacă apăsați „Afișează harta”; după afișare, Google poate folosi cookies proprii, potrivit <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="ltt-accent underline underline-offset-2 hover:decoration-2">politicii Google</a>.{FORMSPREE_ID && " La trimiterea unui mesaj prin formularul de contact, datele ajung la serviciul Formspree, potrivit politicii acestuia."}{isSanityConfigured() && " Panoul de administrare (/studio), folosit doar de administratorii site-ului, folosește cookies pentru autentificare."}
                 </p>
               </div>
 
@@ -87,7 +89,7 @@ export default function CookiesPage() {
                 </p>
               </div>
 
-              <p className="font-body text-[14px] text-ink-soft text-center">Ultima actualizare: octombrie 2026</p>
+              <p className="font-body text-[14px] text-ink-soft text-center">Ultima actualizare: decembrie 2026</p>
             </div>
           </AnimatedSection>
         </div>

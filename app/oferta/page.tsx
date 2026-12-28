@@ -8,6 +8,7 @@ import { PROFILE_ADMITERE as PROFILE, PROFILE_FARA_INSCRIERI, FILIERA } from "@/
 import { anAdmitere, anScolarCurent } from "@/lib/constants";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 import { ButonPlin, LinkSubliniat, Kicker } from "@/components/ui/Buton";
+import { NotaOferta } from "@/components/ui/NotaOferta";
 import { OfertaPropusa } from "@/components/ui/OfertaPropusa";
 import { DESEN_PROFIL, DesenElevi } from "@/components/home/Desene";
 
@@ -33,10 +34,10 @@ export default function OfertaPage() {
 
       {/* cuprins */}
       <nav aria-label="Profiluri" className="px-6 pb-4">
-        <ul className="ltt-plin max-w-6xl mx-auto flex flex-wrap gap-3">
+        <ul className="ltt-plin max-w-6xl mx-auto flex flex-wrap gap-2 sm:gap-3">
           {PROFILE.map(p => (
             <li key={p.slug}>
-              <a href={`#${p.slug}`} className="inline-flex items-center min-h-11 rounded-full px-5 font-body font-bold text-[16px] text-night hover:underline underline-offset-4" style={{ background: culoareProfil(p.slug) }}>{p.title}</a>
+              <a href={`#${p.slug}`} className="inline-flex items-center min-h-11 rounded-full px-3.5 sm:px-5 font-body font-bold text-[15px] sm:text-[16px] text-night hover:underline underline-offset-4" style={{ background: culoareProfil(p.slug) }}>{p.title}</a>
             </li>
           ))}
         </ul>
@@ -49,24 +50,26 @@ export default function OfertaPage() {
           return (
             <AnimatedSection key={p.slug}>
               <article id={p.slug} className="scroll-mt-24 max-w-6xl mx-auto mt-8 rounded-[2rem] overflow-hidden bg-paper-2">
-                <div className="ltt-plin text-night grid md:grid-cols-[1.5fr_1fr] gap-6 items-center px-6 sm:px-10 py-8 md:py-10" style={{ background: culoareProfil(p.slug) }}>
+                <div className="ltt-plin text-night grid md:grid-cols-[1.5fr_1fr] gap-6 items-center px-6 sm:px-10 py-6 md:py-10" style={{ background: culoareProfil(p.slug) }}>
                   <div>
                     <div className="ltt-kicker">{FILIERA[p.slug]}</div>
                     <h2 className="font-heading text-4xl md:text-[3.2rem] leading-[1.02] mt-2">{p.title}</h2>
                     <p className="font-body font-bold text-[19px] leading-snug mt-4 max-w-xl">{p.shortDesc}</p>
                     {p.specializari && <p className="font-body text-[16px] leading-relaxed mt-3 max-w-xl"><strong>Specializări:</strong> {p.specializari.join(" / ")}</p>}
+                    <NotaOferta slug={p.slug} className="mt-4" />
                   </div>
                   {foto
                     ? <div className="relative aspect-[16/10] rounded-2xl overflow-hidden"><Fotografie src={foto} alt={p.title} /></div>
-                    : Desen && <Desen className="w-40 md:w-full max-w-[230px] md:justify-self-center" />}
+                    : Desen && <Desen className="hidden sm:block w-40 md:w-full max-w-[230px] md:justify-self-center" />}
                 </div>
-                <div className="px-6 sm:px-10 py-8 md:py-10">
+                <div className="px-6 sm:px-10 py-6 md:py-10">
                   <p className="font-body text-[17px] text-ink leading-[1.7] max-w-3xl">{p.fullDesc}</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-7 mt-8">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-x-8 gap-y-5 mt-6 sm:mt-8">
                     {[{ t: "Ce înveți", d: p.discipline }, { t: "Ce știi să faci", d: p.competente }, { t: "Ce poți deveni", d: p.perspective }].map(c => (
                       <div key={c.t}>
                         <h3 className="font-heading text-xl text-ink pb-2.5 border-b-4" style={{ borderColor: culoareProfil(p.slug) }}>{c.t}</h3>
-                        <ul className="mt-2">{c.d.map(x => <li key={x} className="font-body text-[16px] text-ink-soft py-1.5">{x}</li>)}</ul>
+                        {/* pe telefon, elementele curg pe rând, ca pagina să rămână scurtă */}
+                        <ul className="mt-2 flex flex-wrap gap-x-2 sm:block">{c.d.map((x, k) => <li key={x} className="font-body text-[16px] text-ink-soft py-0.5 sm:py-1.5">{x}{k < c.d.length - 1 && <span aria-hidden="true" className="sm:hidden"> ·</span>}</li>)}</ul>
                       </div>
                     ))}
                   </div>

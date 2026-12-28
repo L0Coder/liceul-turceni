@@ -22,7 +22,8 @@ export const tema = {
     "paper-2": "#f2f6fa",  // carduri, casete, antetele paginilor oficiale
     ink: "#10223a",        // textul principal, bleumarin foarte închis
     "ink-soft": "#43546b", // text secundar
-    line: "#d5dfe9",       // linii și borduri
+    line: "#d5dfe9",       // linii decorative
+    chenar: "#6f8197",     // chenarul câmpurilor și al filtrelor: cel puțin 3:1 pe fundal (WCAG 1.4.11)
     "accent-text": "#b84300", // portocaliul ca text mic: AA pe alb, pe paper-2 și pe nuanțe
     "accent-2": "#1f8f87", // turcoazul siglei, pentru borduri și sublinieri (nu pentru text mic)
     footer: "#142b47",
@@ -33,6 +34,7 @@ export const tema = {
     ink: "#eef3f8",
     "ink-soft": "#aebccd",
     line: "#2c3f58",
+    chenar: "#8193aa",
     "accent-text": "#ff9d57",
     "accent-2": "#33bdb2",
     footer: "#0a1322",

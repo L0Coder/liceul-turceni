@@ -1,13 +1,12 @@
 "use client";
 import { useState } from "react";
-import { CONTACT } from "@/lib/constants";
+import { CONTACT, FORMSPREE_ID } from "@/lib/constants";
 
 /* Cu NEXT_PUBLIC_FORMSPREE_ID setat, mesajul pleacă prin Formspree și primești confirmare pe loc.
    Fără el, formularul deschide aplicația de email a vizitatorului cu mesajul deja completat —
    așa nu se pierde niciun mesaj cât timp Formspree nu e configurat. */
-const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
 
-const camp = "w-full rounded-2xl px-4 py-3 border-2 border-line bg-paper font-body text-[16px] text-ink focus:border-ink transition-colors placeholder:text-ink-soft/60";
+const camp = "w-full rounded-2xl px-4 py-3 border-2 border-chenar bg-paper font-body text-[16px] text-ink focus:border-ink transition-colors placeholder:text-ink-soft/60";
 const eticheta = "block ltt-kicker text-ink-soft mb-2";
 
 export function FormularContact() {

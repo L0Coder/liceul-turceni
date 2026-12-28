@@ -139,6 +139,9 @@ Site-ul funcționează mereu, indiferent de starea CMS-ului.
 - Testimonialele de pe homepage și graficul absolvenților (`lib/data.ts`) — **fictive, ascunse** până când `CONTINUT_VERIFICAT` din același fișier e trecut pe `true` după înlocuirea lor cu date reale. La fel articolele-exemplu de blog.
 - Oferta propusă pentru clasa a IX-a de anul viitor (`OFERTA_PROPUSA` în `lib/data.ts`), afișată pe pagina Admitere cu mențiunea că e o propunere. După aprobarea planului de școlarizare se corectează lista și se pune `aprobata: true`; secțiunea dispare singură la 1 septembrie
 - Calendarul admiterii (`CALENDAR_ADMITERE`) și cardurile de pe pagina Examene (`EXAMENE`), în `lib/data.ts`; se actualizează în fiecare toamnă, după publicarea ordinelor
+- Anunțurile din cod (`NOUTATI`): `puncte` afișează detaliile ca listă, `sursa` apare dedesubt; primele patru se văd întregi, restul la clic
+- Evenimentele din calendar (`EVENIMENTE_STATICE`): `endDate` pentru vacanțe și perioade; aceeași opțiune există în panou („Ultima zi”)
+- Etapele trecute de pe paginile Admitere și Examene se marchează singure „încheiat” (câmpul `pana`), iar prima pagină arată doar ce urmează
 - Informațiile din portaluri (Elevi, Părinți, etc.)
 - Datele de contact (telefon, adresă, email) (`lib/constants.ts`)
 - Programul orelor pentru gimnaziu și liceu — ora de început, durata orei și a pauzei (`PROGRAM_ORE` în `lib/constants.ts`); tabelul de pe paginile Elevi/Părinți și răspunsul din FAQ se generează automat

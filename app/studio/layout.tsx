@@ -1,4 +1,4 @@
-export const metadata = { title: "LTT — Panou administrare" };
+export const metadata = { title: "LTT — Panou administrare", robots: { index: false, follow: false } };
 
 export default function StudioLayout({ children }: { children: React.ReactNode }) {
   return (

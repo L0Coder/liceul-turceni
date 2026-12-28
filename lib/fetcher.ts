@@ -50,7 +50,7 @@ export async function fetchNoutati() {
   const staticData = NOUTATI.map(n => ({
     _id: n.slug, title: n.title, slug: n.slug, category: n.category,
     date: n.date, excerpt: n.excerpt, content: n.content,
-    imageUrl: n.image ? `/imagini/${n.image}` : null,
+    imageUrl: n.image ? `/imagini/${n.image}` : null, puncte: n.puncte, sursa: n.sursa,
   }));
   const result = await safeFetch(getNoutati, staticData);
   return withRoDates(result);

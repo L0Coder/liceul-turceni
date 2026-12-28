@@ -4,18 +4,10 @@ import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { AbsolventiMap } from "@/components/ui/Widgets";
 import { CONTINUT_VERIFICAT } from "@/lib/data";
 import { EXAMENE } from "@/lib/data";
+import { aziRO, incheiata } from "@/lib/timp";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 
 export const metadata: Metadata = { title: "Examene", description: "Calendarul simulărilor, al Evaluării Naționale, al Bacalaureatului și al certificării calificării, cu linkuri către rezultate." };
-
-const secs = [
-  { d: EXAMENE.simulari },
-  { d: EXAMENE.evaluare },
-  { d: EXAMENE.bac },
-  { d: EXAMENE.bacAugust },
-  { d: EXAMENE.certificare },
-  { d: EXAMENE.rezultate },
-];
 
 const resurse = [
   { label: "Rezultate BAC — PlusEdu (fostul BacPlus)", href: "https://www.plusedu.ro/i/liceul-tehnologic-turceni", desc: "Statistici complete pe ani, specializări, clase." },
@@ -25,6 +17,7 @@ const resurse = [
 ];
 
 export default function ExamenePage() {
+  const azi = aziRO();
   return (
     <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: "Examene" }]} />
@@ -33,11 +26,20 @@ export default function ExamenePage() {
       {/* Calendare BAC, EN, Rezultate */}
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12">
-          {secs.map((s, i) => (
-            <AnimatedSection key={s.d.title} delay={i * 0.1}>
-              <span className="font-heading text-[16px] ltt-accent">{String(i + 1).padStart(2, "0")}</span>
-              <h2 className="font-heading text-3xl text-ink mt-2 pb-4 border-b border-ink/30">{s.d.title}</h2>
-              <ul>{s.d.items.map((it, j) => <li key={j} className="font-body text-[15px] text-ink-soft py-3 border-b border-line">{it}</li>)}</ul>
+          {EXAMENE.map((x, i) => (
+            <AnimatedSection key={x.titlu} delay={(i % 3) * 0.08}>
+              <h2 className="font-heading text-[1.7rem] leading-tight text-ink pb-3 border-b-4 border-turcoaz">{x.titlu}</h2>
+              <ul>
+                {x.etape.map(e => {
+                  const gata = incheiata(e.pana, azi);
+                  return (
+                    <li key={e.text} className={`font-body text-[16px] py-2.5 border-b border-line ${gata ? "text-ink-soft" : "text-ink"}`}>
+                      {e.text}{gata && <span className="text-[14px] font-bold"> · încheiat</span>}
+                    </li>
+                  );
+                })}
+              </ul>
+              <p className="font-body text-[14px] text-ink-soft mt-3">Sursa: {x.sursa}</p>
             </AnimatedSection>
           ))}
         </div>

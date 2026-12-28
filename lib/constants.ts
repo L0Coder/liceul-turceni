@@ -89,6 +89,10 @@ export const DPO = {
   mentiune: "În atenția responsabilului cu protecția datelor (DPO)",
 } as const;
 
+/** Formularul de contact trimite prin Formspree numai dacă pe Vercel e setat NEXT_PUBLIC_FORMSPREE_ID;
+    altfel deschide aplicația de email a vizitatorului. */
+export const FORMSPREE_ID = process.env.NEXT_PUBLIC_FORMSPREE_ID;
+
 /* ═══ ADRESA SITE-ULUI ═══
    SURSĂ UNICĂ. Folosită de sitemap, robots.txt, breadcrumbs, OpenGraph și
    Schema.org — toate trebuie să indice ACELAȘI domeniu, altfel Google și

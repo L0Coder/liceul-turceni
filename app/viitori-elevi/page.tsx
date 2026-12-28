@@ -1,19 +1,17 @@
 import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
+import { OfertaPropusa } from "@/components/ui/OfertaPropusa";
 import { GrilaProfiluri } from "@/components/ui/GrilaProfiluri";
-import { PROFILE_ADMITERE } from "@/lib/data";
 import { DesenRobot } from "@/components/home/Desene";
 import { comune } from "@/lib/paleta";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 import { ButonPlin, LinkSubliniat } from "@/components/ui/Buton";
 
-export const metadata: Metadata = { title: "Pentru viitori elevi", description: `Ești în clasa a VIII-a? Descoperă ce oferă LTT: ${PROFILE_ADMITERE.length} profiluri de liceu, practică reală, Club Robotică.` };
-
-const CULORI = [comune.turcoaz, comune.galben, comune.roz, comune.albastru, comune.verde, comune.violet];
+export const metadata: Metadata = { title: "Pentru viitori elevi", description: "Ești în clasa a VIII-a? Descoperă ce oferă LTT: liceu teoretic și tehnologic, practică, Club Robotică." };
 
 export default function ViitoriEleviPage() {
   const motives = [
-    { title: `${PROFILE_ADMITERE.length} profiluri de liceu`, desc: "De la informatică la electromecanică, teoretic sau tehnologic." },
+    { title: "Teoretic sau tehnologic", desc: "De la informatică și filologie la electromecanică și mecanică." },
     { title: "Practică reală", desc: "Ateliere echipate, practică la firme." },
     { title: "Club Robotică", desc: "Construiești roboți, mergi la competiții." },
     { title: "Erasmus+", desc: "Mobilitate în Grecia, septembrie–octombrie 2026." },
@@ -31,7 +29,7 @@ export default function ViitoriEleviPage() {
     <div className="pt-[75px]">
       <PaginaAntet culoare="portocaliu" desen={<DesenRobot className="w-full" />} eticheta="Pentru clasa a VIII-a" titlu="Viitorul tău începe aici" subtitlu="Ești în clasa a VIII-a? Află ce poți învăța aici, ce clase se propun pentru anul viitor și cum te înscrii.">
         <ButonPlin href="/compara" ton="night">Compară profilurile</ButonPlin>
-        <LinkSubliniat href="/admitere#oferta-propusa" pe="culoare">Clasele propuse pentru anul viitor</LinkSubliniat>
+        <LinkSubliniat href="#oferta-propusa" pe="culoare">Clasele propuse pentru anul viitor</LinkSubliniat>
       </PaginaAntet>
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto">
@@ -40,7 +38,7 @@ export default function ViitoriEleviPage() {
             {motives.map((m, i) => (
               <li key={m.title}>
                 <AnimatedSection delay={i * 0.05} className="h-full rounded-3xl bg-paper-2 overflow-hidden">
-                  <div aria-hidden="true" className="h-3" style={{ background: CULORI[i % CULORI.length] }} />
+                  <div aria-hidden="true" className="h-3 bg-turcoaz" />
                   <div className="p-7">
                     <h3 className="font-heading text-2xl text-ink leading-tight">{m.title}</h3>
                     <p className="font-body text-[17px] leading-relaxed text-ink-soft mt-2">{m.desc}</p>
@@ -51,12 +49,7 @@ export default function ViitoriEleviPage() {
           </ul>
         </div>
       </section>
-      <section className="py-14 md:py-16 px-6 ltt-nuanta">
-        <div className="max-w-6xl mx-auto">
-          <AnimatedSection><SectionHeader label="Profiluri" title="Alege ce ți se potrivește" /></AnimatedSection>
-          <GrilaProfiluri />
-        </div>
-      </section>
+      <div className="ltt-nuanta"><OfertaPropusa rezerva={<section id="oferta-propusa" className="py-14 md:py-16 px-6"><div className="max-w-6xl mx-auto"><SectionHeader title="Profilurile liceului" /><GrilaProfiluri /></div></section>} /></div>
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[1fr_1.4fr] gap-12">
           <AnimatedSection><SectionHeader label="Pași" title="Cum te înscrii" subtitle="De la prima vizită până la primul clopoțel." /></AnimatedSection>
@@ -64,7 +57,7 @@ export default function ViitoriEleviPage() {
             {steps.map((s, i) => (
               <AnimatedSection key={s.n} delay={i * 0.08}>
                 <div className="grid grid-cols-[4rem_1fr] gap-4 py-5 border-b border-line items-center">
-                  <span className="w-12 h-12 rounded-full grid place-items-center font-heading text-2xl text-night" style={{ background: CULORI[i % CULORI.length] }}>{s.n}</span>
+                  <span className="w-12 h-12 rounded-full grid place-items-center font-heading text-2xl text-night" style={{ background: comune.galben }}>{s.n}</span>
                   <div><h3 className="font-heading text-2xl text-ink">{s.t}</h3><p className="font-body text-[15px] text-ink-soft mt-1">{s.d}</p></div>
                 </div>
               </AnimatedSection>

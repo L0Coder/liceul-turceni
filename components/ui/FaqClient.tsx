@@ -16,7 +16,7 @@ function Acc({ id, q, a }: { id: string; q: string; a: string }) {
         <span className="font-heading text-xl md:text-2xl text-ink group-hover:text-accent-text transition-colors">{q}</span>
         <span aria-hidden="true" className={`mt-1 w-9 h-9 rounded-full bg-galben text-night font-bold text-xl leading-none grid place-items-center flex-shrink-0 transition-transform duration-300 ${open ? "rotate-45" : ""}`}>+</span>
       </button>
-      <div id={`faq-${id}`} className={`grid transition-[grid-template-rows] duration-300 ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+      <div id={`faq-${id}`} className={`ltt-raspuns grid transition-[grid-template-rows,visibility] duration-300 ${open ? "grid-rows-[1fr] visible" : "grid-rows-[0fr] invisible"}`}>
         <div className="overflow-hidden">
           <p className="font-body text-[16px] text-ink-soft leading-[1.7] pb-6 max-w-2xl">{a}</p>
         </div>
@@ -36,7 +36,7 @@ export function FaqClient({ data }: { data: FaqItem[] }) {
       <div aria-label="Categorii" className="flex flex-wrap gap-3 mb-8">
         {cats.map(c => (
           <button key={c.k} aria-pressed={f === c.k} onClick={() => setF(c.k)}
-            className={`min-h-11 rounded-full border-2 px-5 font-body font-bold text-[16px] transition-colors ${f === c.k ? "bg-galben border-galben text-night" : "text-ink border-line hover:border-ink"}`}>
+            className={`min-h-11 rounded-full border-2 px-5 font-body font-bold text-[16px] transition-colors ${f === c.k ? "bg-galben border-galben text-night" : "text-ink border-chenar hover:border-ink"}`}>
             {c.l}
           </button>
         ))}

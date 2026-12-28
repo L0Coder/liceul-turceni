@@ -29,50 +29,45 @@ function roata(cx: number, cy: number, r1: number, r2: number, n: number) {
 
 /* ═══ PERSONAJE ═══ */
 
-/** Un membru (braț): contur bleumarin gros, cu culoarea deasupra. */
-function Brat({ d, c }: { d: string; c: string }) {
-  return <><path d={d} stroke={N} strokeWidth={17} /><path d={d} stroke={c} strokeWidth={10.5} /></>;
-}
-
-/** Elev desenat simplu; (x, y) = punctul dintre tălpi, înălțime de circa 150. */
-function Elev({ x, y, s = 1, piele, par, bluza, pantaloni, ghiozdan, fata = false, salut = false, carte }: {
-  x: number; y: number; s?: number; piele: string; par: string; bluza: string; pantaloni: string; ghiozdan: string;
-  fata?: boolean; salut?: boolean; carte?: string;
+/** Licean desenat simplu; (x, y) = punctul dintre tălpi, înălțime de circa 178. Fără trăsături ale feței. */
+function Elev({ x, y, s = 1, piele, par, bluza, pantaloni, geanta, lung = false, laptop = false }: {
+  x: number; y: number; s?: number; piele: string; par: string; bluza: string; pantaloni: string; geanta: string;
+  lung?: boolean; laptop?: boolean;
 }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {fata && <path d="M-21 -128 Q-27 -98 -19 -88 L19 -88 Q27 -98 21 -128 Z" fill={par} />}
-      <rect x="-29" y="-101" width="58" height="50" rx="13" fill={ghiozdan} />
-      <path d="M-15 -52 L-15 -6 L-2 -6 L0 -40 L2 -6 L15 -6 L15 -52 Z" fill={pantaloni} />
-      <path d="M-19 0 L-2 0 L-2 -8 L-14 -8 Q-19 -6 -19 0 Z M19 0 L2 0 L2 -8 L14 -8 Q19 -6 19 0 Z" fill={ALB} />
-      <path d="M-20 -46 L-20 -86 Q-20 -102 -6 -102 L6 -102 Q20 -102 20 -86 L20 -46 Z" fill={bluza} />
-      {salut
-        ? <><Brat d="M17 -90 Q36 -98 38 -128" c={bluza} /><circle cx="38" cy="-133" r="7" fill={piele} /></>
-        : <Brat d="M18 -88 Q29 -72 18 -58" c={bluza} />}
-      <Brat d="M-18 -88 Q-29 -72 -16 -60" c={bluza} />
-      {carte && <><rect x="-16" y="-78" width="32" height="25" rx="3" fill={carte} /><path d="M-9 -70 L9 -70 M-9 -63 L4 -63" strokeWidth={2.5} /></>}
-      <circle cx="0" cy="-121" r="19" fill={piele} />
-      {fata
-        ? <path d="M-19 -118 Q-23 -146 0 -145 Q23 -146 19 -118 Q14 -131 4 -132 Q-10 -131 -19 -118 Z" fill={par} />
-        : <path d="M-19 -122 Q-22 -146 2 -145 Q24 -144 19 -122 Q13 -133 -2 -131 Q-13 -131 -19 -122 Z" fill={par} />}
-      <circle cx="-6.5" cy="-119" r="2.4" fill={N} stroke="none" /><circle cx="6.5" cy="-119" r="2.4" fill={N} stroke="none" />
-      <path d="M-6 -111.5 Q0 -106 6 -111.5" strokeWidth={2.5} />
+    <g transform={`translate(${x} ${y}) scale(${s})`} strokeWidth={3}>
+      {lung && <path d="M-13 -160 Q-19 -134 -15 -122 L15 -122 Q19 -134 13 -160 Z" fill={par} />}
+      <path d="M-24 -126 Q-28 -100 -23 -82 L23 -82 Q28 -100 24 -126 Z" fill={geanta} />
+      <path d="M-16 -78 L-14 -7 L-3 -7 L0 -58 L3 -7 L14 -7 L16 -78 Z" fill={pantaloni} />
+      <path d="M-21 0 L-2 0 L-2 -8 L-14 -8 Q-21 -7 -21 0 Z M21 0 L2 0 L2 -8 L14 -8 Q21 -7 21 0 Z" fill={ALB} />
+      <path d="M-18 -72 L-20 -120 Q-19 -132 -8 -133 L8 -133 Q19 -132 20 -120 L18 -72 Z" fill={bluza} />
+      <path d="M-11 -132 L-9 -102 M11 -132 L9 -102" stroke={geanta} strokeWidth={5} />
+      <path d="M-19 -122 Q-27 -100 -20 -78" stroke={N} strokeWidth={14} /><path d="M-19 -122 Q-27 -100 -20 -78" stroke={bluza} strokeWidth={8} />
+      {laptop
+        ? <><path d="M19 -122 Q30 -100 6 -92" stroke={N} strokeWidth={14} /><path d="M19 -122 Q30 -100 6 -92" stroke={bluza} strokeWidth={8} /><rect x="-20" y="-106" width="30" height="21" rx="3" fill={ALB} transform="rotate(-6 -5 -96)" /></>
+        : <><path d="M19 -122 Q27 -100 20 -78" stroke={N} strokeWidth={14} /><path d="M19 -122 Q27 -100 20 -78" stroke={bluza} strokeWidth={8} /></>}
+      <path d="M-5 -140 L-5 -131 Q0 -127 5 -131 L5 -140 Z" fill={piele} />
+      <path d="M-12 -156 Q-12 -138 0 -138 Q12 -138 12 -156 Q12 -166 0 -166 Q-12 -166 -12 -156 Z" fill={piele} />
+      {lung
+        ? <path d="M-13 -150 Q-17 -174 1 -174 Q18 -173 13 -150 Q10 -161 3 -163 Q-8 -162 -13 -150 Z" fill={par} />
+        : <path d="M-13 -153 Q-16 -175 2 -175 Q18 -174 13 -153 Q9 -163 -3 -162 Q-10 -161 -13 -153 Z" fill={par} />}
     </g>
   );
 }
 
-function RobotMic({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
+/** Robot de concurs: șasiu pe roți, braț cu clește și placa de comandă la vedere. */
+function RobotConcurs({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M0 -102 L0 -117" /><circle cx="0" cy="-121" r="5.5" fill={O} />
-      <Brat d="M-29 -48 Q-46 -46 -46 -28" c={T} /><Brat d="M29 -48 Q46 -56 46 -76" c={T} />
-      <rect x="-27" y="-102" width="54" height="40" rx="12" fill={ALB} />
-      <circle cx="-10" cy="-83" r="6" fill={A} /><circle cx="10" cy="-83" r="6" fill={A} />
-      <path d="M-8 -71 Q0 -66 8 -71" strokeWidth={2.5} />
-      <rect x="-31" y="-60" width="62" height="42" rx="10" fill={T} />
-      <circle cx="0" cy="-39" r="9" fill={G} />
-      <rect x="-36" y="-17" width="72" height="17" rx="8.5" fill={M} />
-      <circle cx="-22" cy="-8.5" r="2.6" fill={ALB} /><circle cx="0" cy="-8.5" r="2.6" fill={ALB} /><circle cx="22" cy="-8.5" r="2.6" fill={ALB} />
+      <path d="M-22 -50 L-22 -112 L-8 -112 L-8 -50 Z" fill={ALB} /><path d="M-15 -66 L-15 -98" strokeDasharray="1 8" />
+      <path d="M-15 -112 L38 -138" stroke={N} strokeWidth={17} /><path d="M-15 -112 L38 -138" stroke={T} strokeWidth={10.5} />
+      <circle cx="-15" cy="-112" r="10" fill={G} /><circle cx="38" cy="-138" r="8" fill={G} />
+      <path d="M38 -130 L38 -114 M38 -114 L26 -102 L30 -88 M38 -114 L50 -102 L46 -88" strokeWidth={5} />
+      <rect x="29" y="-86" width="18" height="18" rx="2" fill={O} />
+      <path d="M-62 -52 L52 -52 Q62 -52 62 -42 L62 -24 L-62 -24 Z" fill={T} />
+      <rect x="4" y="-70" width="40" height="20" rx="3" fill={V} /><path d="M12 -60 L20 -60 M28 -64 L36 -64 M28 -57 L36 -57" strokeWidth={2.5} />
+      <circle cx="54" cy="-38" r="4" fill={ALB} />
+      {[-40, 0, 40].map((c) => <g key={c}><circle cx={c} cy="-18" r="18" fill={N} /><circle cx={c} cy="-18" r="7" fill={ALB} /></g>)}
     </g>
   );
 }
@@ -84,11 +79,9 @@ export function DesenScoala({ className = "", cuElevi = true }: D & { cuElevi?: 
   );
   return (
     <Cadru className={className} vb="0 0 640 500">
-      {/* soarele și norii */}
-      <g className="ltt-soare"><circle cx="548" cy="82" r="38" fill={O} />
-        {Array.from({ length: 8 }, (_, i) => { const a = (i * Math.PI) / 4; return <path key={i} d={`M${(548 + 50 * Math.cos(a)).toFixed(1)} ${(82 + 50 * Math.sin(a)).toFixed(1)} L${(548 + 63 * Math.cos(a)).toFixed(1)} ${(82 + 63 * Math.sin(a)).toFixed(1)}`} />; })}</g>
-      <path className="ltt-nor" d="M62 118 Q58 94 82 94 Q90 72 114 80 Q138 70 146 94 Q170 94 166 118 Z" fill={ALB} />
-      <path className="ltt-nor" style={{ animationDelay: "-4s" }} d="M400 74 Q398 56 416 56 Q424 40 442 48 Q460 44 464 60 Q480 60 478 74 Z" fill={ALB} />
+      {/* soarele și norul */}
+      <circle cx="540" cy="92" r="36" fill={O} />
+      <path className="ltt-nor" d="M62 128 Q58 104 82 104 Q90 82 114 90 Q138 80 146 104 Q170 104 166 128 Z" fill={ALB} />
       {/* dealul */}
       <path d="M10 432 Q160 372 320 392 Q500 372 630 432 L630 470 Q630 490 610 490 L30 490 Q10 490 10 470 Z" fill={V} />
       {/* copacii */}
@@ -113,10 +106,10 @@ export function DesenScoala({ className = "", cuElevi = true }: D & { cuElevi?: 
       <path d="M320 118 L320 28" />
       <g><rect x="322" y="30" width="19" height="34" fill="#1c4fa0" stroke="none" /><rect x="341" y="30" width="19" height="34" fill="#ffd100" stroke="none" /><rect x="360" y="30" width="19" height="34" fill="#d0202e" stroke="none" /><rect x="322" y="30" width="57" height="34" /></g>
       {cuElevi && <>
-        <Elev x={150} y={474} s={0.98} piele="#f3c6a0" par="#5b3a21" bluza={R} pantaloni={A} ghiozdan={G} fata carte={G} />
-        <Elev x={232} y={480} s={1.02} piele="#e0a87c" par="#1f1a17" bluza={G} pantaloni="#3d5a80" ghiozdan={O} salut />
-        <Elev x={416} y={478} s={1} piele="#f6d2b1" par="#c76b2b" bluza={A} pantaloni="#3d5a80" ghiozdan={R} fata salut />
-        <RobotMic x={512} y={480} s={0.86} />
+        <Elev x={168} y={476} s={0.92} piele="#f0c39c" par="#4a2f1d" bluza={ALB} pantaloni={N} geanta={O} lung laptop />
+        <Elev x={226} y={480} s={0.96} piele="#c98e63" par="#1d1714" bluza={T} pantaloni={N} geanta={G} />
+        <Elev x={420} y={478} s={0.92} piele="#f3cba8" par="#8a4b22" bluza={O} pantaloni={N} geanta={ALB} lung />
+        <RobotConcurs x={512} y={478} s={0.72} />
       </>}
     </Cadru>
   );
@@ -240,7 +233,7 @@ function Casca({ className = "" }: D) {
 
 /* ═══ VIAȚA LA LICEU ═══ */
 export function DesenRobot({ className = "" }: D) {
-  return <Cadru className={className}><RobotMic x={120} y={220} s={1.6} /></Cadru>;
+  return <Cadru className={className}><RobotConcurs x={116} y={204} s={1.32} /></Cadru>;
 }
 export function DesenMinge({ className = "" }: D) {
   return (
@@ -264,9 +257,9 @@ export function DesenGlob({ className = "" }: D) {
 export function DesenElevi({ className = "" }: D) {
   return (
     <Cadru className={className} vb="0 0 300 220">
-      <Elev x={72} y={208} s={1.2} piele="#e0a87c" par="#1f1a17" bluza={ALB} pantaloni={A} ghiozdan={R} salut />
-      <Elev x={160} y={210} s={1.25} piele="#f3c6a0" par="#5b3a21" bluza={T} pantaloni="#3d5a80" ghiozdan={O} fata carte={ALB} />
-      <Elev x={240} y={208} s={1.18} piele="#f6d2b1" par="#c76b2b" bluza={R} pantaloni="#3d5a80" ghiozdan={A} fata salut />
+      <Elev x={78} y={208} s={1.08} piele="#c98e63" par="#1d1714" bluza={ALB} pantaloni={N} geanta={O} />
+      <Elev x={150} y={211} s={1.14} piele="#f0c39c" par="#4a2f1d" bluza={G} pantaloni={N} geanta={ALB} lung laptop />
+      <Elev x={222} y={208} s={1.08} piele="#f3cba8" par="#8a4b22" bluza={ALB} pantaloni={N} geanta={G} />
     </Cadru>
   );
 }

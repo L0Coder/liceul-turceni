@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         }} />
         {/* Fără JavaScript, conținutul animat la scroll trebuie să fie vizibil de la început */}
         <noscript><style dangerouslySetInnerHTML={{ __html:
-          `.ltt-rise{opacity:1!important;transform:none!important}.ltt-draw *{stroke-dashoffset:0!important}.ltt-draw .ltt-fill{opacity:1!important}main [style*="opacity: 0"]{opacity:1!important;transform:none!important}`
+          `.ltt-rise{opacity:1!important;transform:none!important}`
         }} /></noscript>
       </head>
       <body className="font-body bg-paper text-ink antialiased">

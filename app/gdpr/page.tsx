@@ -2,7 +2,12 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
-import { CONTACT, DPO } from "@/lib/constants";
+import { CONTACT, DPO, FORMSPREE_ID } from "@/lib/constants";
+import { isSanityConfigured } from "@/lib/sanity";
+
+// Politica îi numește numai pe furnizorii folosiți efectiv: Formspree și Sanity apar singuri când sunt configurați.
+const cuFormspree = Boolean(FORMSPREE_ID);
+const cuSanity = isSanityConfigured();
 
 export const metadata: Metadata = {
   title: "Politica de confidențialitate (GDPR)",
@@ -85,7 +90,7 @@ export default function GDPRPage() {
                   <Bullet>Scop: răspunsul la solicitările adresate de părinți, elevi sau alte persoane</Bullet>
                   <Bullet>Temei: îndeplinirea atribuțiilor liceului ca instituție publică, inclusiv soluționarea petițiilor (art. 6 alin. (1) lit. e) din GDPR)</Bullet>
                   <Bullet>Păstrare: cât este necesar soluționării solicitării, apoi potrivit termenelor de arhivare aplicabile corespondenței liceului</Bullet>
-                  <Bullet>Mesajul ajunge la liceu prin serviciul Formspree (secțiunea 6) sau, dacă formularul deschide aplicația dvs. de email, direct pe adresa liceului</Bullet>
+                  <Bullet>{cuFormspree ? "Mesajul ajunge la liceu prin serviciul Formspree (secțiunea 6)" : "Formularul deschide aplicația dvs. de email, cu mesajul completat; mesajul pleacă direct către adresa liceului și nu trece prin site"}</Bullet>
                 </div>
 
                 <div className="p-4 bg-paper-2 rounded-2xl">
@@ -136,14 +141,14 @@ export default function GDPRPage() {
                 <p>Site-ul folosește următorii furnizori de servicii, care pot prelucra date în numele liceului:</p>
                 <div className="p-4 bg-paper-2 rounded-2xl">
                   <Bullet><strong className="text-ink">Vercel Inc.</strong> (SUA) — găzduirea site-ului. Date: adresa IP și datele tehnice ale vizitelor. {extern("https://vercel.com/legal/privacy-policy", "Politica Vercel")}</Bullet>
-                  <Bullet><strong className="text-ink">Formspree Inc.</strong> (SUA) — transmiterea mesajelor din formularul de contact. Date: nume, email, mesaj. {extern("https://formspree.io/legal/privacy-policy", "Politica Formspree")}</Bullet>
-                  <Bullet><strong className="text-ink">Sanity AS</strong> (Norvegia) — sistemul de administrare a conținutului. Date: conținutul publicat și conturile administratorilor site-ului. {extern("https://www.sanity.io/legal/privacy", "Politica Sanity")}</Bullet>
+                  {cuFormspree && <Bullet><strong className="text-ink">Formspree Inc.</strong> (SUA) — transmiterea mesajelor din formularul de contact. Date: nume, email, mesaj. {extern("https://formspree.io/legal/privacy-policy", "Politica Formspree")}</Bullet>}
+                  {cuSanity && <Bullet><strong className="text-ink">Sanity AS</strong> (Norvegia) — sistemul de administrare a conținutului. Date: conținutul publicat și conturile administratorilor site-ului. {extern("https://www.sanity.io/legal/privacy", "Politica Sanity")}</Bullet>}
                 </div>
                 <p>
                   Harta Google (secțiunea 4 c) se încarcă numai la cererea dvs.; Google prelucrează datele respective potrivit propriei politici.
                 </p>
                 <p>
-                  Vercel și Formspree prelucrează date în afara Spațiului Economic European. Transferurile se fac numai pe baza garanțiilor prevăzute de capitolul V din GDPR; mecanismul folosit de fiecare furnizor este descris în politica sa (linkurile de mai sus).
+                  {cuFormspree ? "Vercel și Formspree prelucrează" : "Vercel prelucrează"} date în afara Spațiului Economic European. Transferurile se fac numai pe baza garanțiilor prevăzute de capitolul V din GDPR; mecanismul folosit de fiecare furnizor este descris în politica sa (linkurile de mai sus).
                 </p>
                 <p>
                   <strong className="text-ink">Nu vindem și nu transmitem date personale în scopuri comerciale sau de marketing.</strong>
@@ -217,7 +222,7 @@ export default function GDPRPage() {
               </Section>
 
               <p className="font-body text-[14px] text-ink-soft text-center">
-                Ultima actualizare: octombrie 2026
+                Ultima actualizare: decembrie 2026
               </p>
 
             </div>

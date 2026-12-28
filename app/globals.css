@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 html { scroll-behavior: smooth; }
-body { overflow-x: hidden; }
+body { overflow-x: hidden; overflow-wrap: break-word; }
 
 /* Scrollbar */
 ::-webkit-scrollbar { width: 8px; }
@@ -11,22 +11,29 @@ body { overflow-x: hidden; }
 ::-webkit-scrollbar-thumb { background: rgb(var(--ink) / 0.2); border-radius: 4px; }
 ::-webkit-scrollbar-thumb:hover { background: rgb(var(--ink) / 0.4); }
 
-/* Focus */
-*:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 3px; }
-/* Pe suprafețele colorate conturul portocaliu nu se vede destul: acolo e bleumarin */
-.ltt-plin :focus-visible { outline-color: rgb(var(--night)); }
+/* Focus: conturul are culoarea textului, deci se vede pe orice fundal; pe suprafețele colorate, bleumarin */
+*:focus-visible { outline: 3px solid rgb(var(--ink)); outline-offset: 3px; }
+.ltt-plin :focus-visible, .ltt-plin:focus-visible { outline-color: rgb(var(--night)); }
 footer :focus-visible { outline-color: rgb(var(--galben)); }
 
 /* Skip to content */
 .skip-link { position: absolute; top: -100px; left: 16px; z-index: 9999; background: #10223a; color: #fff; padding: 12px 24px; border-radius: 0 0 8px 8px; font-size: 14px; transition: top 0.3s; }
 .skip-link:focus { top: 0; }
 
-/* Print - FIX #12 */
+/* Tipărire: tot conținutul, inclusiv ce apare pe ecran abia la derulare și răspunsurile închise din FAQ;
+   mereu în culorile modului luminos */
 @media print {
-  header, footer, .no-print, .floating-widget { display: none !important; }
-  body { background: white !important; color: black !important; }
-  .dark body { background: white !important; color: black !important; }
-  a[href]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #666; }
+  header, footer, nav, .no-print, .floating-widget { display: none !important; }
+  html.dark { --paper: 255 255 255; --paper-2: 255 255 255; --ink: 16 34 58; --ink-soft: 67 84 107; --line: 213 223 233; --accent-text: 184 67 0; }
+  body { background: white !important; }
+  .ltt-rise { opacity: 1 !important; transform: none !important; }
+  .ltt-raspuns { display: block !important; visibility: visible !important; }
+  main { padding-top: 0 !important; }
+  main > div { padding-top: 0 !important; }
+  main section { padding-top: 1.2rem !important; padding-bottom: 1.2rem !important; }
+  li, tr, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+  main a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; }
 }
 
 /* Reduced motion */
@@ -56,11 +63,9 @@ html.dark .ltt-nuanta-calda { background-color: rgb(var(--galben) / 0.08); }
 /* Etichete mici */
 .ltt-kicker { font-family: var(--font-body); font-size: 14px; font-weight: 600; line-height: 1.35; }
 
-/* Desenul clădirii: norii plutesc, soarele se rotește foarte încet (oprite de „mișcare redusă”, mai sus) */
+/* Desenul clădirii: norul plutește încet (oprit de „mișcare redusă”, mai sus) */
 @keyframes ltt-pluteste { 50% { transform: translateX(16px); } }
-@keyframes ltt-roteste { to { transform: rotate(360deg); } }
 .ltt-nor { animation: ltt-pluteste 9s ease-in-out infinite; }
-.ltt-soare { transform-box: fill-box; transform-origin: center; animation: ltt-roteste 60s linear infinite; }
 
 /* Apariție la scroll: textul urcă ușor la loc */
 .ltt-rise { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s cubic-bezier(.2, .7, .2, 1); }

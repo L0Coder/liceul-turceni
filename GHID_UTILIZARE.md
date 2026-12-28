@@ -104,7 +104,8 @@ Aceasta e funcția principală pentru conformitatea cu cerințele ARACIP și Leg
 1. Click pe **"Evenimente calendar"** → **"+"**
 2. Completează:
    - **Titlu**: ex. "Ședința cu părinții — modulul III"
-   - **Data** (obligatoriu): selectează
+   - **Data (prima zi)** (obligatoriu): selectează
+   - **Ultima zi**: doar pentru vacanțe și perioade; calendarul colorează toate zilele dintre ele
    - **Tip** (obligatoriu): alege (Examen, Eveniment, Vacanță, Administrativ, Competiție)
    - **Descriere**: opțional
 3. Click **"Publish"**

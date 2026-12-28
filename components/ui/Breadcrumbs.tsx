@@ -24,13 +24,13 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-6 py-3">
+      <nav aria-label="Breadcrumb" className="max-w-6xl mx-auto px-6 py-1.5">
         <ol className="flex flex-wrap items-center gap-1 font-body text-[14px] text-ink-soft">
           {crumbs.map((c, i) => (
             <li key={i} className="flex items-center gap-1">
-              {i > 0 && <span className="text-line">›</span>}
+              {i > 0 && <span aria-hidden="true">›</span>}
               {c.href && i < crumbs.length - 1 ? (
-                <Link href={c.href} className="hover:text-accent-text transition-colors">{c.label}</Link>
+                <Link href={c.href} className="inline-block py-1.5 pr-1 hover:text-accent-text hover:underline underline-offset-4 transition-colors">{c.label}</Link>
               ) : (
                 <span className="text-ink-soft">{c.label}</span>
               )}

@@ -8,7 +8,7 @@ const sections = [
     { icon: "📅", label: "Calendar", href: "/calendar", desc: "Examene, simulări, vacanțe, ședințe." },
     { icon: "📚", label: "Profiluri", href: "/oferta", desc: "Descrierile profilurilor de liceu." },
     { icon: "📊", label: "Rezultate", href: "/examene", desc: "Calendarul BAC și EN, rezultatele oficiale." },
-    { icon: "📸", label: "Galerie", href: "/galerie", desc: "Imagini pentru prezentări." },
+    { icon: "📸", label: "Galerie", href: "/galerie", desc: "Laboratoare, ateliere, evenimente." },
   ]},
   { title: "Documente", items: [
     { icon: "📄", label: "Transparență", href: "/transparenta", desc: "Regulament, hotărâri, organigramă." },

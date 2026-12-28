@@ -1,5 +1,4 @@
-"use client";
-import { useRef, useState, useEffect } from "react";
+import { InView } from "@/components/home/InView";
 
 export function SectionHeader({ label, title, subtitle, light = false }: { label?: string; title: string; subtitle?: string; light?: boolean; }) {
   return (
@@ -15,17 +14,7 @@ export function SectionHeader({ label, title, subtitle, light = false }: { label
   );
 }
 
+/** Conținutul urcă ușor la loc când intră în ecran. Un singur observator, prin InView. */
 export function AnimatedSection({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string; }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [v, setV] = useState(false);
-  useEffect(() => {
-    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) setV(true); }, { threshold: 0.12 });
-    if (ref.current) o.observe(ref.current);
-    return () => o.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={`${className} ${v ? "is-in" : ""}`} style={{ opacity: v ? 1 : 0, transform: v ? "translateY(0)" : "translateY(40px)", transition: `opacity 0.8s ease ${delay}s, transform 0.8s ease ${delay}s` }}>
-      {children}
-    </div>
-  );
+  return <InView className={`ltt-rise ${className}`} style={{ transitionDelay: `${delay}s` }}>{children}</InView>;
 }

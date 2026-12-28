@@ -55,7 +55,7 @@ export default function AccesibilitatePage() {
                   Acest site este <strong>parțial conform</strong> cu standardul WCAG 2.1, nivel AA.
                 </p>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed mb-3">
-                  În decembrie 2026, după refacerea aspectului, toate paginile publice au fost verificate automat cu axe-core (regulile WCAG 2.2, nivel AA), pe calculator și pe telefon, în modul luminos și în cel întunecat, fără probleme găsite. Verificarea automată nu acoperă toate cerințele standardului, de aceea declarăm conformitatea ca parțială.
+                  În decembrie 2026, după refacerea aspectului, toate paginile publice au fost verificate automat cu axe-core (regulile WCAG 2.2, nivel AA), pe calculator și pe telefon, în modul luminos și în cel întunecat. Separat au fost verificate afișarea la mărire de 400%, contrastul chenarelor și al conturului de focus, navigarea cu tastatura și tipărirea. Site-ul nu a fost testat încă de persoane care folosesc cititoare de ecran, de aceea declarăm conformitatea ca parțială.
                 </p>
                 <p className="font-body text-[16px] text-ink-soft leading-relaxed mb-3">Măsurile de accesibilitate implementate:</p>
                 <ul className="space-y-2">

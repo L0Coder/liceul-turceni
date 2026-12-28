@@ -2,7 +2,8 @@ import Link from "next/link";
 import { InView } from "./InView";
 import { DesenScoala, DesenCaiet, DesenBalon, DesenAtelier, DesenToca } from "./Desene";
 import { TESTIMONIALE, PROFILE_ADMITERE, calendarAdmitere, calendarAdmitereOficial, numarInLitere } from "@/lib/data";
-import { QUICK_ACCESS } from "@/lib/constants";
+import { QUICK_ACCESS, anAdmitere, anScolarCurent } from "@/lib/constants";
+import { aziRO, incheiata } from "@/lib/timp";
 import { comune, culoareCategorie, tema } from "@/lib/paleta";
 import { ButonPlin, LinkSubliniat, Kicker } from "@/components/ui/Buton";
 import { GrilaProfiluri } from "@/components/ui/GrilaProfiluri";
@@ -50,31 +51,31 @@ interface NoutateItem { _id?: string; slug: string; title: string; category: str
 
 export function Noutati({ noutati }: { noutati: NoutateItem[] }) {
   return (
-    <section id="noutati" className="py-16 md:py-20 px-6">
+    <section id="noutati" className="py-12 md:py-20 px-6">
       <InView className="max-w-6xl mx-auto">
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
           <h2 className={`${TITLU} text-ink`}>Ce e nou la noi</h2>
           <LinkSubliniat href="/noutati">Toate noutățile</LinkSubliniat>
         </div>
-        <ul className="grid md:grid-cols-3 gap-5 mt-9">
+        <ul className="grid md:grid-cols-3 gap-3 sm:gap-5 mt-7 sm:mt-9">
           {noutati.slice(0, 3).map((n, i) => (
             <li key={n._id || n.slug} className="ltt-rise" style={{ transitionDelay: `${i * 0.08}s` }}>
               <Link href={`/noutati#${n.slug}`} className="group flex flex-col h-full rounded-3xl overflow-hidden bg-paper-2 hover:-translate-y-1 transition-transform">
-                <span className="flex justify-between gap-3 px-6 py-3 font-body text-[15px] font-bold text-night" style={{ background: culoareCategorie(n.category) }}>
-                  <span>{n.category}</span><span className="font-medium">{n.date}</span>
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-1 px-6 pt-5 font-body text-[15px] text-ink-soft">
+                  <span className="rounded-lg px-2.5 py-0.5 font-bold text-night" style={{ background: culoareCategorie(n.category) }}>{n.category}</span>{n.date}
                 </span>
-                <span className="block px-6 pt-5 pb-7">
+                <span className="block px-6 pt-3 pb-6">
                   <span className="block font-heading text-2xl leading-[1.15] text-ink group-hover:underline decoration-2 underline-offset-4">{n.title}</span>
-                  <span className="block font-body text-[16px] leading-relaxed text-ink-soft mt-3">{n.excerpt}</span>
+                  <span className="block font-body text-[16px] leading-relaxed text-ink-soft mt-2">{n.excerpt}</span>
                 </span>
               </Link>
             </li>
           ))}
         </ul>
-        <ul aria-label="Scurtături" className="ltt-rise flex flex-wrap gap-3 mt-8">
+        <ul aria-label="Scurtături" className="ltt-rise flex flex-wrap gap-2 sm:gap-3 mt-6 sm:mt-8">
           {QUICK_ACCESS.map((q) => (
             <li key={q.label}>
-              <Link href={q.href} className="inline-flex items-center min-h-11 rounded-full border-2 border-line px-5 font-body font-bold text-[16px] text-ink hover:border-ink hover:bg-galben hover:text-night transition-colors">{q.label}</Link>
+              <Link href={q.href} className="inline-flex items-center min-h-11 rounded-full border-2 border-chenar px-4 sm:px-5 font-body font-bold text-[16px] text-ink hover:border-ink hover:bg-galben hover:text-night transition-colors">{q.label}</Link>
             </li>
           ))}
         </ul>
@@ -86,8 +87,11 @@ export function Noutati({ noutati }: { noutati: NoutateItem[] }) {
 /* ═══ ADMITERE ═══ */
 
 export function Admitere({ admitere }: { admitere: number }) {
+  // doar etapele care urmează; calendarul complet e pe pagina Admitere
+  const azi = aziRO();
+  const etape = calendarAdmitere(admitere).filter((c) => c.principal && !incheiata(c.pana, azi)).slice(0, 5);
   return (
-    <section id="admitere" className="ltt-plin py-16 md:py-20 px-6 bg-turcoaz text-night">
+    <section id="admitere" className="ltt-plin py-12 md:py-20 px-6 bg-turcoaz text-night">
       <InView className="max-w-6xl mx-auto grid lg:grid-cols-[1fr_1.15fr] gap-x-14 gap-y-9 items-center">
         <div>
           <p className="ltt-rise ltt-kicker">Clasa a IX-a, din septembrie</p>
@@ -102,8 +106,8 @@ export function Admitere({ admitere }: { admitere: number }) {
         </div>
         <div className="ltt-rise bg-white rounded-3xl px-6 sm:px-8 py-5" style={{ transitionDelay: "0.1s" }}>
           <ol>
-            {calendarAdmitere(admitere).filter((c) => c.principal).map((c) => (
-              <li key={c.eveniment} className="grid sm:grid-cols-[10.5rem_1fr] gap-x-5 border-b-2 border-turcoaz/25 last:border-0 py-3.5">
+            {etape.map((c, k) => (
+              <li key={c.eveniment} className={`${k > 2 ? "hidden sm:grid" : "grid"} sm:grid-cols-[10.5rem_1fr] gap-x-5 border-b-2 border-turcoaz/25 last:border-0 py-3.5`}>
                 <span className="font-body font-bold text-[15px]" style={{ color: tema.luminos["accent-text"] }}>{c.data}</span>
                 <span className="font-body text-[16px] leading-snug">{c.eveniment}</span>
               </li>
@@ -122,11 +126,14 @@ export function Admitere({ admitere }: { admitere: number }) {
 
 export function Profiluri() {
   return (
-    <section id="profiluri" className="py-16 md:py-20 px-6">
+    <section id="profiluri" className="py-12 md:py-20 px-6">
       <div className="max-w-6xl mx-auto">
         <InView className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3 mb-9">
-          <h2 className={`${TITLU} text-ink`}>{numarInLitere(PROFILE_ADMITERE.length)} profiluri. Care e al tău?</h2>
+          <h2 className={`${TITLU} text-ink`}>{numarInLitere(PROFILE_ADMITERE.length)} profiluri, fiecare cu drumul lui</h2>
           <LinkSubliniat href="/compara">Compară profilurile</LinkSubliniat>
+          <p className="ltt-rise basis-full font-body text-[17px] text-ink-soft leading-relaxed">
+            Acestea sunt profilurile din anul școlar {anScolarCurent().replace("-", "–")}. Dai admitere în {anAdmitere()}? Vezi <Link href="/admitere#oferta-propusa" className="font-bold text-ink underline decoration-accent decoration-[3px] underline-offset-4">clasele propuse</Link>.
+          </p>
         </InView>
         <GrilaProfiluri />
       </div>
@@ -137,26 +144,26 @@ export function Profiluri() {
 /* ═══ CEI PATRU ANI ═══ */
 
 const ETAPE = [
-  { cls: "IX", nume: "Începutul", Desen: DesenCaiet, culoare: comune.albastru,
+  { cls: "IX", nume: "Începutul", Desen: DesenCaiet, 
     text: "Bazele sunt aceleași pentru toți. Te obișnuiești cu liceul și afli ce îți place cu adevărat." },
-  { cls: "X", nume: "Laboratorul", Desen: DesenBalon, culoare: comune.verde,
+  { cls: "X", nume: "Laboratorul", Desen: DesenBalon, 
     text: "Formulele de la tablă devin experimente, circuite și programe care chiar rulează." },
-  { cls: "XI", nume: "Atelierul", Desen: DesenAtelier, culoare: comune.portocaliu,
+  { cls: "XI", nume: "Atelierul", Desen: DesenAtelier, 
     text: "La profilurile tehnice înveți meseria în ateliere, apoi faci practică la agenți economici." },
-  { cls: "XII", nume: "Absolvirea", Desen: DesenToca, culoare: comune.violet,
+  { cls: "XII", nume: "Absolvirea", Desen: DesenToca, 
     text: "Dai bacalaureatul și, la profilurile tehnice, examenul pentru certificatul de calificare." },
 ];
 
 export function Drumul() {
   return (
-    <section id="drumul" className="py-16 md:py-20 px-6 ltt-nuanta-calda">
+    <section id="drumul" className="py-12 md:py-20 px-6 ltt-nuanta-calda">
       <InView className="max-w-6xl mx-auto">
         <h2 className={`${TITLU} text-ink`}>Patru ani, patru etape</h2>
-        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-9">
+        <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-7 sm:mt-9">
           {ETAPE.map((e, i) => (
-            <li key={e.cls} className="ltt-rise rounded-3xl overflow-hidden bg-paper grid grid-cols-[8.5rem_1fr] sm:block" style={{ transitionDelay: `${i * 0.08}s` }}>
-              <div className="grid place-items-center p-4 sm:p-6" style={{ background: e.culoare }}><e.Desen className="w-full max-w-[9.5rem]" /></div>
-              <div className="px-5 sm:px-6 py-5 sm:pb-7">
+            <li key={e.cls} className="ltt-rise rounded-3xl overflow-hidden bg-paper grid grid-cols-[6.5rem_1fr] sm:block" style={{ transitionDelay: `${i * 0.08}s` }}>
+              <div className="grid place-items-center p-4 sm:p-6 bg-galben"><e.Desen className="w-full max-w-[9.5rem]" /></div>
+              <div className="px-5 sm:px-6 py-4 sm:pt-5 sm:pb-7">
                 <p className="ltt-kicker text-ink-soft">Clasa a {e.cls}-a</p>
                 <h3 className="font-heading text-2xl text-ink leading-tight mt-0.5">{e.nume}</h3>
                 <p className="font-body text-[16px] leading-[1.55] text-ink-soft mt-2">{e.text}</p>
@@ -178,7 +185,7 @@ export function Liceul({ elevi, cadre }: { elevi: number; cadre: number }) {
     [String(cadre), "cadre didactice"],
   ];
   return (
-    <section id="liceul" className="ltt-plin py-16 md:py-20 px-6 bg-portocaliu text-night">
+    <section id="liceul" className="ltt-plin py-12 md:py-20 px-6 bg-portocaliu text-night">
       <InView className="max-w-6xl mx-auto grid lg:grid-cols-[1.15fr_1fr] gap-x-16 gap-y-10 items-center">
         <div>
           <p className="ltt-rise ltt-kicker">Carte și meserie</p>
@@ -190,7 +197,7 @@ export function Liceul({ elevi, cadre }: { elevi: number; cadre: number }) {
         </div>
         <dl className="grid gap-4">
           {cifre.map(([n, t], i) => (
-            <div key={t} className="ltt-rise flex items-center gap-5 bg-white rounded-3xl px-7 py-5" style={{ transitionDelay: `${i * 0.08}s` }}>
+            <div key={t} className="ltt-rise flex items-center gap-5 bg-white rounded-3xl px-6 sm:px-7 py-3.5 sm:py-5" style={{ transitionDelay: `${i * 0.08}s` }}>
               <dt className="order-2 font-body text-[17px] leading-snug">{t}</dt>
               <dd className="font-heading font-extrabold text-5xl leading-none min-w-[8.2rem]">{n}</dd>
             </div>
@@ -205,7 +212,7 @@ export function Liceul({ elevi, cadre }: { elevi: number; cadre: number }) {
 
 export function Voci() {
   return (
-    <section id="voci" className="py-16 md:py-20 px-6">
+    <section id="voci" className="py-12 md:py-20 px-6">
       <InView className="max-w-6xl mx-auto">
         <Kicker className="text-ink-soft">Elevi, absolvenți, părinți</Kicker>
         <h2 className={`${TITLU} text-ink mt-3`}>Ce spun cei care ne cunosc</h2>

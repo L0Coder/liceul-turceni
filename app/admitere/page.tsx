@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { ADMITERE, OFERTA_PROPUSA, calendarAdmitere, calendarAdmitereOficial } from "@/lib/data";
 import { CONTACT } from "@/lib/constants";
+import { aziRO, incheiata } from "@/lib/timp";
 import { PaginaAntet } from "@/components/ui/PaginaAntet";
 import { DesenToca } from "@/components/home/Desene";
 import { OfertaPropusa } from "@/components/ui/OfertaPropusa";
@@ -14,6 +15,7 @@ export const metadata: Metadata = { title: `Admitere ${anAdmitere()}`, descripti
 
 export default function AdmiterePage() {
   const an = anAdmitere();
+  const azi = aziRO();
   return (
     <div className="pt-[75px]">
       <Breadcrumbs items={[{ label: `Admitere ${anAdmitere()}` }]} />
@@ -37,12 +39,15 @@ export default function AdmiterePage() {
           <AnimatedSection delay={0.1}>
             <SectionHeader label="Termene" title="Calendar admitere" />
             <ol className="border-t border-line">
-              {calendarAdmitere().map((c, i) => (
-                <li key={i} className="grid sm:grid-cols-[11rem_1fr] gap-x-4 py-4 border-b border-line">
-                  <span className="font-body font-bold text-[16px] ltt-accent">{c.data}</span>
-                  <span className="font-body text-[17px] leading-snug text-ink">{c.eveniment}</span>
-                </li>
-              ))}
+              {calendarAdmitere().map(c => {
+                const gata = incheiata(c.pana, azi);
+                return (
+                  <li key={c.eveniment} className="grid sm:grid-cols-[11rem_1fr] gap-x-4 py-3.5 border-b border-line">
+                    <span className={`font-body font-bold text-[16px] ${gata ? "text-ink-soft" : "ltt-accent"}`}>{c.data}</span>
+                    <span className={`font-body text-[17px] leading-snug ${gata ? "text-ink-soft" : "text-ink"}`}>{c.eveniment}{gata && <span className="text-[14px] font-bold"> · încheiat</span>}</span>
+                  </li>
+                );
+              })}
             </ol>
             <p className="font-body text-[14px] text-ink-soft mt-4">
               {calendarAdmitereOficial()

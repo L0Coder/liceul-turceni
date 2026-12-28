@@ -2,8 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /** Adaugă .is-in când elementul intră în ecran (o singură dată): textul urcă ușor la loc. */
-export function InView({ children, className = "", threshold = 0.12 }: {
-  children: React.ReactNode; className?: string; threshold?: number;
+export function InView({ children, className = "", threshold = 0.08, style }: {
+  children: React.ReactNode; className?: string; threshold?: number; style?: React.CSSProperties;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [v, setV] = useState(false);
@@ -14,5 +14,5 @@ export function InView({ children, className = "", threshold = 0.12 }: {
     o.observe(el);
     return () => o.disconnect();
   }, [threshold]);
-  return <div ref={ref} className={`${className} ${v ? "is-in" : ""}`}>{children}</div>;
+  return <div ref={ref} style={style} className={`${className} ${v ? "is-in" : ""}`}>{children}</div>;
 }

@@ -71,7 +71,20 @@ Textul Regulamentului se citește pe eur-lex.europa.eu, forma consolidată a Reg
 - [ ] **Actualizarea declarației:** actul ar cere elaborarea anuală și actualizarea în 3 zile de la o modificare
       (aceeași sursă); normele din 2022 cer și notificarea ADR. De confirmat și de verificat dacă liceul a notificat.
 
-## 5. Platforma
+## 5. Afirmații despre dotări și activități — de confirmat la școală
+
+Scoase de pe site la 28.12.2026, pentru că nu aveau o dovadă: certificările Cambridge, „laboratoare echipate modern”,
+strungurile, frezele și CNC-ul din ateliere, „locuri fruntașe la concursuri naționale de robotică”, „rată ridicată de
+angajare”. Dacă școala le confirmă, se pun la loc în `lib/data.ts`.
+
+- [ ] **Clubul de robotică** (FAQ, `lib/data-extra.ts`): două întâlniri pe săptămână, laborator dedicat, Arduino,
+      Raspberry Pi, imprimantă 3D.
+- [ ] **Practica la firme** și partenerii (FAQ, pagina Viitori elevi).
+
+## 6. Platforma
+
+- [ ] **Google:** site-ul rămâne neindexat (decizie din 28.12.2026) până la mutarea pe domeniul propriu.
+- [ ] **Panoul `/studio`:** proiectul Sanity nu e conectat; pagina spune asta. Se conectează după pașii din README.
 
 - [ ] **Panoul `/studio` după trecerea la Sanity 6:** autentificare, deschiderea unui anunț, editare, publicare.
 - [ ] **Conținutul din CMS** (anunțuri, evenimente, documente): la zi și fără date personale inutile.
