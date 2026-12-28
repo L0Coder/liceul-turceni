@@ -37,7 +37,7 @@ export default function ViitoriEleviPage() {
           <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {motives.map((m, i) => (
               <li key={m.title}>
-                <AnimatedSection delay={i * 0.05} className="h-full rounded-3xl bg-paper-2 overflow-hidden">
+                <AnimatedSection delay={i * 0.05} className="h-full rounded-3xl ltt-caseta overflow-hidden">
                   <div aria-hidden="true" className="h-3 bg-turcoaz" />
                   <div className="p-7">
                     <h3 className="font-heading text-2xl text-ink leading-tight">{m.title}</h3>

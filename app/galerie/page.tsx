@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
 import { Fotografie } from "@/components/ui/Fotografie";
@@ -16,8 +15,7 @@ export default async function GaleriePage() {
   const dinPanou = await fetchGalerie();
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Galerie" }]} />
-      <PaginaAntet culoare="albastru" desen={<DesenElevi className="w-full" />} eticheta="Viața la liceu" titlu="Galerie" subtitlu="Laboratoare, ateliere, clubul de robotică, sport, evenimente și mobilități Erasmus+." />
+      <PaginaAntet traseu="Galerie" culoare="albastru" desen={<DesenElevi className="w-full" />} eticheta="Viața la liceu" titlu="Galerie" subtitlu="Laboratoare, ateliere, clubul de robotică, sport, evenimente și mobilități Erasmus+." />
       <section className="py-14 md:py-16 px-6">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-6">
           {GALERIE_CATEGORII.map(cat => {
@@ -27,7 +25,7 @@ export default async function GaleriePage() {
             const arePoze = locale.length + cms.length > 0;
             return (
               <AnimatedSection key={cat.slug} className={arePoze ? "md:col-span-2" : ""}>
-                <article id={cat.slug} className="scroll-mt-24 h-full rounded-[2rem] overflow-hidden bg-paper-2">
+                <article id={cat.slug} className="scroll-mt-24 h-full rounded-[2rem] overflow-hidden ltt-caseta">
                   <div className="grid place-items-center px-6 py-7 h-64" style={{ background: culoare }}><Desen className="h-full max-w-full" /></div>
                   <div className="px-7 py-6">
                     <h2 className="font-heading text-3xl text-ink">{cat.label}</h2>

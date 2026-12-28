@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { fetchProfesori, fetchSettings } from "@/lib/fetcher";
@@ -67,8 +66,7 @@ export default async function ProfesoriPage() {
 
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Profesori" }]} />
-      <PaginaAntet eticheta="Oamenii liceului" titlu="Profesori și conducere"
+      <PaginaAntet traseu="Profesori" eticheta="Oamenii liceului" titlu="Profesori și conducere"
         subtitlu={`${cuNumar(settings.cadreCount, "cadre didactice")}, de la creșă până la liceu.`} />
 
       {/* Conducere */}
@@ -77,7 +75,7 @@ export default async function ProfesoriPage() {
           <AnimatedSection><SectionHeader label="Conducere" title="Echipa de conducere" /></AnimatedSection>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {conducere.map((p: any, i: number) => (
-              <AnimatedSection key={p._id} delay={i * 0.1} className="rounded-3xl overflow-hidden bg-paper-2 pb-7">
+              <AnimatedSection key={p._id} delay={i * 0.1} className="rounded-3xl overflow-hidden ltt-caseta pb-7">
                 {p.imageUrl ? (
                   <div className="aspect-[4/3] overflow-hidden">
                     {/* eslint-disable-next-line @next/next/no-img-element -- poza e deja micșorată de CDN-ul Sanity (imagineCms) */}

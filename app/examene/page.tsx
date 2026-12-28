@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { AbsolventiMap } from "@/components/ui/Widgets";
@@ -20,8 +19,7 @@ export default function ExamenePage() {
   const azi = aziRO();
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Examene" }]} />
-      <PaginaAntet eticheta="Bacalaureat · Evaluare Națională" titlu="Examene" subtitlu="Simulări, Evaluare Națională, Bacalaureat și certificarea calificării, cu linkuri către rezultate." />
+      <PaginaAntet traseu="Examene" eticheta="Bacalaureat · Evaluare Națională" titlu="Examene" subtitlu="Simulări, Evaluare Națională, Bacalaureat și certificarea calificării, cu linkuri către rezultate." />
 
       {/* Calendare BAC, EN, Rezultate */}
       <section className="py-14 md:py-16 px-6">

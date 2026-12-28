@@ -60,7 +60,7 @@ export function Noutati({ noutati }: { noutati: NoutateItem[] }) {
         <ul className="grid md:grid-cols-3 gap-3 sm:gap-5 mt-7 sm:mt-9">
           {noutati.slice(0, 3).map((n, i) => (
             <li key={n._id || n.slug} className="ltt-rise" style={{ transitionDelay: `${i * 0.08}s` }}>
-              <Link href={`/noutati#${n.slug}`} className="group flex flex-col h-full rounded-3xl overflow-hidden bg-paper-2 hover:-translate-y-1 transition-transform">
+              <Link href={`/noutati#${n.slug}`} className="group flex flex-col h-full rounded-3xl overflow-hidden ltt-caseta hover:-translate-y-1 transition-transform">
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-1 px-6 pt-5 font-body text-[15px] text-ink-soft">
                   <span className="rounded-lg px-2.5 py-0.5 font-bold text-night" style={{ background: culoareCategorie(n.category) }}>{n.category}</span>{n.date}
                 </span>
@@ -161,7 +161,7 @@ export function Drumul() {
         <h2 className={`${TITLU} text-ink`}>Patru ani, patru etape</h2>
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mt-7 sm:mt-9">
           {ETAPE.map((e, i) => (
-            <li key={e.cls} className="ltt-rise rounded-3xl overflow-hidden bg-paper grid grid-cols-[6.5rem_1fr] sm:block" style={{ transitionDelay: `${i * 0.08}s` }}>
+            <li key={e.cls} className="ltt-rise rounded-3xl overflow-hidden ltt-caseta grid grid-cols-[6.5rem_1fr] sm:block" style={{ transitionDelay: `${i * 0.08}s` }}>
               <div className="grid place-items-center p-4 sm:p-6 bg-galben"><e.Desen className="w-full max-w-[9.5rem]" /></div>
               <div className="px-5 sm:px-6 py-4 sm:pt-5 sm:pb-7">
                 <p className="ltt-kicker text-ink-soft">Clasa a {e.cls}-a</p>
@@ -218,7 +218,7 @@ export function Voci() {
         <h2 className={`${TITLU} text-ink mt-3`}>Ce spun cei care ne cunosc</h2>
         <div className="grid md:grid-cols-2 gap-5 mt-9">
           {TESTIMONIALE.map((q) => (
-            <blockquote key={q.author} className="ltt-rise rounded-3xl bg-paper-2 p-7">
+            <blockquote key={q.author} className="ltt-rise rounded-3xl ltt-caseta p-7">
               <p className="font-heading text-2xl leading-snug text-ink">„{q.text}”</p>
               <footer className="font-body text-[15px] text-ink-soft mt-4">{q.author}, {q.role}</footer>
             </blockquote>

@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
 import { fetchArticole } from "@/lib/fetcher";
@@ -14,8 +13,7 @@ export default async function BlogPage() {
 
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Blog" }]} />
-      <PaginaAntet culoare="verde" desen={<DesenCaiet className="w-full" />} eticheta="Scris de elevi și profesori" titlu="Jurnal LTT" subtitlu="Povești scrise de elevii și profesorii noștri." />
+      <PaginaAntet traseu="Blog" culoare="verde" desen={<DesenCaiet className="w-full" />} eticheta="Scris de elevi și profesori" titlu="Jurnal LTT" subtitlu="Povești scrise de elevii și profesorii noștri." />
       <section className="py-16 md:py-20 px-6">
         <div className="max-w-6xl mx-auto border-t border-line">
           {articole.map((post: any, i: number) => (

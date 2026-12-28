@@ -42,7 +42,7 @@ export default function ComparaPage() {
                 {selected.map(p => {
                   const Desen = DESEN_PROFIL[p.slug];
                   return (
-                    <div key={p.slug} className="rounded-3xl overflow-hidden bg-paper-2">
+                    <div key={p.slug} className="rounded-3xl overflow-hidden ltt-caseta">
                       <div className="p-7 text-night" style={{ background: culoareProfil(p.slug) }}>
                         {Desen && <Desen className="w-28" />}
                         <div className="ltt-kicker mt-4">{FILIERA[p.slug]}</div>

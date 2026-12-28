@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeader, AnimatedSection } from "@/components/ui/SectionHeader";
 import { CONDUCERE, ADRESA } from "@/lib/constants";
 import { cuNumar } from "@/lib/data";
@@ -47,8 +46,7 @@ export default async function DesprePage() {
   ];
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Despre noi" }]} />
-      <PaginaAntet culoare="turcoaz" eticheta="Din 1982" titlu="Despre noi" subtitlu="Un liceu complet pentru Turceni și satele din jur: de la creșă până la bacalaureat și certificat de calificare." />
+      <PaginaAntet traseu="Despre noi" culoare="turcoaz" eticheta="Din 1982" titlu="Despre noi" subtitlu="Un liceu complet pentru Turceni și satele din jur: de la creșă până la bacalaureat și certificat de calificare." />
 
       {/* Intro */}
       <section className="py-14 md:py-16 px-6">

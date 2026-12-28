@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection } from "@/components/ui/SectionHeader";
 import { fetchNoutati } from "@/lib/fetcher";
@@ -47,13 +46,12 @@ export default async function NoutatiPage() {
   return (
     <div className="pt-[75px]">
       <DeschideAnunt />
-      <Breadcrumbs items={[{ label: "Noutăți" }]} />
-      <PaginaAntet culoare="galben" desen={<DesenAvizier className="w-full" />} eticheta="Avizier" titlu="Noutăți și anunțuri" subtitlu="Anunțurile oficiale ale liceului: an școlar, examene, vacanțe și evenimente." />
+      <PaginaAntet traseu="Noutăți" culoare="galben" desen={<DesenAvizier className="w-full" />} eticheta="Avizier" titlu="Noutăți și anunțuri" subtitlu="Anunțurile oficiale ale liceului: an școlar, examene, vacanțe și evenimente." />
       <section className="py-16 md:py-20 px-6">
         <div className="max-w-5xl mx-auto grid gap-5">
           {noutati.slice(0, INTREGI).map((n: any, i: number) => (
             <AnimatedSection key={n._id || n.slug} delay={Math.min(i, 4) * 0.06}>
-              <article id={n.slug} className="scroll-mt-24 rounded-3xl overflow-hidden bg-paper-2 grid md:grid-cols-[12rem_1fr]">
+              <article id={n.slug} className="scroll-mt-24 rounded-3xl overflow-hidden ltt-caseta grid md:grid-cols-[12rem_1fr]">
                 <div className="flex md:block items-baseline justify-between gap-4 px-6 md:px-7 py-3 md:py-8 text-night" style={{ background: culoareCategorie(n.category) }}>
                   <div className="font-heading text-xl">{n.category}</div>
                   <div className="font-body text-[15px] font-medium md:mt-1">{n.date}</div>
@@ -70,7 +68,7 @@ export default async function NoutatiPage() {
               <h2 className="font-heading text-3xl text-ink mb-5">Anunțuri mai vechi</h2>
               <div className="grid gap-3">
                 {noutati.slice(INTREGI).map((n: any) => (
-                  <details key={n._id || n.slug} id={n.slug} className="group scroll-mt-24 rounded-3xl bg-paper-2 px-6 md:px-8">
+                  <details key={n._id || n.slug} id={n.slug} className="group scroll-mt-24 rounded-3xl ltt-caseta px-6 md:px-8">
                     <summary className="flex items-center justify-between gap-5 py-5 cursor-pointer list-none [&::-webkit-details-marker]:hidden rounded-xl">
                       <span>
                         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 font-body text-[15px] text-ink-soft">

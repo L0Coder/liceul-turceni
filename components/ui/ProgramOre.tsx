@@ -11,11 +11,11 @@ export function ProgramOre() {
           Gimnaziu și liceu, numai dimineața. Orele durează {PROGRAM_ORE.durata} de minute, cu pauze de {PROGRAM_ORE.pauza} minute între ele.
           Majoritatea claselor au 6 sau 7 ore pe zi, mai rar 5.
         </p>
-        <div className="bg-paper rounded-2xl border border-line overflow-hidden">
+        <div className="bg-paper-2 rounded-2xl border border-line overflow-hidden">
           <table className="w-full font-body text-[16px]">
             <caption className="sr-only">Intervalul fiecărei ore de curs</caption>
             <thead>
-              <tr className="bg-paper-2 text-left">
+              <tr className="bg-paper text-left">
                 <th scope="col" className="px-5 py-3 font-semibold text-ink">Ora</th>
                 <th scope="col" className="px-5 py-3 font-semibold text-ink">Interval</th>
               </tr>

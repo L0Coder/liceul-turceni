@@ -27,7 +27,7 @@ export function PortalPage({ title, subtitle, sections, culoare, desen, children
                       <span aria-hidden="true" className="shrink-0 w-10 h-10 rounded-full bg-galben text-night grid place-items-center font-bold">{item.external ? "↗" : "→"}</span>
                     </>
                   );
-                  const cls = `group flex justify-between items-center gap-6 h-full rounded-3xl px-6 py-5 hover:-translate-y-0.5 transition-transform ${si % 2 === 0 ? "bg-paper-2" : "bg-paper"}`;
+                  const cls = `group flex justify-between items-center gap-6 h-full rounded-3xl px-6 py-5 hover:-translate-y-0.5 transition-transform ltt-caseta`;
                   return (
                     <li key={item.label}>
                       {item.external

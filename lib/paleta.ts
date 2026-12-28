@@ -18,15 +18,15 @@ export const sigla = {
 /** Culori care se schimbă între modul luminos și cel întunecat. */
 export const tema = {
   luminos: {
-    paper: "#ffffff",      // fundalul paginii: alb curat
-    "paper-2": "#f2f6fa",  // carduri, casete, antetele paginilor oficiale
+    paper: "#fffaf0",      // fundalul paginii: crem foarte deschis
+    "paper-2": "#ffffff",  // carduri, casete, câmpuri: alb, pe fundalul crem
     ink: "#10223a",        // textul principal, bleumarin foarte închis
     "ink-soft": "#43546b", // text secundar
-    line: "#d5dfe9",       // linii decorative
+    line: "#e6dcc6",       // linii decorative
     chenar: "#6f8197",     // chenarul câmpurilor și al filtrelor: cel puțin 3:1 pe fundal (WCAG 1.4.11)
     "accent-text": "#b84300", // portocaliul ca text mic: AA pe alb, pe paper-2 și pe nuanțe
     "accent-2": "#1f8f87", // turcoazul siglei, pentru borduri și sublinieri (nu pentru text mic)
-    footer: "#142b47",
+    footer: "#142b47",     // subsolul și banda de meniu
   },
   intunecat: {
     paper: "#0f1b2d",

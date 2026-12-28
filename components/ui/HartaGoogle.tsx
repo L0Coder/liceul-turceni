@@ -28,7 +28,7 @@ export function HartaGoogle() {
   }
 
   return (
-    <div className="rounded-3xl bg-paper h-[400px] flex flex-col items-center justify-center gap-5 px-6 text-center">
+    <div className="rounded-3xl ltt-caseta h-[400px] flex flex-col items-center justify-center gap-5 px-6 text-center">
       <p className="font-body text-[16px] text-ink-soft max-w-md leading-relaxed">
         Harta este oferită de Google. La afișare, Google primește adresa IP a dispozitivului dvs. și poate
         folosi cookies proprii.

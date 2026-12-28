@@ -1,4 +1,3 @@
-import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import type { Metadata } from "next";
 import { AnimatedSection, SectionHeader } from "@/components/ui/SectionHeader";
 import { Fotografie } from "@/components/ui/Fotografie";
@@ -17,8 +16,7 @@ export const metadata: Metadata = { title: "Oferta educațională", description:
 export default function OfertaPage() {
   return (
     <div className="pt-[75px]">
-      <Breadcrumbs items={[{ label: "Oferta educațională" }]} />
-      <PaginaAntet culoare="turcoaz" desen={<DesenElevi className="w-full" />} eticheta="Liceu teoretic și tehnologic" titlu="Oferta educațională" subtitlu={`Clasele propuse pentru admiterea din ${anAdmitere()} și profilurile care funcționează acum.`}>
+      <PaginaAntet traseu="Oferta educațională" culoare="turcoaz" desen={<DesenElevi className="w-full" />} eticheta="Liceu teoretic și tehnologic" titlu="Oferta educațională" subtitlu={`Clasele propuse pentru admiterea din ${anAdmitere()} și profilurile care funcționează acum.`}>
         <ButonPlin href="/compara" ton="night">Compară profilurile</ButonPlin>
         <LinkSubliniat href="/admitere" pe="culoare">Admitere {anAdmitere()}</LinkSubliniat>
       </PaginaAntet>
@@ -49,7 +47,7 @@ export default function OfertaPage() {
           const foto = fotografiiReale(p.imagini)[0];
           return (
             <AnimatedSection key={p.slug}>
-              <article id={p.slug} className="scroll-mt-24 max-w-6xl mx-auto mt-8 rounded-[2rem] overflow-hidden bg-paper-2">
+              <article id={p.slug} className="scroll-mt-24 max-w-6xl mx-auto mt-8 rounded-[2rem] overflow-hidden ltt-caseta">
                 <div className="ltt-plin text-night grid md:grid-cols-[1.5fr_1fr] gap-6 items-center px-6 sm:px-10 py-6 md:py-10" style={{ background: culoareProfil(p.slug) }}>
                   <div>
                     <div className="ltt-kicker">{FILIERA[p.slug]}</div>
